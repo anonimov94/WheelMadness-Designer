@@ -204,6 +204,26 @@
     ['90s: 3 wide spokes', 'Lata 90: 3 szerokie ramiona'], ['90s: parallel pairs, deep lip', 'Lata 90: równoległe pary, głęboki rant'], ['90s: 20 spokes in fours', 'Lata 90: 20 ramion po cztery'], ['90s: parallel triples', 'Lata 90: równoległe trójki'], ['90s: monoblock, 5 small windows', 'Lata 90: monoblok, 5 małych okien'],
     ['90s: sawblade', 'Lata 90: piła'], ['90s: turbofan', 'Lata 90: turbowentylator'], ['90s: 100 wires, spinner nut', 'Lata 90: 100 drutów, nakrętka motylkowa'], ['90s: racing cup, 5 wide windows', 'Lata 90: wyścigowa, 5 szerokich okien'], ['90s: 5 tubes, deep lip', 'Lata 90: 5 rur, głęboki rant'],
     ['90s: billet swirl', 'Lata 90: wir, 6 zakręconych okien'], ['90s: big and small circles', 'Lata 90: duże i małe koła'], ['90s: 5 curved spokes', 'Lata 90: 5 zakręconych ramion'], ['90s: rally, 8 V spokes', 'Lata 90: rajdowa, 8 ramion V'], ['90s: drag strip, drilled disc', 'Lata 90: drag, nawiercana tarcza'],
-    ['90s: 7 ovals', 'Lata 90: 7 owali'], ['90s: 16 razor blades', 'Lata 90: 16 żyletek'], ['90s: thick and thin spokes, three-piece', 'Lata 90: grube i cienkie ramiona, trzyczęściowa'], ['90s: off-road, 8 windows', 'Lata 90: terenowa, 8 okien'], ['90s: double mesh, two-piece', 'Lata 90: podwójna siatka, dwuczęściowa']];
+    ['90s: 7 ovals', 'Lata 90: 7 owali'], ['90s: 16 razor blades', 'Lata 90: 16 żyletek'], ['90s: thick and thin spokes, three-piece', 'Lata 90: grube i cienkie ramiona, trzyczęściowa'], ['90s: off-road, 8 windows', 'Lata 90: terenowa, 8 okien'], ['90s: double mesh, two-piece', 'Lata 90: podwójna siatka, dwuczęściowa'],
+    ['3-spoke: aero sedan', '3 ramiona: aero, grube'],
+    ['3-spoke: tri-blade sports', '3 ramiona: sportowe łopaty'],
+    ['3-spoke: twin spokes', '3 ramiona: podwójne'],
+    ['3-spoke: wide Y', '3 ramiona: szerokie Y'],
+    ['3-spoke: propeller', '3 ramiona: śmigło'],
+    ['3-spoke: drilled', '3 ramiona: nawiercane'],
+    ['3-spoke: swirl windows', '3 ramiona: skośne okna'],
+    ['3-spoke: fan, deep lip', '3 ramiona: wachlarz, głęboki rant'],
+    ['3-spoke: three-piece racer', '3 ramiona: wyścigowe, trzyczęściowa'],
+    ['3-spoke: three big circles', '3 ramiona: trzy duże koła'],
+    ['4-spoke: classic three-piece', '4 ramiona: klasyczne, trzyczęściowa'],
+    ['4-spoke: clover disc', '4 ramiona: koniczyna'],
+    ['4-spoke: twin spokes', '4 ramiona: podwójne'],
+    ['4-spoke: Y spokes', '4 ramiona: Y'],
+    ['4-spoke: rally cross', '4 ramiona: rajdowy krzyż'],
+    ['4-spoke: retro windows', '4 ramiona: retro okna'],
+    ['4-spoke: slotted spokes', '4 ramiona: ze szczelinami'],
+    ['4-spoke: parallel pairs', '4 ramiona: pary równoległe'],
+    ['4-spoke: curved blades', '4 ramiona: zakręcone'],
+    ['4-spoke: slot mag', '4 ramiona: slot mag']];
   root.FELGI_PARAMS = { GROUPS, PRESETY };
 })(typeof window !== 'undefined' ? window : globalThis);

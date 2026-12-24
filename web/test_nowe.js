@@ -172,7 +172,7 @@ for (let i = 0; i < 150; ++i) {
   for (const w of ['wa', 'wb']) Object.assign(o, { [w + '_on']: true, [w + '_ksztalt']: ca(0, 10), [w + '_a']: od(4, 160), [w + '_b']: od(4, 120), [w + '_zaokr']: od(0, 40), [w + '_obrot']: od(-180, 180), [w + '_szyk']: ca(0, 2), [w + '_liczba']: ca(1, 20), [w + '_r']: od(60, 260), [w + '_rzedy']: ca(1, 5), [w + '_gladkosc']: ca(6, 40), [w + '_ramka']: los() < 0.5 ? 0 : od(0.5, 40), [w + '_ramka_wys']: od(0.5, 40) });
   t('losowa tarcza ' + i, o, (P) => ['hub', 'disc', 'extra', 'bolts'].every((c) => P[c].p.every((q) => q.every(Number.isFinite))));
 }
-t('gotowych wzorow jest 67', {}, () => W.presety().length === 67);
+t('gotowych wzorow jest 87', {}, () => W.presety().length === 87);
 
 // ---- piasta hex (typ 2): kazdy wzor samochodowy jako felga RC 1:10 ----
 const RH = (p) => Math.max(1, p.rc_hex + p.rc_hex_luz) / 2 / Math.cos(Math.PI / 6);

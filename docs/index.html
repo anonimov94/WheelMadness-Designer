@@ -107,7 +107,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 </style>
 <section class="band szary" id="designs">
   <div class="in">
-    <h2><span class="en">67 designs to start from</span><span class="pl">67 wzorów na start</span></h2>
+    <h2><span class="en">87 designs to start from</span><span class="pl">87 wzorów na start</span></h2>
     <p class="mut" style="margin-top:14px;font-size:19px"><span class="en">Click one to open it in the designer, change anything and save your own.</span><span class="pl">Kliknij, żeby otworzyć wzór w kreatorze, zmień, co chcesz, i zapisz własny.</span></p>
     <div id="filtr" role="group" data-en-aria="Kind of design" data-pl-aria="Rodzaj wzoru"></div>
     <div id="galeria"></div>
@@ -136,10 +136,10 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 </section>
 </main>
 <footer id="stopka"></footer>
-<script src="params.js?v=f5aa6c4d"></script>
+<script src="params.js?v=88374304"></script>
 <script src="lib/three.min.js?v=7a7802bf"></script>
 <script src="lib/earcut.min.js?v=9b651df7"></script>
-<script src="wheelgen.js?v=4d8b2634"></script>
+<script src="wheelgen.js?v=b34e68ce"></script>
 <script src="felga3d.js?v=560880dd"></script>
 <script>
 {
@@ -171,11 +171,11 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
     link();
   }
 
-  // ---- galeria: 67 zdjec z tools/zdjecia_wzorow.py ----
+  // ---- galeria: 87 zdjec z tools/zdjecia_wzorow.py ----
   const RODZAJ = wzory.map((w) => { const p = Object.assign(window.WheelGen.defaults(), w.p); return p.typ === 1 ? 'rc' : p.tarcza ? 'tarcza' : p.wzor === 0 || p.wzor === 4 ? 'siatka' : 'ramiona'; });
   let co = 'wszystkie';
   function galeria() {
-    const L = [['wszystkie', 'All', 'Wszystkie'], ['lata90', '90s style', 'Lata 90.'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'lata90' ? i >= 47 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => i).sort((a, b) => (b >= 47) - (a >= 47) || a - b).map((i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
+    const L = [['wszystkie', 'All', 'Wszystkie'], ['r3', '3 spokes', '3 ramiona'], ['r4', '4 spokes', '4 ramiona'], ['lata90', '90s style', 'Lata 90.'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'r3' ? i >= 67 && i < 77 : k === 'r4' ? i >= 77 && i < 87 : k === 'lata90' ? i >= 47 && i < 67 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => i).sort((a, b) => (b >= 67) - (a >= 67) || (b >= 47) - (a >= 47) || a - b).map((i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
     przyciski($('filtr'), L.map((x) => [x[0], `${T(x[1], x[2])} (${wzory.filter((_, i) => pas(i, x[0])).length})`]), co, (k) => { co = k; lista(); }); lista();
   }
   // Felgi RC do druku: pierwsza duza (5 ramion), reszta obok.

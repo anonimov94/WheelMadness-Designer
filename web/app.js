@@ -159,12 +159,13 @@
   // ---- presety -------------------------------------------------------------------------------------
   const sel = $('preset');
   // Najnowsze wzory (lata 90.) sa pokazywane jako pierwsze, na liscie i na pasku. Numery wzorow sie nie zmieniaja.
-  const NOWE = PRESETY.map((_, i) => i).filter((i) => PRESETY[i][0].startsWith('90s:')), RESZTA = PRESETY.map((_, i) => i).filter((i) => !NOWE.includes(i));
+  const WSZ = PRESETY.map((_, i) => i), zPrefiksem = (x) => WSZ.filter((i) => PRESETY[i][0].startsWith(x));
+  const R3 = zPrefiksem('3-spoke:'), R4 = zPrefiksem('4-spoke:'), LATA90 = zPrefiksem('90s:'), NOWE = R3.concat(R4, LATA90), RESZTA = WSZ.filter((i) => !NOWE.includes(i));
   // Lista wzorow: wbudowane, z repozytorium i wlasne.
   function fillPresets(selected) {
     sel.innerHTML = '';
     const o0 = document.createElement('option'); o0.value = ''; o0.textContent = T('— ready-made designs —', '— gotowe wzory —'); sel.appendChild(o0);
-    for (const [en, pl, L] of [['New: 90s style', 'Nowe: lata 90.', NOWE], ['Other designs', 'Pozostałe wzory', RESZTA]]) {
+    for (const [en, pl, L] of [['New: 3 spokes', 'Nowe: 3 ramiona', R3], ['New: 4 spokes', 'Nowe: 4 ramiona', R4], ['90s style', 'Lata 90.', LATA90], ['Other designs', 'Pozostałe wzory', RESZTA]]) {
       const g1 = document.createElement('optgroup'); g1.label = T(en, pl);
       L.forEach((i) => { const o = document.createElement('option'); o.value = 'b' + i; o.textContent = TT(PRESETY[i]); g1.appendChild(o); });
       sel.appendChild(g1);
