@@ -1,0 +1,220 @@
+# Parametry kreatora
+
+Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edytuj ręcznie.
+
+## Rodzaj felgi
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Przeznaczenie | `typ` | Samochód<br>Model RC, prosta felga<br>Piasta hex: dowolny wzór jako RC 1:10 | Samochód | Z piastą hex każdy wzór samochodowy staje się prawdziwą felgą RC 1:10: 52 mm, hex 12 mm, gotową do druku 3D. |
+
+## Felga RC
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Średnica felgi | `rc_srednica` | 20 – 120 mm | 52 | W miejscu osadzenia opony. Rozmiary 1:10: 52 mm touring i drift, 48,3 mm (1,9″) i 55,9 mm (2,2″) crawler. |
+| Szerokość felgi | `rc_szer` | 8 – 60 mm | 26 | Typowo 26 mm. |
+| Odsadzenie (offset) | `rc_et` | -10 – 15 mm | 0 | Odsuwa powierzchnię montażu od środka obręczy. |
+| Grubość ścianki obręczy | `rc_grub` | 0.6 – 4 mm | 1.6 |  |
+| Głębokość rowka w środku obręczy | `rc_studnia` | 0.5 – 6 mm | 2.5 | Zagłębienie na środku, które ułatwia założenie opony. |
+| Wysokość krawędzi trzymającej oponę | `rc_rant` | 0.3 – 4 mm | 1.5 |  |
+| Szerokość miejsca pod oponę | `rc_siedz` | 1 – 12 mm | 5 |  |
+| Rozmiar napędu hex | `rc_hex` | 4 – 24 mm | 12 | Mierzone między płaskimi bokami, standard to 12 mm. |
+| Luz hexa (druk 3D) | `rc_hex_luz` | 0 – 1 mm | 0.15 | Zapas, żeby wydrukowana felga weszła na napęd. |
+| Głębokość gniazda hex | `rc_hex_gleb` | 1 – 14 mm | 6 |  |
+| Otwór na oś | `rc_os` | 1 – 10 mm | 5 |  |
+| Promień piasty | `rc_naboj_r` | 4 – 20 mm | 10 |  |
+| Grubość piasty | `rc_naboj_grub` | 3 – 20 mm | 9 |  |
+| Grubość przedniej tarczy | `rc_tarcza_grub` | 0.6 – 8 mm | 3 |  |
+
+## Obręcz i rant
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Średnica obręczy | `srednica_cale` | 10 – 36 cale | 19 | Czyli „19” w feldze 19-calowej. |
+| Szerokość obręczy | `szerokosc_j` | 4 – 21 cale | 8 | Oznaczenie „8J” na feldze to 8 cali. |
+| Odsadzenie (ET) | `et` | -150 – 300 mm | 35 | Mniejsze ET = ramiona głębiej w feldze, a koło wystaje dalej na zewnątrz. |
+| Grubość ścianki obręczy | `grubosc` | 1 – 60 mm | 4.4 |  |
+| Głębokość rowka w środku obręczy | `studnia_gleb` | 3 – 60 mm | 17.8 | Zagłębienie na środku obręczy, które umożliwia założenie opony. |
+| Wysokość krawędzi (rantu) | `rant_wys` | 4 – 45 mm | 17.3 | Krawędź, która trzyma oponę. |
+| Głęboki rant (wsunięcie środka) | `srodek_wsun` | 0 – 250 mm | 0 | Cofa piastę, ramiona i tarczę w głąb obręczy. Koło zostaje na aucie w tym samym miejscu. Bardzo głęboki środek może wejść w hamulce. |
+| Schodki na rancie | `stopnie` | 0 – 8 | 0 | Stopnie między ramionami a krawędzią, jak w głębokich felgach skręcanych. 0 = gładko. |
+| Wysokość schodka | `stopien_wys` | 0.5 – 40 mm | 4 | O ile każdy schodek zwęża wnętrze felgi. |
+| Pierścień beadlock | `beadlock` | tak / nie | nie | Pierścień przykręcony do krawędzi, jak w felgach terenowych. |
+| Szerokość beadlocka | `beadlock_szer` | 6 – 90 mm | 26 | Patrząc od przodu. |
+| Śruby beadlocka | `beadlock_sruby` | 0 – 60 | 24 | Liczba zmniejsza się sama, gdyby się stykały. 0 = bez śrub. |
+
+## Ramiona: układ
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Pokaż ramiona | `prety` | tak / nie | tak | Wyłącz, jeśli felga ma być samą tarczą. |
+| Styl ramion | `wzor` | Siatka (krzyżowane)<br>Pojedyncze<br>Podwójne<br>Ramiona Y<br>Siatka Y | Siatka (krzyżowane) | Siatka: dwa zestawy ramion, które się krzyżują. Y: ramię rozdziela się na dwie odnogi. |
+| Liczba ramion | `n_pretow` | 2 – 180 | 12 | Siatka: liczba w każdym z dwóch zestawów. Podwójne: liczba par. |
+| Skręt ramion | `skret` | -540 – 540 ° | 67 | O ile ramię skręca między piastą a obręczą. 0 = proste. |
+| Rozstaw w parze | `pret_rozstaw` | 0 – 90 ° | 10 | Kąt między dwoma ramionami w parze albo odnogami Y. Siatka Y: o ile odnogi sięgają za odnogi sąsiadów. |
+| Miejsce podziału Y | `pret_podzial` | 0 – 90 % | 40 | 0 = od razu przy piaście (kształt V), więcej = bliżej obręczy. |
+| Początek ramion (od środka) | `pret_r0` | 4 – 300 mm | 78 | W jakiej odległości od środka felgi zaczynają się ramiona. |
+| Średnica końca ramion (0 = do obręczy) | `pret_d1` | 0 – 900 mm | 0 | Pozwala skrócić ramiona. |
+| Wysunięcie ramion | `pret_z` | -75 – 150 mm | 2 | Wartość dodatnia wysuwa ramiona do przodu. |
+| Wygięcie ramion | `pret_wypuk` | -90 – 150 mm | 3 | Wygina środek ramienia na zewnątrz, wartość ujemna – do środka. |
+| Wklęsłość (concave) | `pret_concave` | -60 – 150 mm | 0 | Wysuwa ramiona do przodu przy obręczy, więc środek jest głębiej. Nigdy nie wystają poza krawędź felgi. |
+| Miejsce wygięcia (concave) | `concave_ksz` | 1 – 8 | 1.5 | Działa na ramiona i na wygiętą tarczę. 1 = równy spadek, więcej = dłużej płasko, a wygięcie dopiero przy obręczy. |
+
+## Ramiona: grubość
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Szerokość ramienia | `pret_szer` | 1 – 225 mm | 28 | Patrząc na felgę od przodu. |
+| Głębokość ramienia | `pret_gleb` | 1 – 225 mm | 20 | Od przodu do tyłu. |
+| Szerokość przy obręczy (0 = ta sama) | `pret_szer2` | 0 – 225 mm | 0 | Zwęża albo poszerza ramię w stronę obręczy. Y: szerokość każdej odnogi, 0 = automatycznie. |
+| Głębokość przy obręczy (0 = ta sama) | `pret_gleb2` | 0 – 225 mm | 0 | Przód zostaje na miejscu, zmienia się tylko tył ramienia. |
+| Ścięte krawędzie | `pret_faza` | 0 – 40 mm | 0 | Ścina przednie krawędzie pod kątem, jak w felgach kutych. Dla kwadratowych, nieobróconych ramion. |
+| Szerokość rowka (0 = brak) | `pret_rowek` | 0 – 80 % | 0 | Część szerokości ramienia. W stylach Y rowek mają tylko odnogi. |
+| Głębokość rowka | `pret_rowek_gl` | 0.5 – 60 mm | 4 |  |
+| Liczba krawędzi (4 = kwadrat, 24 = okrągłe) | `pret_boki` | 3 – 96 | 4 | Liczba boków przekroju ramienia. |
+| Obrót ramienia wokół osi | `pret_obrot` | -270 – 270 ° | 0 | Przy 45° kwadratowe ramię ma krawędź z przodu. |
+
+## Ramiona: gradient od piasty do obręczy
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Grubość przy piaście | `grad_g0` | 10 – 300 % | 100 | Procent głębokości ramienia. 100 = bez zmian. Przód zostaje na miejscu, zmienia się tył. |
+| Grubość w 1/4 drogi | `grad_g1` | 10 – 300 % | 100 |  |
+| Grubość w połowie drogi | `grad_g2` | 10 – 300 % | 100 |  |
+| Grubość w 3/4 drogi | `grad_g3` | 10 – 300 % | 100 |  |
+| Grubość przy obręczy | `grad_g4` | 10 – 300 % | 100 |  |
+| Szerokość przy piaście | `grad_s0` | 10 – 300 % | 100 | Procent szerokości ramienia. 100 = bez zmian. |
+| Szerokość w 1/4 drogi | `grad_s1` | 10 – 300 % | 100 |  |
+| Szerokość w połowie drogi | `grad_s2` | 10 – 300 % | 100 |  |
+| Szerokość w 3/4 drogi | `grad_s3` | 10 – 300 % | 100 |  |
+| Szerokość przy obręczy | `grad_s4` | 10 – 300 % | 100 |  |
+
+## Piasta i śruby koła
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Średnica piasty | `piasta_srednica` | 60 – 390 mm | 168 | Środkowa płyta, z której wychodzą ramiona. |
+| Grubość piasty | `piasta_grub` | 3 – 120 mm | 16 | Od strony auta do przodu piasty. |
+| Wklęsłość piasty (concave) | `piasta_wkles` | -60 – 90 mm | 6 | Plus: środek piasty jest cieńszy niż brzeg. Minus: środek jest grubszy. |
+| Rozszerzenie piasty do tyłu | `piasta_stozek` | 0 – 60 mm | 0 | Piasta płynnie poszerza się w stronę auta, pod ramionami. |
+| Otwór w środku | `otwor` | 20 – 180 mm | 66.7 |  |
+| Liczba śrub koła | `liczba_srub` | 3 – 15 | 5 |  |
+| Rozstaw śrub koła (PCD) | `pcd` | 50 – 300 mm | 112 | Średnica okręgu śrub, np. 112 w oznaczeniu 5x112. |
+| Otwór na śrubę koła | `srub_otwor` | 4 – 45 mm | 14.2 |  |
+| Gniazdo śruby koła | `srub_stozek` | 8 – 60 mm | 21.6 | Szerszy stożek wokół otworu. |
+| Głębokość gniazda śruby | `srub_gleb` | 1 – 90 mm | 6.4 |  |
+| Obrót śrub koła | `srub_kat0` | -180 – 180 ° | 0 | Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami. |
+| Nakrętki koła | `nakretki` | Brak<br>Sześciokątne<br>Zaokrąglone | Brak | Wkłada nakrętki w gniazda śrub koła. |
+| Wysokość nakrętek | `nakretki_wys` | 0 – 60 mm | 6 | O ile wystają ponad piastę. |
+| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką | Brak | Zasłania otwór w środku. Nigdy nie zasłania śrub koła. |
+| Średnica dekielka (0 = auto) | `dekielek_sr` | 0 – 250 mm | 0 |  |
+| Wysokość dekielka | `dekielek_wys` | 1 – 60 mm | 6 |  |
+
+## Pierścień przy obręczy
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Pokaż pierścień | `pierscien` | tak / nie | tak | Łączy końce ramion z obręczą. Na nim siedzą śruby skręcanej felgi. |
+| Głębokość pierścienia | `pierscien_szer` | 1 – 450 mm | 80 | Od przodu do tyłu. |
+| Szerokość czoła pierścienia | `pierscien_grub` | 0.5 – 150 mm | 25 | Patrząc od przodu. Szerszy daje więcej miejsca na śruby. |
+
+## Śruby imbusowe (felga skręcana)
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Budowa felgi | `sruby_typ` | Jednoczęściowa (bez śrub)<br>Dwuczęściowa (śruby z przodu)<br>Trzyczęściowa (śruby + nakrętki z tyłu) | Jednoczęściowa (bez śrub) | Dodaje śruby imbusowe na czole pierścienia, jak w felgach skręcanych. |
+| Liczba śrub | `sruby_liczba` | 3 – 90 | 30 | Zmniejszana automatycznie, gdyby się stykały. |
+| Rozmiar śruby (M) | `sruby_m` | 3 – 16 mm | 8 | M8 ma łeb 12 mm. Za duże śruby zmniejszają się do szerokości pierścienia. |
+| Położenie na pierścieniu | `sruby_poz` | 0 – 100 % | 50 | 0 = przy wewnętrznej krawędzi, 100 = przy obręczy. |
+| Wysokość łba | `sruby_wyst` | 15 – 100 % | 100 | Mniejsza wartość = śruby jakby wpuszczone w pierścień. |
+| Obrót okręgu śrub | `sruby_kat0` | -180 – 180 ° | 0 |  |
+| Śruby w grupie | `sruby_grupa` | 1 – 6 | 1 | 2 = pary, 3 = trójki, 1 = równo rozłożone. |
+| Odstęp w grupie | `sruby_grupa_kat` | 1 – 30 ° | 5 |  |
+
+## Tarcza (pełny front)
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Pokaż tarczę | `tarcza` | tak / nie | nie | Płyta między piastą a obręczą, płaska albo wygięta. Można w niej wycinać otwory. |
+| Grubość tarczy | `tarcza_grub` | 0.5 – 40 mm | 8 |  |
+| Wysunięcie tarczy | `tarcza_z` | -50 – 100 mm | 8 | Wartość dodatnia wysuwa tarczę do przodu. |
+| Początek tarczy (od środka) | `tarcza_r0` | 2 – 300 mm | 75 |  |
+| Średnica tarczy (0 = do obręczy) | `tarcza_d1` | 0 – 900 mm | 0 |  |
+| Wygięcie tarczy (concave) | `tarcza_concave` | -60 – 150 mm | 0 | Wysuwa tarczę do przodu przy obręczy, więc robi się z niej misa. Nigdy nie wystaje poza krawędź felgi. |
+| Przetłoczenia tarczy (0 = brak) | `faldy` | 0 – 36 | 0 | Ostre linie od piasty do obręczy, jak w tłoczonej blasze. |
+| Wysokość przetłoczenia | `faldy_wys` | -40 – 40 mm | 8 | Plus = grzbiet, minus = rowek. |
+| Szerokość przetłoczenia przy piaście | `faldy_szer` | 1 – 150 mm | 12 |  |
+| Szerokość przetłoczenia przy obręczy | `faldy_szer2` | 1 – 300 mm | 50 |  |
+| Obrót przetłoczeń | `faldy_kat0` | -180 – 180 ° | 0 |  |
+
+## Żeberka i kolce
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Liczba żeberek (0 = brak) | `zeb_liczba` | 0 – 60 | 0 | Dodatkowe wąskie listwy na tarczy, a gdy jej nie ma – na wysokości ramion. |
+| Obrót żeberek | `zeb_kat0` | -180 – 180 ° | 36 | Np. 36° ustawia 5 żeberek między 5 ramionami. |
+| Początek żeberka | `zeb_od` | 0 – 100 % | 25 | 0 = środek felgi, 100 = obręcz. |
+| Koniec żeberka | `zeb_do` | 0 – 100 % | 60 | 0 = środek felgi, 100 = obręcz. |
+| Szerokość na początku | `zeb_szer` | 0.5 – 150 mm | 14 | Mała szerokość daje ostry kolec. |
+| Szerokość na końcu | `zeb_szer2` | 0.5 – 150 mm | 8 |  |
+| Wysokość na początku | `zeb_wys` | -30 – 60 mm | 6 | Ponad tarczą albo przodem ramion. |
+| Wysokość na końcu | `zeb_wys2` | -30 – 60 mm | 4 |  |
+| Głębokość żeberka | `zeb_gleb` | 0 – 80 mm | 6 | Jak daleko sięga do tyłu. Widać to tam, gdzie przechodzi nad otworem. |
+
+## Otwory – zestaw A
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Wycinaj te otwory | `wa_on` | tak / nie | nie | Włącza ten zestaw otworów. Są wycinane w tarczy, a gdy tarczy nie ma – prosto w ramionach. |
+| Gdzie wycinać | `wa_cel` | Automatycznie<br>Tylko tarcza<br>Tylko ramiona<br>Tarcza i ramiona | Automatycznie | Automatycznie: w tarczy, jeśli jest włączona, a jeśli nie – w ramionach. |
+| Kształt otworu | `wa_ksztalt` | Koło<br>Elipsa<br>Prostokąt<br>Prostokąt zaokrąglony<br>Romb<br>Trójkąt<br>Wielokąt<br>Gwiazda<br>Łza<br>Szczelina po łuku<br>Zaokrąglone okno | Koło | Kształt pojedynczego otworu. |
+| Długość otworu (lub średnica) | `wa_a` | 0.5 – 400 mm | 50 | Wymiar od piasty w stronę obręczy. Dla koła to średnica, dla szczeliny i okna – długość wzdłuż okręgu. |
+| Szerokość otworu | `wa_b` | 0.5 – 400 mm | 30 | Wymiar w poprzek. Dla gwiazdy: średnica wewnętrznych wierzchołków. Dla szczeliny i okna: wymiar od piasty w stronę obręczy. |
+| Liczba rogów / ramion gwiazdy | `wa_boki` | 3 – 32 | 6 | Dotyczy wielokąta i gwiazdy. |
+| Promień zaokrąglenia rogów | `wa_zaokr` | 0 – 200 mm | 6 | Dotyczy prostokąta zaokrąglonego i okna. |
+| Obrót każdego otworu | `wa_obrot` | -360 – 360 ° | 0 | Obraca każdy otwór wokół jego środka. |
+| Rozmieszczenie otworów | `wa_szyk` | Okręgi wokół środka<br>Prostokątna siatka<br>Spirala | Okręgi wokół środka | Jak otwory są rozłożone na feldze. |
+| Dopasuj otwory do ramion | `wa_wiaz` | Nie, użyj liczby otworów<br>Na każdym ramieniu<br>Między ramionami<br>Po dwa na ramię | Nie, użyj liczby otworów | Ustawia otwory na ramionach albo między nimi i idzie za ich skrętem. |
+| Liczba otworów | `wa_liczba` | 1 – 120 | 10 | Na jednym okręgu. W siatce: liczba kolumn. W spirali: liczba na zwój. |
+| Odległość od środka felgi | `wa_r` | 3 – 450 mm | 150 | Promień pierwszego okręgu otworów. |
+| Obrót całego układu | `wa_kat0` | -360 – 360 ° | 0 | Obraca wszystkie otwory razem wokół środka felgi. |
+| Liczba rzędów | `wa_rzedy` | 1 – 30 | 1 | Kolejne okręgi otworów. W spirali: liczba zwojów. |
+| Odstęp między rzędami | `wa_odstep` | -300 – 300 mm | 30 | Wartość ujemna: kolejne rzędy bliżej piasty. |
+| Odstęp między kolumnami | `wa_odstep2` | 1 – 300 mm | 30 | Dotyczy prostokątnej siatki. |
+| Przesunięcie kolejnych rzędów | `wa_przes` | -360 – 360 ° | 0 | Przestawia kolejne rzędy o ten kąt. |
+| Szerokość obwódki (0 = brak) | `wa_ramka` | 0 – 40 mm | 0 | Zaokrąglona obwódka dookoła każdego otworu w tarczy. |
+| Wysokość obwódki | `wa_ramka_wys` | 0.5 – 40 mm | 3 | O ile obwódka wystaje ponad tarczę. |
+| Gładkość krawędzi | `wa_gladkosc` | 6 – 180 | 32 | Liczba punktów na obwodzie. Więcej = gładszy otwór, ale cięższa siatka. |
+
+## Otwory – zestaw B
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Wycinaj te otwory | `wb_on` | tak / nie | nie | Włącza ten zestaw otworów. Są wycinane w tarczy, a gdy tarczy nie ma – prosto w ramionach. |
+| Gdzie wycinać | `wb_cel` | Automatycznie<br>Tylko tarcza<br>Tylko ramiona<br>Tarcza i ramiona | Automatycznie | Automatycznie: w tarczy, jeśli jest włączona, a jeśli nie – w ramionach. |
+| Kształt otworu | `wb_ksztalt` | Koło<br>Elipsa<br>Prostokąt<br>Prostokąt zaokrąglony<br>Romb<br>Trójkąt<br>Wielokąt<br>Gwiazda<br>Łza<br>Szczelina po łuku<br>Zaokrąglone okno | Koło | Kształt pojedynczego otworu. |
+| Długość otworu (lub średnica) | `wb_a` | 0.5 – 400 mm | 16 | Wymiar od piasty w stronę obręczy. Dla koła to średnica, dla szczeliny i okna – długość wzdłuż okręgu. |
+| Szerokość otworu | `wb_b` | 0.5 – 400 mm | 16 | Wymiar w poprzek. Dla gwiazdy: średnica wewnętrznych wierzchołków. Dla szczeliny i okna: wymiar od piasty w stronę obręczy. |
+| Liczba rogów / ramion gwiazdy | `wb_boki` | 3 – 32 | 6 | Dotyczy wielokąta i gwiazdy. |
+| Promień zaokrąglenia rogów | `wb_zaokr` | 0 – 200 mm | 6 | Dotyczy prostokąta zaokrąglonego i okna. |
+| Obrót każdego otworu | `wb_obrot` | -360 – 360 ° | 0 | Obraca każdy otwór wokół jego środka. |
+| Rozmieszczenie otworów | `wb_szyk` | Okręgi wokół środka<br>Prostokątna siatka<br>Spirala | Okręgi wokół środka | Jak otwory są rozłożone na feldze. |
+| Dopasuj otwory do ramion | `wb_wiaz` | Nie, użyj liczby otworów<br>Na każdym ramieniu<br>Między ramionami<br>Po dwa na ramię | Nie, użyj liczby otworów | Ustawia otwory na ramionach albo między nimi i idzie za ich skrętem. |
+| Liczba otworów | `wb_liczba` | 1 – 120 | 20 | Na jednym okręgu. W siatce: liczba kolumn. W spirali: liczba na zwój. |
+| Odległość od środka felgi | `wb_r` | 3 – 450 mm | 190 | Promień pierwszego okręgu otworów. |
+| Obrót całego układu | `wb_kat0` | -360 – 360 ° | 0 | Obraca wszystkie otwory razem wokół środka felgi. |
+| Liczba rzędów | `wb_rzedy` | 1 – 30 | 1 | Kolejne okręgi otworów. W spirali: liczba zwojów. |
+| Odstęp między rzędami | `wb_odstep` | -300 – 300 mm | 30 | Wartość ujemna: kolejne rzędy bliżej piasty. |
+| Odstęp między kolumnami | `wb_odstep2` | 1 – 300 mm | 30 | Dotyczy prostokątnej siatki. |
+| Przesunięcie kolejnych rzędów | `wb_przes` | -360 – 360 ° | 0 | Przestawia kolejne rzędy o ten kąt. |
+| Szerokość obwódki (0 = brak) | `wb_ramka` | 0 – 40 mm | 0 | Zaokrąglona obwódka dookoła każdego otworu w tarczy. |
+| Wysokość obwódki | `wb_ramka_wys` | 0.5 – 40 mm | 3 | O ile obwódka wystaje ponad tarczę. |
+| Gładkość krawędzi | `wb_gladkosc` | 6 – 180 | 32 | Liczba punktów na obwodzie. Więcej = gładszy otwór, ale cięższa siatka. |
+
+## Jakość siatki
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Gładkość okręgów | `segmenty` | 24 – 540 | 144 | Więcej = bardziej okrągła obręcz, cięższy model. |
+| Gładkość ramion | `np` | 8 – 180 | 40 | Więcej = gładsze wygięte ramiona. |

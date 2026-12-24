@@ -1,0 +1,6 @@
+*.obj
+*.stl
+*.log
+__pycache__/
+build/
+prywatne/

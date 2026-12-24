@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WheelMadness</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff6b57">
+<meta name="description" content="Design alloy wheels in your browser and 3D print them for your RC car. Free and open source.">
+<meta property="og:title" content="WheelMadness"><meta property="og:description" content="Design your own wheels, print them and drive them on your RC car."><meta property="og:image" content="https://anonimov94.github.io/WheelMadness-Designer/img/banner.jpg">
+<link rel="stylesheet" href="wspolne.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:var(--pasek)}body{font-size:17px;line-height:1.55;overflow-x:clip}
+h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+/* pierwszy ekran: felga stoi na podlodze, miniatury leza na podlodze */
+.start{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(var(--koral) 0 calc(100% - 190px),var(--koral-c) 0);min-height:min(calc(100svh - var(--pasek)),900px);display:grid;grid-template-rows:1fr auto;padding:0 max(5vw,20px)}
+.start .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:center}
+.start h1{font-size:clamp(40px,5.5vw,84px);line-height:1;letter-spacing:-.035em}.start .g p{font-size:19px;max-width:44ch;margin:22px 0 28px}
+.start .g>div:first-child{padding:36px 0}
+#scena{position:relative;align-self:end;width:min(100%,calc(100svh - 230px),700px);min-width:min(100%,430px);aspect-ratio:1;margin:0 auto -34px;background:url(../docs/img/start.jpg) center/100%}#scena.jest{background:none}
+#scena::before{content:"";position:absolute;z-index:-1;left:20%;right:10%;bottom:2.5%;height:7.5%;border-radius:50%;background:#c4402e}
+.wybor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:center;min-height:156px;padding:44px 0 22px}
+#mini{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:none}#mini button{flex:none;width:72px;height:72px;padding:0;border:3px solid transparent;border-radius:18px;background:#f5f4f3;cursor:pointer;overflow:hidden}#mini img{width:100%;height:100%}#mini button:hover{border-color:#17181c55}#mini button[aria-pressed=true]{border-color:var(--ink)}
+.opis{display:grid;justify-items:end;gap:6px;text-align:right}.opis b{font-size:19px;font-weight:600;line-height:1.2}.opis a{font-weight:600}
+#kolory{display:flex;gap:2px}#kolory button{width:40px;height:40px;padding:5px;border:0;background:none;cursor:pointer;border-radius:50%}#kolory span{display:block;width:100%;height:100%;border-radius:50%;border:2px solid var(--ink)}#kolory button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+@media(max-width:860px){.start{background:linear-gradient(var(--koral) 0 calc(100% - 224px),var(--koral-c) 0)}.start .g{grid-template-columns:minmax(0,1fr);gap:0}.start .g>div:first-child{padding:28px 0 0}.start .g p{margin:16px 0 20px;font-size:18px}#scena{width:min(100%,520px);min-width:0;margin-top:6px}.wybor{grid-template-columns:minmax(0,1fr);min-height:190px;padding-top:42px}.opis{justify-items:start;text-align:left;grid-template-columns:minmax(0,1fr) auto;align-items:center}.opis b{grid-column:1}.opis a{grid-column:1}#kolory{grid-column:2;grid-row:1/3}#kolory button{width:34px;height:44px;padding:10px 4px}#kolory span{height:24px}#mini{margin-right:-20px}}
+</style>
+</head>
+<body>
+<header id="pasek" data-strona="index.html"></header>
+<script src="wspolne.js"></script>
+<main>
+<section class="start">
+  <div class="g">
+    <div>
+      <h1><span class="en">Design your wheels. Print them. Drive them on your RC&nbsp;car!</span><span class="pl">Zaprojektuj felgi. Wydrukuj i&nbsp;jeździj na&nbsp;żywo swoim&nbsp;RC!</span></h1>
+      <p><span class="en"><b>Print your own wheels!</b> The free designer runs in your browser and saves a file for a 3D printer. Pick a design, move the sliders and see every change at once.</span><span class="pl"><b>Wydrukuj sobie felgi!</b> Darmowy kreator działa w przeglądarce i zapisuje plik do drukarki 3D. Wybierz wzór, ruszaj suwakami i od razu patrz, co się zmienia.</span></p>
+      <div class="cta"><a class="btn main" href="designer.html"><span class="en">Open the designer</span><span class="pl">Otwórz kreator</span></a><a class="btn" href="#rc"><span class="en">Wheels for RC cars</span><span class="pl">Felgi do RC</span></a><a class="btn" href="#download"><span class="en">Download</span><span class="pl">Pobierz</span></a></div>
+    </div>
+    <div id="scena" role="img" data-en-aria="3D wheel. Drag it to turn it." data-pl-aria="Felga 3D. Przeciągnij, żeby ją obrócić."></div>
+  </div>
+  <div class="wybor">
+    <div id="mini" role="group" data-en-aria="Choose a design" data-pl-aria="Wybierz wzór"></div>
+    <div class="opis"><b id="nazwa" aria-live="polite"></b><div id="kolory" role="group" data-en-aria="Colour" data-pl-aria="Kolor"></div><a id="edytuj" href="designer.html"><span class="en">Change this one in the designer</span><span class="pl">Zmień tę felgę w kreatorze</span></a></div>
+  </div>
+</section>
+
+<style>
+.suw .o{display:grid;gap:14px 64px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(26px,3vw,44px)}.suw .o p{font-size:19px;max-width:56ch}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--koral)}
+#proba{aspect-ratio:1;max-height:620px;width:100%}
+#suwaki{display:grid;align-content:center;gap:18px;padding:clamp(20px,3.4vw,52px)}#suwaki label{display:grid;grid-template-columns:1fr auto;gap:0 14px;font-weight:600}#suwaki output{font:italic 800 26px/1 var(--bok)}#suwaki input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--ink)}#suwaki .cta{margin-top:6px}
+.fakty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 36px;margin-top:clamp(34px,4vw,60px)}.fakty h3{margin-bottom:6px}
+@media(max-width:900px){.fakty{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.suw .o,.lab{grid-template-columns:minmax(0,1fr)}.lab{margin-inline:-20px;border-radius:0}}
+@media(max-width:480px){.fakty{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band suw" id="try">
+  <div class="in">
+    <div class="o">
+      <h2><span class="en">Move a slider, watch it change</span><span class="pl">Rusz suwakiem i&nbsp;patrz, co się zmienia</span></h2>
+      <p class="mut"><span class="en">These are 6 of the 147 settings in the designer. Each one has a plain name and a hint, in English and Polish.</span><span class="pl">To 6 ze 147 ustawień kreatora. Każde ma prostą nazwę i podpowiedź, po polsku i angielsku.</span></p>
+    </div>
+    <div class="lab">
+      <div id="proba" role="img" data-en-aria="Wheel built from the sliders next to it" data-pl-aria="Felga zbudowana z suwaków obok"></div>
+      <div id="suwaki"></div>
+    </div>
+    <div class="fakty">
+      <div><h3><span class="en">Real units</span><span class="pl">Prawdziwe wymiary</span></h3><p class="mut"><span class="en">Diameter in inches, width, offset, bolt circle, lip and centre groove.</span><span class="pl">Średnica w calach, szerokość, ET, rozstaw śrub, rant i studnia.</span></p></div>
+      <div><h3><span class="en">Cut-outs anywhere</span><span class="pl">Wycięcia, gdzie chcesz</span></h3><p class="mut"><span class="en">Round, slotted, star, teardrop and more, in the disc or straight in the spokes, with raised frames.</span><span class="pl">Okrągłe, szczeliny, gwiazdy, łzy i inne, w tarczy albo w ramionach, także z obwódką.</span></p></div>
+      <div><h3><span class="en">Two and three-piece look</span><span class="pl">Wygląd felgi skręcanej</span></h3><p class="mut"><span class="en">Socket-head bolts around the ring, evenly spaced or in groups, and lug nuts on the hub.</span><span class="pl">Śruby imbusowe na pierścieniu, równo albo w grupach, i nakrętki na piaście.</span></p></div>
+      <div><h3><span class="en">For Blender and 3D printing</span><span class="pl">Do Blendera i druku 3D</span></h3><p class="mut"><span class="en">Download an OBJ model for Blender or an STL file for a 3D printer.</span><span class="pl">Pobierz model OBJ do Blendera albo plik STL do drukarki 3D.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rc .in{display:grid;gap:36px 72px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}.rc .wstep{font-size:19px;margin-top:18px;max-width:52ch}
+.rc ol{list-style:none;counter-reset:k;margin:28px 0 32px;padding:0;display:grid;gap:16px;font-size:18px}.rc li{counter-increment:k;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start}.rc li::before{content:counter(k);font:italic 800 42px/.8 var(--bok)}
+#felgirc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#felgirc a{display:block;border-radius:22px;overflow:hidden;background:#f5f4f3}#felgirc a:first-child{grid-column:span 2;grid-row:span 2}#felgirc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}#felgirc a:hover img{transform:rotate(-14deg)}
+@media(max-width:860px){.rc .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band koral rc" id="rc">
+  <div class="in">
+    <div>
+      <h2><span class="en">Print wheels for your RC&nbsp;car!</span><span class="pl">Wydrukuj sobie felgi do&nbsp;RC!</span></h2>
+      <p class="wstep"><span class="en">Any design here can be a wheel for your remote-controlled car. One button gives it a hex hub and the standard 1:10 size, 52&nbsp;mm. Other sizes, from 20 to 120&nbsp;mm, work too.</span><span class="pl">Każdy wzór z tej strony może być felgą do Twojego zdalnie sterowanego auta. Jeden przycisk daje mu piastę hex i standardowy rozmiar 1:10, czyli 52&nbsp;mm. Inne rozmiary, od 20 do 120&nbsp;mm, też działają.</span></p>
+      <ol>
+        <li><span><span class="en">Pick any design in the wheel designer and press “Hex hub (RC 1:10)”.</span><span class="pl">Wybierz w kreatorze dowolny wzór i naciśnij „Piasta hex (RC 1:10)”.</span></span></li>
+        <li><span><span class="en">Measure your car and check the width, offset and hex size, usually 12&nbsp;mm.</span><span class="pl">Zmierz swoje auto i sprawdź szerokość, odsadzenie oraz rozmiar hexa, zwykle 12&nbsp;mm.</span></span></li>
+        <li><span><span class="en">Click Download, then “STL model (3D printing)”.</span><span class="pl">Kliknij Pobierz, a potem „Model STL (druk 3D)”.</span></span></li>
+        <li><span><span class="en">Print one and try it on. If it fits, print the rest, put the tyres on and drive!</span><span class="pl">Wydrukuj jedną i przymierz. Pasuje? Drukuj resztę, załóż opony i jedź!</span></span></li>
+      </ol>
+      <a class="btn main" href="designer.html#hex=3"><span class="en">Design an RC wheel</span><span class="pl">Zaprojektuj felgę do RC</span></a>
+    </div>
+    <div id="felgirc"></div>
+  </div>
+</section>
+
+<style>
+#filtr{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}#filtr button{font:600 16px var(--tekst);min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}#filtr button[aria-pressed=true]{background:var(--ink);color:#fff}
+#galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 14px}#galeria a{text-decoration:none;font-weight:500;line-height:1.25;display:grid;gap:6px;align-content:start;text-align:center}#galeria img{width:100%;transition:transform .25s}#galeria a:hover img{transform:rotate(-14deg)}#galeria a:hover span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){#galeria{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}#galeria a{font-size:14px}}
+</style>
+<section class="band szary" id="designs">
+  <div class="in">
+    <h2><span class="en">47 designs to start from</span><span class="pl">47 wzorów na start</span></h2>
+    <p class="mut" style="margin-top:14px;font-size:19px"><span class="en">Click one to open it in the designer, change anything and save your own.</span><span class="pl">Kliknij, żeby otworzyć wzór w kreatorze, zmień, co chcesz, i zapisz własny.</span></p>
+    <div id="filtr" role="group" data-en-aria="Kind of design" data-pl-aria="Rodzaj wzoru"></div>
+    <div id="galeria"></div>
+    <p class="mut" style="font-size:15px;margin-top:30px"><span class="en">The colours are only a preview. The saved model has no colour.</span><span class="pl">Kolory to tylko podgląd. Zapisany model nie ma koloru.</span></p>
+  </div>
+</section>
+
+<style>
+.pob .in{display:grid;gap:36px 72px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.pob .wstep{font-size:19px;margin:18px 0 28px;max-width:52ch}.pob h3{margin-bottom:8px}.pob h3+p{margin-bottom:26px}
+@media(max-width:860px){.pob .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band czern pob" id="download">
+  <div class="in">
+    <div>
+      <h2><span class="en">Take the designer with you</span><span class="pl">Weź kreator ze sobą</span></h2>
+      <p class="wstep mut"><span class="en">The whole designer fits in one file. Save it, open it in any browser and design without the internet.</span><span class="pl">Cały kreator mieści się w jednym pliku. Zapisz go, otwórz w dowolnej przeglądarce i projektuj bez internetu.</span></p>
+      <div class="cta"><a class="btn main" href="WheelMadness-Designer.html" download><span class="en">Download the designer</span><span class="pl">Pobierz kreator</span></a><a class="btn" href="docs.html"><span class="en">Read the docs</span><span class="pl">Przeczytaj dokumentację</span></a></div>
+    </div>
+    <div>
+      <h3><span class="en">Free and open source</span><span class="pl">Darmowy i otwarty</span></h3>
+      <p class="mut"><span class="en">MIT licence: use it, change it and share it. The wheels you design are yours.</span><span class="pl">Licencja MIT: używaj, zmieniaj i udostępniaj. Felgi, które zaprojektujesz, są Twoje.</span></p>
+      <h3><span class="en">For models only</span><span class="pl">Tylko do modeli</span></h3>
+      <p class="mut"><span class="en">Printed wheels are for RC cars and display. Never put them on a real car.</span><span class="pl">Wydrukowane felgi są do aut RC i na półkę. Nigdy nie zakładaj ich na prawdziwy samochód.</span></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="stopka"></footer>
+<script src="params.js"></script>
+<script src="lib/three.min.js"></script>
+<script src="lib/earcut.min.js"></script>
+<script src="wheelgen.js"></script>
+<script src="felga3d.js"></script>
+<script>
+{
+  const WM = window.WM, T = WM.T, $ = (id) => document.getElementById(id), wzory = window.WheelGen.presety(), nazwa = (i) => T(...window.FELGI_PARAMS.PRESETY[i]), zdjecie = (i) => `../docs/img/wz${String(i).padStart(2, '0')}.jpg`;
+  const przyciski = (el, l, wyb, klik) => { el.innerHTML = l.map((x) => `<button type="button" data-w="${x[0]}" aria-pressed="${String(x[0]) === String(wyb)}"${x[2] ? ` aria-label="${WM.esc(x[2])}" title="${WM.esc(x[2])}"` : ''}>${x[1]}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) { for (const c of el.children) c.setAttribute('aria-pressed', String(c === b)); klik(b.dataset.w); } }; };
+
+  // ---- pierwszy ekran: felga, miniatury i kolory ----
+  const START = { 40: 'srebrny', 46: 'zloty', 41: 'niebieski', 24: 'zloty', 44: 'grafit', 28: 'srebrny', 35: 'braz', 31: 'czerwony', 6: 'niebieski', 32: 'srebrny' };
+  let nr = 40, kolor = 'srebrny', F = null, G = null;
+  function start() {
+    przyciski($('mini'), [40, 46, 41, 24, 44, 28, 35, 31, 6, 32].map((i) => [i, `<img src="${zdjecie(i)}" alt="" width="72" height="72">`, nazwa(i)]), nr, (w) => { nr = +w; kolor = START[nr]; pokaz(true); });
+    pokaz(false);
+  }
+  function pokaz(zmiana) {
+    $('nazwa').textContent = nazwa(nr); $('edytuj').href = 'designer.html#preset=' + nr;
+    przyciski($('kolory'), Object.entries(window.Felga3D.KOLORY).map(([k, v]) => [k, `<span style="background:#${v[0].toString(16).padStart(6, '0')}"></span>`, T(v[1], v[2])]), kolor, (k) => { kolor = k; if (F) F.kolor(k); });
+    if (F && zmiana) { F.ustaw(wzory[nr].p); F.kolor(kolor); F.rozped(5); }
+  }
+
+  // ---- suwaki: nazwy i podpowiedzi z params.js, te same co w kreatorze ----
+  const BAZA = Object.assign({}, wzory[30].p), SUW = [['n_pretow', 3, 14], ['skret', 0, 60], ['pret_szer', 14, 60], ['pret_concave', 0, 90], ['srodek_wsun', 0, 120], ['szerokosc_j', 7, 14]];
+  const opis = {}; for (const g of window.FELGI_PARAMS.GROUPS) for (const i of g.items) opis[i.k] = i;
+  const pelne = Object.assign(window.WheelGen.defaults(), BAZA), ust = {}; for (const [k, a, b] of SUW) ust[k] = Math.max(a, Math.min(b, pelne[k]));
+  const link = () => { $('dokreatora').href = 'designer.html#felga=' + encodeURIComponent(JSON.stringify(Object.assign({}, BAZA, ust))); };
+  function suwaki() {
+    const jedn = (k) => { const u = opis[k].u; return u === 'in' ? '″' : u && u !== '°' ? ' ' + u : u || ''; }, licz = (k) => String(ust[k]).replace('.', T('.', ',')) + jedn(k);
+    $('suwaki').innerHTML = SUW.map(([k, a, b]) => `<label>${WM.esc(T(opis[k].en, opis[k].pl))}<output id="o-${k}">${licz(k)}</output><input type="range" id="s-${k}" min="${a}" max="${b}" step="${opis[k].r[2]}" value="${ust[k]}"></label>`).join('') + `<div class="cta"><a class="btn main" id="dokreatora" href="designer.html">${T('Finish it in the designer', 'Dokończ ją w kreatorze')}</a></div>`;
+    let z = 0; $('suwaki').oninput = (e) => { const k = e.target.id.slice(2); ust[k] = +e.target.value; $('o-' + k).textContent = licz(k); if (!z) z = requestAnimationFrame(() => { z = 0; if (G) G.ustaw(Object.assign({}, BAZA, ust)); link(); }); };
+    link();
+  }
+
+  // ---- galeria: 47 zdjec z tools/zdjecia_wzorow.py ----
+  const RODZAJ = wzory.map((w) => { const p = Object.assign(window.WheelGen.defaults(), w.p); return p.typ === 1 ? 'rc' : p.tarcza ? 'tarcza' : p.wzor === 0 || p.wzor === 4 ? 'siatka' : 'ramiona'; });
+  let co = 'wszystkie';
+  function galeria() {
+    const L = [['wszystkie', 'All', 'Wszystkie'], ['nowe', 'Newest', 'Najnowsze'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'nowe' ? i >= 27 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
+    przyciski($('filtr'), L.map((x) => [x[0], `${T(x[1], x[2])} (${wzory.filter((_, i) => pas(i, x[0])).length})`]), co, (k) => { co = k; lista(); }); lista();
+  }
+  // Felgi RC do druku: pierwsza duza (5 ramion), reszta obok.
+  const rc = () => { const L = RODZAJ.map((r, i) => (r === 'rc' ? i : -1)).filter((i) => i >= 0 && i !== 18 && i !== 15 && i !== 17); $('felgirc').innerHTML = [18, ...L].map((i) => `<a href="designer.html#preset=${i}" title="${WM.esc(nazwa(i))}"><img src="${zdjecie(i)}" alt="${WM.esc(nazwa(i))}" width="480" height="480" loading="lazy"></a>`).join(''); };
+  const wszystko = () => { start(); rc(); suwaki(); galeria(); };
+  document.addEventListener('wm-lang', wszystko); wszystko();
+
+  // Felgi 3D na koncu: gdy karta graficzna nie da rady, zostaje zdjecie start.jpg.
+  document.fonts.load('italic 800 40px "Barlow Condensed"').catch(() => {}).then(() => {
+    try { F = window.Felga3D.nowa($('scena'), { kreci: true }); F.ustaw(wzory[nr].p); F.kolor(kolor); $('scena').classList.add('jest'); G = window.Felga3D.nowa($('proba'), { obrot: -0.5 }); G.ustaw(Object.assign({}, BAZA, ust)); } catch (e) { if (!F) $('scena').classList.remove('jest'); if (!G) $('proba').style.background = 'url(../docs/img/start.jpg) center/contain no-repeat'; }
+    if (location.hash) { const e = document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView(); }
+  });
+}
+</script>
+</body>
+</html>
