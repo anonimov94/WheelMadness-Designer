@@ -17,6 +17,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 .start .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:center}
 .start h1{font-size:clamp(40px,5.5vw,84px);line-height:1;letter-spacing:-.035em}.start .g p{font-size:19px;max-width:44ch;margin:22px 0 28px}
 .start .g>div:first-child{padding:36px 0}
+.nowosc{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:0 18px;margin-bottom:18px;border-radius:99px;background:#fff;color:var(--ink);font-size:17px;text-decoration:none}.nowosc:hover{text-decoration:underline;text-underline-offset:3px}
 #scena{position:relative;align-self:end;width:min(100%,calc(100svh - 230px),700px);min-width:min(100%,430px);aspect-ratio:1;margin:0 auto -34px;background:url(../docs/img/start.jpg) center/100%}#scena.jest{background:none}
 #scena::before{content:"";position:absolute;z-index:-1;left:20%;right:10%;bottom:2.5%;height:7.5%;border-radius:50%;background:#c4402e}
 .wybor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:center;min-height:156px;padding:44px 0 22px}
@@ -33,6 +34,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 <section class="start">
   <div class="g">
     <div>
+      <a class="nowosc" id="nowosc" href="#designs"><span class="en"><b>New:</b> 20 wheels in 90s style</span><span class="pl"><b>Nowe:</b> 20 felg w stylu lat 90.</span></a>
       <h1><span class="en">Design your wheels. Print them. Drive them on your RC&nbsp;car!</span><span class="pl">Zaprojektuj felgi. Wydrukuj i&nbsp;jeździj na&nbsp;żywo swoim&nbsp;RC!</span></h1>
       <p><span class="en"><b>Print your own wheels!</b> The free designer runs in your browser and saves a file for a 3D printer. Pick a design, move the sliders and see every change at once.</span><span class="pl"><b>Wydrukuj sobie felgi!</b> Darmowy kreator działa w przeglądarce i zapisuje plik do drukarki 3D. Wybierz wzór, ruszaj suwakami i od razu patrz, co się zmienia.</span></p>
       <div class="cta"><a class="btn main" href="designer.html"><span class="en">Open the designer</span><span class="pl">Otwórz kreator</span></a><a class="btn" href="#rc"><span class="en">Wheels for RC cars</span><span class="pl">Felgi do RC</span></a><a class="btn" href="#download"><span class="en">Download</span><span class="pl">Pobierz</span></a></div>
@@ -144,10 +146,10 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
   const przyciski = (el, l, wyb, klik) => { el.innerHTML = l.map((x) => `<button type="button" data-w="${x[0]}" aria-pressed="${String(x[0]) === String(wyb)}"${x[2] ? ` aria-label="${WM.esc(x[2])}" title="${WM.esc(x[2])}"` : ''}>${x[1]}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) { for (const c of el.children) c.setAttribute('aria-pressed', String(c === b)); klik(b.dataset.w); } }; };
 
   // ---- pierwszy ekran: felga, miniatury i kolory ----
-  const START = { 40: 'srebrny', 46: 'zloty', 41: 'niebieski', 52: 'srebrny', 44: 'grafit', 54: 'zloty', 35: 'braz', 31: 'czerwony', 6: 'niebieski', 48: 'srebrny' };
-  let nr = 40, kolor = 'srebrny', F = null, G = null;
+  const START = { 52: 'srebrny', 54: 'zloty', 64: 'czerwony', 48: 'srebrny', 50: 'grafit', 40: 'srebrny', 46: 'zloty', 41: 'niebieski', 44: 'grafit', 35: 'braz' };
+  let nr = 52, kolor = 'srebrny', F = null, G = null;
   function start() {
-    przyciski($('mini'), [40, 46, 41, 52, 44, 54, 35, 31, 6, 48].map((i) => [i, `<img src="${zdjecie(i)}" alt="" width="72" height="72">`, nazwa(i)]), nr, (w) => { nr = +w; kolor = START[nr]; pokaz(true); });
+    przyciski($('mini'), [52, 54, 64, 48, 50, 40, 46, 41, 44, 35].map((i) => [i, `<img src="${zdjecie(i)}" alt="" width="72" height="72">`, nazwa(i)]), nr, (w) => { nr = +w; kolor = START[nr]; pokaz(true); });
     pokaz(false);
   }
   function pokaz(zmiana) {
@@ -172,11 +174,12 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
   const RODZAJ = wzory.map((w) => { const p = Object.assign(window.WheelGen.defaults(), w.p); return p.typ === 1 ? 'rc' : p.tarcza ? 'tarcza' : p.wzor === 0 || p.wzor === 4 ? 'siatka' : 'ramiona'; });
   let co = 'wszystkie';
   function galeria() {
-    const L = [['wszystkie', 'All', 'Wszystkie'], ['lata90', '90s style', 'Lata 90.'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'lata90' ? i >= 47 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
+    const L = [['wszystkie', 'All', 'Wszystkie'], ['lata90', '90s style', 'Lata 90.'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'lata90' ? i >= 47 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => i).sort((a, b) => (b >= 47) - (a >= 47) || a - b).map((i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
     przyciski($('filtr'), L.map((x) => [x[0], `${T(x[1], x[2])} (${wzory.filter((_, i) => pas(i, x[0])).length})`]), co, (k) => { co = k; lista(); }); lista();
   }
   // Felgi RC do druku: pierwsza duza (5 ramion), reszta obok.
   const rc = () => { const L = RODZAJ.map((r, i) => (r === 'rc' ? i : -1)).filter((i) => i >= 0 && i !== 18 && i !== 15 && i !== 17); $('felgirc').innerHTML = [18, ...L].map((i) => `<a href="designer.html#preset=${i}" title="${WM.esc(nazwa(i))}"><img src="${zdjecie(i)}" alt="${WM.esc(nazwa(i))}" width="480" height="480" loading="lazy"></a>`).join(''); };
+  $('nowosc').onclick = () => { co = 'lata90'; galeria(); };
   const wszystko = () => { start(); rc(); suwaki(); galeria(); };
   document.addEventListener('wm-lang', wszystko); wszystko();
 

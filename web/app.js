@@ -153,13 +153,17 @@
 
   // ---- presety -------------------------------------------------------------------------------------
   const sel = $('preset');
+  // Najnowsze wzory (lata 90.) sa pokazywane jako pierwsze, na liscie i na pasku. Numery wzorow sie nie zmieniaja.
+  const NOWE = PRESETY.map((_, i) => i).filter((i) => PRESETY[i][0].startsWith('90s:')), RESZTA = PRESETY.map((_, i) => i).filter((i) => !NOWE.includes(i));
   // Lista wzorow: wbudowane, z repozytorium i wlasne.
   function fillPresets(selected) {
     sel.innerHTML = '';
     const o0 = document.createElement('option'); o0.value = ''; o0.textContent = T('— ready-made designs —', '— gotowe wzory —'); sel.appendChild(o0);
-    const g1 = document.createElement('optgroup'); g1.label = T('Built-in', 'Wbudowane');
-    BUILTIN.forEach((b, i) => { const o = document.createElement('option'); o.value = 'b' + i; o.textContent = TT(PRESETY[i]); g1.appendChild(o); });
-    sel.appendChild(g1);
+    for (const [en, pl, L] of [['New: 90s style', 'Nowe: lata 90.', NOWE], ['Other designs', 'Pozostałe wzory', RESZTA]]) {
+      const g1 = document.createElement('optgroup'); g1.label = T(en, pl);
+      L.forEach((i) => { const o = document.createElement('option'); o.value = 'b' + i; o.textContent = TT(PRESETY[i]); g1.appendChild(o); });
+      sel.appendChild(g1);
+    }
     const rn = Object.keys(REPO);
     if (rn.length) {
       const g3 = document.createElement('optgroup'); g3.label = T('From the repository', 'Z repozytorium');
@@ -179,7 +183,7 @@
   const pas = $('wzory-pasek'); pas.hidden = WM.solo; $('view').classList.toggle('bez-paska', WM.solo);
   function miniatury() {
     if (WM.solo) return;
-    pas.innerHTML = BUILTIN.map((b, i) => '<button type="button" data-i="' + i + '" title="' + esc(TT(PRESETY[i])) + '" aria-label="' + esc(TT(PRESETY[i])) + '"><img src=' + JSON.stringify(ZDJECIA + String(i).padStart(2, '0') + '.jpg') + ' alt="" width="62" height="62" loading="lazy"></button>').join(''); zaznaczMiniature();
+    pas.innerHTML = NOWE.concat(RESZTA).map((i) => '<button type="button" data-i="' + i + '" title="' + esc(TT(PRESETY[i])) + '" aria-label="' + esc(TT(PRESETY[i])) + '"><img src=' + JSON.stringify(ZDJECIA + String(i).padStart(2, '0') + '.jpg') + ' alt="" width="62" height="62" loading="lazy"></button>').join(''); zaznaczMiniature();
   }
   function zaznaczMiniature() {
     for (const b of pas.children) { const tak = 'b' + b.dataset.i === sel.value; b.setAttribute('aria-pressed', String(tak));

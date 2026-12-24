@@ -1,7 +1,7 @@
 # Buduje strony z folderu web/ do docs/ (GitHub Pages). Uzycie: python tools/buduj_web.py
 # Zrodla sa TYLKO w web/ (strony) oraz docs/img i docs/fonts (zdjecia i czcionki). Reszte docs/*.html, *.css, *.js, lib/ ten skrypt zapisuje od nowa.
 # docs/WheelMadness-Designer.html = caly kreator w jednym pliku, dziala bez internetu.
-import base64, os, re
+import base64, hashlib, os, re
 R = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); J = lambda *p: os.path.join(R, *p)
 rd = lambda *p: open(J(*p), encoding='utf-8').read()
 STRONY = ['index.html', 'designer.html', 'docs.html']; JEDEN = 'WheelMadness-Designer.html'
@@ -27,6 +27,9 @@ assert not re.search(r'(?:src|href)="(?!https?:|data:|#|\$)[^"]', h), re.search(
 pliki[JEDEN] = h
 for n in STRONY:
     for x in re.findall(r'(?:src|href)="([^":#$]+?)(?:#[^"]*)?"', pliki[n]): assert x in pliki or x in zasoby or os.path.exists(J('docs', x)), (n, x)
+# Skroty tresci w adresach (app.js?v=...): po zmianie przegladarka od razu bierze nowe pliki, a nie stare z pamieci.
+skrot = lambda x: x + '?v=' + hashlib.sha1(pliki[x].encode()).hexdigest()[:8]
+for n in STRONY: pliki[n] = re.sub(r'(<(?:script src|link rel="stylesheet" href)=")([\w./]+)(")', lambda m: m[1] + skrot(m[2]) + m[3], pliki[n])
 for n, s in pliki.items():
     p = J('docs', n); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8', newline='\n').write(s)
 open(J('docs/.nojekyll'), 'w').close(); print('docs/', len(pliki), 'plikow, wersja', WER, '|', JEDEN, len(h) // 1024, 'KB')
