@@ -12,7 +12,7 @@ Design your own alloy wheels in the browser with a live 3D preview, then 3D prin
 
 ## What you can design
 
-- 47 ready-made designs to start from, 147 settings to change them
+- 67 ready-made designs to start from, 153 settings to change them
 - A hex hub that turns any design into a 1:10 RC wheel: 52 mm, 1.9″ or 2.2″, with a 12 mm hex
 - Rim diameter, width, offset (ET), lip and centre groove, in the units used on real wheels
 - Spokes in many styles: straight, twisted, Y, mesh, turbine, concave, thicker or thinner step by step from the hub to the rim
@@ -24,6 +24,10 @@ Design your own alloy wheels in the browser with a live 3D preview, then 3D prin
 ![Twelve of the ready-made designs](docs/img/designs.jpg)
 
 *Models exported from the designer and rendered in Blender.*
+
+![Twenty designs in 90s style](docs/img/90s.jpg)
+
+*The 20 newest designs, in 90s style: parallel spokes, a sawblade, a turbofan, 100 wires with a spinner nut and more.*
 
 ## Print a wheel for your RC car
 

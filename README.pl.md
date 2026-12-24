@@ -12,7 +12,7 @@ Zaprojektuj własne felgi w przeglądarce, z podglądem 3D na żywo, a potem wyd
 
 ## Co możesz zaprojektować
 
-- 47 gotowych wzorów na start i 147 ustawień do ich zmiany
+- 67 gotowych wzorów na start i 153 ustawienia do ich zmiany
 - Piasta hex, która z każdego wzoru robi felgę RC 1:10: 52 mm, 1,9″ albo 2,2″, z hexem 12 mm
 - Średnica, szerokość, odsadzenie (ET), rant i rowek środkowy, w jednostkach prawdziwych felg
 - Ramiona w wielu stylach: proste, skręcone, Y, siatka, turbina, concave, grubsze albo cieńsze krok po kroku od piasty do obręczy
@@ -24,6 +24,10 @@ Zaprojektuj własne felgi w przeglądarce, z podglądem 3D na żywo, a potem wyd
 ![Dwanaście gotowych wzorów](docs/img/designs.jpg)
 
 *Modele zapisane z kreatora, zdjęcia zrobione w Blenderze.*
+
+![Dwadzieścia wzorów w stylu lat 90.](docs/img/90s.jpg)
+
+*20 najnowszych wzorów, w stylu lat 90.: równoległe ramiona, piła, turbowentylator, 100 drutów z nakrętką motylkową i inne.*
 
 ## Wydrukuj felgę do swojego RC
 

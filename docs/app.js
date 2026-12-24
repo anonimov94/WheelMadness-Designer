@@ -181,16 +181,19 @@
     if (WM.solo) return;
     pas.innerHTML = BUILTIN.map((b, i) => '<button type="button" data-i="' + i + '" title="' + esc(TT(PRESETY[i])) + '" aria-label="' + esc(TT(PRESETY[i])) + '"><img src=' + JSON.stringify(ZDJECIA + String(i).padStart(2, '0') + '.jpg') + ' alt="" width="62" height="62" loading="lazy"></button>').join(''); zaznaczMiniature();
   }
-  function zaznaczMiniature() { for (const b of pas.children) b.setAttribute('aria-pressed', String('b' + b.dataset.i === sel.value)); }
+  function zaznaczMiniature() {
+    for (const b of pas.children) { const tak = 'b' + b.dataset.i === sel.value; b.setAttribute('aria-pressed', String(tak));
+      if (tak && (b.offsetLeft < pas.scrollLeft || b.offsetLeft + b.offsetWidth > pas.scrollLeft + pas.clientWidth)) pas.scrollLeft = b.offsetLeft - (pas.clientWidth - b.offsetWidth) / 2; }   // wybrany wzor ma byc widoczny
+  }
   pas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { sel.value = 'b' + b.dataset.i; sel.dispatchEvent(new Event('change')); } });
   pas.addEventListener('wheel', (e) => { if (!e.deltaX && e.deltaY) { pas.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   // Preset wbudowany ustawia wzor i uklad, ale zachowuje srednice i ET.
   const CUT_KEYS = [];
   for (const pre of ['wa', 'wb']) for (const k of Object.keys(W.defaults())) if (k.indexOf(pre + '_') === 0) CUT_KEYS.push(k);
-  const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
+  const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'pret_grupa', 'pret_grupa_kat', 'pret_grupa_typ', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
     'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
     'pierscien', 'pierscien_szer', 'pierscien_grub', 'sruby_typ', 'sruby_liczba', 'sruby_m', 'sruby_poz', 'sruby_wyst', 'sruby_kat0', 'sruby_grupa', 'sruby_grupa_kat', 'piasta_grub', 'piasta_wkles', 'srub_gleb',
-    'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'nakretki', 'nakretki_wys', 'srub_kat0']);
+    'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'zeb_skret', 'nakretki', 'nakretki_wys', 'srub_kat0']);
   sel.addEventListener('change', () => {
     const v = sel.value;
     if (!v) return;

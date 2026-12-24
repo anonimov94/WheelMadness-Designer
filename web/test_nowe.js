@@ -82,6 +82,29 @@ for (const k of [1, 2]) t('nakretki kola ' + k, { ...HB, nakretki: k, nakretki_w
 t('sruby kola obrocone o 36 stopni', { ...HB, srub_kat0: 36, nakretki: 1 }, (P, p) => { const kat = (m, a) => m.p.some((q) => Math.hypot(q[0] - p.pcd / 2 * Math.cos(a), q[2] - P.RF - p.pcd / 2 * Math.sin(a)) < 0.02), A = W.build({ ...p, srub_kat0: 0 }); return kat(P.bolts, Math.PI / 5) && !kat(P.bolts, 0) && kat(A.bolts, 0) && blisko(vol(P.hub), vol(A.hub), 1e-6); });
 t('RC: nowe narzedzia nie psuja felgi', { ...W.rcPatch(), srodek_wsun: 30, tarcza_concave: 4, faldy: 5, faldy_wys: 1, faldy_szer: 2, faldy_szer2: 5, nakretki: 1, zeb_liczba: 5, wa_on: true, wa_ramka: 1, wa_ramka_wys: 0.6 }, (P) => P.bolts.f.length === 0);
 
+// ---- lata 90: skos okna, ramiona w grupie, skret zeberek, nakretka motylkowa ----
+const OK = { ...TD, wa_on: true, wa_ksztalt: 10, wa_a: 50, wa_b: 70, wa_zaokr: 8, wa_liczba: 9, wa_r: 150, wa_gladkosc: 96 };
+for (const s of [-90, -40, 15, 40, 90]) t('skos okna ' + s + ': pole bez zmian, brzeg obrocony', { ...OK, wa_skos: s, wa_liczba: 1 }, (P) => {
+  const kat = (a, b) => { const q = P.disc.p.map((q) => [promien(P, q), Math.atan2(q[2] - P.RF, q[0]) * 180 / Math.PI]).filter((q) => q[0] > a && q[0] < b && Math.abs(q[1]) < 90); return q.reduce((x, y) => x + y[1], 0) / q.length; };
+  return P.cuts.placed === 1 && Math.abs(kat(184.9, 185.1) - kat(114.9, 115.1) - s) < 6 && blisko(vol(plaska.disc) - vol(P.disc), 8 * (50 * 70 - (4 - Math.PI) * 64), 0.015); });
+t('skos dotyczy tylko okna', { ...OK, wa_ksztalt: 3, wa_skos: 40 }, (P, p) => JSON.stringify(P.disc.p) === JSON.stringify(W.build({ ...p, wa_skos: 0 }).disc.p));
+for (const typ of [0, 1]) for (const g of [2, 3, 4, 6]) t('ramiona w grupie: 5 x ' + g + ', uklad ' + typ, { ...S, pret_szer: 14, pret_grupa: g, pret_grupa_typ: typ, pret_grupa_kat: 7 }, (P) => {
+  let dl = 0; for (let i = 0; i < g; ++i) { const l = typ ? (i - (g - 1) / 2) * 7 * Math.PI / 180 * 200 : 0; dl += Math.sqrt(200 * 200 - l * l) - Math.sqrt(78 * 78 - l * l); }   // dlugosc ramienia odsunietego w bok o l
+  return P.rBars.components === 5 * g && blisko(vol(P.bars), 5 * 14 * 24 * dl, 0.015); });
+for (const wz of [0, 2, 3, 4]) t('ramiona w grupie, styl ' + wz, { ...S, wzor: wz, pret_szer: 12, skret: 20, pret_grupa: 3, pret_grupa_typ: 1 }, (P, p) => P.rBars.components === 3 * W.build({ ...p, pret_grupa: 1 }).rBars.components);
+t('grupa rownolegla: staly odstep od piasty do obreczy', { ...S, n_pretow: 2, pret_szer: 10, pret_grupa: 2, pret_grupa_typ: 1, pret_grupa_kat: 12 }, (P) => { const lat = 6 * Math.PI / 180 * 200, y = P.bars.p.filter((q) => q[0] > 0).map((q) => Math.abs(q[2] - P.RF)); return Math.abs(Math.min(...y) - lat + 5) < 0.01 && Math.abs(Math.max(...y) - lat - 5) < 0.01 ? 'odsuniecie ' + lat.toFixed(1) + ' mm' : (console.log('    ' + Math.min(...y) + ' ' + Math.max(...y) + ' ' + lat), false); });
+t('grupa 1 nie zmienia siatki', { ...S, pret_grupa: 1, pret_grupa_kat: 33, pret_grupa_typ: 1 }, (P) => JSON.stringify(P.bars.p) === JSON.stringify(W.build(Object.assign(W.defaults(), S)).bars.p));
+t('najwyzej 360 ramion', { ...S, n_pretow: 180, pret_szer: 1, pret_gleb: 2, np: 4, pret_grupa: 6 }, (P) => P.rBars.components === 360);
+for (const typ of [0, 1]) t('otwory na ramionach w grupie, uklad ' + typ, { ...S, pret_szer: 16, pret_szer2: 15, pret_grupa: 3, pret_grupa_typ: typ, pret_grupa_kat: 8, wa_on: true, wa_a: 6, wa_wiaz: 1, wa_r: 150, wa_gladkosc: 48 }, (P, p) => P.cuts.placed === 15 && blisko(vol(W.build({ ...p, wa_on: false }).bars) - vol(P.bars), 15 * Math.PI * 9 * 24, 0.03));
+t('skret zeberek', { ...TD, zeb_liczba: 1, zeb_kat0: 0, zeb_od: 50, zeb_do: 90, zeb_skret: 30, zeb_szer: 2, zeb_szer2: 2 }, (P) => { const q = P.extra.p.map((q) => [promien(P, q), Math.atan2(q[2] - P.RF, q[0]) * 180 / Math.PI]).sort((a, b) => a[0] - b[0]); return Math.abs(q[0][1]) < 1 && Math.abs(q[q.length - 1][1] - 30) < 1; });
+for (const d of [3, 4]) for (const sr of [0, 90, 250]) t('nakretka motylkowa ' + d + ', srednica ' + sr, { ...HB, dekielek: d, dekielek_sr: sr, dekielek_wys: 30 }, (P) => { const r = P.extra.p.map((q) => promien(P, q)); return P.rExtra.components === (d === 3 ? 4 : 3) && Math.max(...r) < 1.33 * 84 && vol(P.extra) > 0; });
+for (const o of [{ dekielek_wys: 1 }, { dekielek_wys: 60 }, { piasta_wkles: -30 }, { piasta_wkles: 40, piasta_grub: 60 }]) t('nakretka motylkowa ' + JSON.stringify(o), { ...HB, dekielek: 3, dekielek_sr: 128, ...o });
+// losowe: nowe narzedzia razem ze starymi
+{ let s9 = 90; const R = (a, b) => { s9 = (s9 * 1103515245 + 12345) & 0x7fffffff; return a + (b - a) * s9 / 0x7fffffff; }, I = (a, b) => Math.floor(R(a, b + 0.999));
+  for (let i = 0; i < 160; ++i) { const o = { wzor: I(0, 4), n_pretow: I(2, 10), skret: R(-90, 90), pret_szer: R(3, 40), pret_gleb: R(4, 40), pret_szer2: I(0, 1) ? R(3, 40) : 0, pret_faza: I(0, 1) ? R(0, 8) : 0, pret_concave: I(0, 1) ? R(-40, 80) : 0, pret_grupa: I(1, 6), pret_grupa_kat: R(1, 40), pret_grupa_typ: I(0, 1), pret_rozstaw: R(0, 40), pret_podzial: R(0, 90), np: I(6, 24), segmenty: 48, tarcza: I(0, 1) > 0, tarcza_z: R(0, 40), tarcza_concave: I(0, 1) ? R(-30, 60) : 0, zeb_liczba: I(0, 9), zeb_skret: R(-180, 180), zeb_od: R(10, 60), zeb_do: R(60, 100), dekielek: I(0, 4), dekielek_sr: I(0, 1) ? R(5, 250) : 0, dekielek_wys: R(1, 60), srednica_cale: R(14, 24), szerokosc_j: R(6, 13) };
+    for (const w of ['wa', 'wb']) Object.assign(o, { [w + '_on']: I(0, 2) > 0, [w + '_cel']: I(0, 3), [w + '_ksztalt']: I(0, 2) ? 10 : I(0, 9), [w + '_skos']: R(-90, 90), [w + '_a']: R(4, 90), [w + '_b']: R(4, 100), [w + '_zaokr']: R(0, 30), [w + '_wiaz']: I(0, 3), [w + '_liczba']: I(1, 20), [w + '_r']: R(80, 220), [w + '_gladkosc']: I(6, 40), [w + '_ramka']: I(0, 1) ? 0 : R(1, 12) });
+    t('~losowa lata 90 ' + i, o); if (i % 2) t('~losowa hex lata 90 ' + i, { ...o, typ: 2 }); } }
+
 // ---- otwory w nowych ramionach ----
 const pelne = (o) => vol(W.build(Object.assign(W.defaults(), o)).bars);
 for (const [nz, o] of [['zwezane', { ...S, pret_szer2: 24 }], ['z faza i rowkiem', { ...S, pret_faza: 4, pret_rowek: 40, pret_rowek_gl: 5 }], ['concave', { ...S, szerokosc_j: 12, pret_concave: 40 }]])
@@ -124,7 +147,7 @@ for (let i = 0; i < 150; ++i) {
   for (const w of ['wa', 'wb']) Object.assign(o, { [w + '_on']: true, [w + '_ksztalt']: ca(0, 10), [w + '_a']: od(4, 160), [w + '_b']: od(4, 120), [w + '_zaokr']: od(0, 40), [w + '_obrot']: od(-180, 180), [w + '_szyk']: ca(0, 2), [w + '_liczba']: ca(1, 20), [w + '_r']: od(60, 260), [w + '_rzedy']: ca(1, 5), [w + '_gladkosc']: ca(6, 40), [w + '_ramka']: los() < 0.5 ? 0 : od(0.5, 40), [w + '_ramka_wys']: od(0.5, 40) });
   t('losowa tarcza ' + i, o, (P) => ['hub', 'disc', 'extra', 'bolts'].every((c) => P[c].p.every((q) => q.every(Number.isFinite))));
 }
-t('gotowych wzorow jest 47', {}, () => W.presety().length === 47);
+t('gotowych wzorow jest 67', {}, () => W.presety().length === 67);
 
 // ---- piasta hex (typ 2): kazdy wzor samochodowy jako felga RC 1:10 ----
 const RH = (p) => Math.max(1, p.rc_hex + p.rc_hex_luz) / 2 / Math.cos(Math.PI / 6);
@@ -142,7 +165,7 @@ for (const x of AUTA) {
   for (const [d, s] of [[48.3, 25], [55.9, 38]]) t('~hex ' + d + ' mm: ' + x.nazwa, { ...x.p, typ: 2, rc_srednica: d, rc_szer: s, segmenty: 48 }, (P, p) => hex(P, p));
 }
 const RCZ = { rc_srednica: [20, 120], rc_szer: [8, 60], rc_et: [-10, 15], rc_grub: [0.6, 4], rc_studnia: [0.5, 6], rc_rant: [0.3, 4], rc_siedz: [1, 12], rc_hex: [4, 24], rc_hex_luz: [0, 1], rc_hex_gleb: [1, 14], rc_os: [1, 10], rc_naboj_grub: [3, 20] };
-for (const i of [0, 3, 26, 27, 32, 41, 44]) for (const k of Object.keys(RCZ)) for (const v of RCZ[k]) t('~hex skrajne ' + k + '=' + v + ' wzor ' + i, { ...W.presety()[i].p, typ: 2, segmenty: 48, [k]: v });
+for (const i of [0, 3, 26, 27, 32, 41, 44, 48, 52, 54, 57]) for (const k of Object.keys(RCZ)) for (const v of RCZ[k]) t('~hex skrajne ' + k + '=' + v + ' wzor ' + i, { ...W.presety()[i].p, typ: 2, segmenty: 48, [k]: v });
 t('hex: wzor wraca do auta bez zmian', {}, () => { const a = W.presety()[3].p, p = Object.assign(W.defaults(), a, { typ: 2 }); W.build(p); p.typ = 0; return JSON.stringify(W.build(p).bars.p) === JSON.stringify(W.build(Object.assign(W.defaults(), a)).bars.p); });
 
 // ---- losowe kombinacje (powtarzalne) ----

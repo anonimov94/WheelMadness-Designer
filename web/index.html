@@ -59,7 +59,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
   <div class="in">
     <div class="o">
       <h2><span class="en">Move a slider, watch it change</span><span class="pl">Rusz suwakiem i&nbsp;patrz, co się zmienia</span></h2>
-      <p class="mut"><span class="en">These are 6 of the 147 settings in the designer. Each one has a plain name and a hint, in English and Polish.</span><span class="pl">To 6 ze 147 ustawień kreatora. Każde ma prostą nazwę i podpowiedź, po polsku i angielsku.</span></p>
+      <p class="mut"><span class="en">These are 6 of the 153 settings in the designer. Each one has a plain name and a hint, in English and Polish.</span><span class="pl">To 6 ze 153 ustawień kreatora. Każde ma prostą nazwę i podpowiedź, po polsku i angielsku.</span></p>
     </div>
     <div class="lab">
       <div id="proba" role="img" data-en-aria="Wheel built from the sliders next to it" data-pl-aria="Felga zbudowana z suwaków obok"></div>
@@ -104,7 +104,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 </style>
 <section class="band szary" id="designs">
   <div class="in">
-    <h2><span class="en">47 designs to start from</span><span class="pl">47 wzorów na start</span></h2>
+    <h2><span class="en">67 designs to start from</span><span class="pl">67 wzorów na start</span></h2>
     <p class="mut" style="margin-top:14px;font-size:19px"><span class="en">Click one to open it in the designer, change anything and save your own.</span><span class="pl">Kliknij, żeby otworzyć wzór w kreatorze, zmień, co chcesz, i zapisz własny.</span></p>
     <div id="filtr" role="group" data-en-aria="Kind of design" data-pl-aria="Rodzaj wzoru"></div>
     <div id="galeria"></div>
@@ -144,10 +144,10 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
   const przyciski = (el, l, wyb, klik) => { el.innerHTML = l.map((x) => `<button type="button" data-w="${x[0]}" aria-pressed="${String(x[0]) === String(wyb)}"${x[2] ? ` aria-label="${WM.esc(x[2])}" title="${WM.esc(x[2])}"` : ''}>${x[1]}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) { for (const c of el.children) c.setAttribute('aria-pressed', String(c === b)); klik(b.dataset.w); } }; };
 
   // ---- pierwszy ekran: felga, miniatury i kolory ----
-  const START = { 40: 'srebrny', 46: 'zloty', 41: 'niebieski', 24: 'zloty', 44: 'grafit', 28: 'srebrny', 35: 'braz', 31: 'czerwony', 6: 'niebieski', 32: 'srebrny' };
+  const START = { 40: 'srebrny', 46: 'zloty', 41: 'niebieski', 52: 'srebrny', 44: 'grafit', 54: 'zloty', 35: 'braz', 31: 'czerwony', 6: 'niebieski', 48: 'srebrny' };
   let nr = 40, kolor = 'srebrny', F = null, G = null;
   function start() {
-    przyciski($('mini'), [40, 46, 41, 24, 44, 28, 35, 31, 6, 32].map((i) => [i, `<img src="${zdjecie(i)}" alt="" width="72" height="72">`, nazwa(i)]), nr, (w) => { nr = +w; kolor = START[nr]; pokaz(true); });
+    przyciski($('mini'), [40, 46, 41, 52, 44, 54, 35, 31, 6, 48].map((i) => [i, `<img src="${zdjecie(i)}" alt="" width="72" height="72">`, nazwa(i)]), nr, (w) => { nr = +w; kolor = START[nr]; pokaz(true); });
     pokaz(false);
   }
   function pokaz(zmiana) {
@@ -168,11 +168,11 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
     link();
   }
 
-  // ---- galeria: 47 zdjec z tools/zdjecia_wzorow.py ----
+  // ---- galeria: 67 zdjec z tools/zdjecia_wzorow.py ----
   const RODZAJ = wzory.map((w) => { const p = Object.assign(window.WheelGen.defaults(), w.p); return p.typ === 1 ? 'rc' : p.tarcza ? 'tarcza' : p.wzor === 0 || p.wzor === 4 ? 'siatka' : 'ramiona'; });
   let co = 'wszystkie';
   function galeria() {
-    const L = [['wszystkie', 'All', 'Wszystkie'], ['nowe', 'Newest', 'Najnowsze'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'nowe' ? i >= 27 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
+    const L = [['wszystkie', 'All', 'Wszystkie'], ['lata90', '90s style', 'Lata 90.'], ['ramiona', 'Spokes', 'Ramiona'], ['siatka', 'Mesh', 'Siatki'], ['tarcza', 'Discs', 'Tarcze'], ['rc', 'RC cars', 'Modele RC']], pas = (i, k) => k === 'wszystkie' || (k === 'lata90' ? i >= 47 : RODZAJ[i] === k), lista = () => { $('galeria').innerHTML = wzory.map((_, i) => (pas(i, co) ? `<a href="designer.html#preset=${i}"><img src="${zdjecie(i)}" alt="" width="480" height="480" loading="lazy"><span>${WM.esc(nazwa(i))}</span></a>` : '')).join(''); };
     przyciski($('filtr'), L.map((x) => [x[0], `${T(x[1], x[2])} (${wzory.filter((_, i) => pas(i, x[0])).length})`]), co, (k) => { co = k; lista(); }); lista();
   }
   // Felgi RC do druku: pierwsza duza (5 ramion), reszta obok.

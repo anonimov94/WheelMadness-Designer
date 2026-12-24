@@ -1321,6 +1321,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       pret_szer2: 0, pret_gleb2: 0, pret_concave: 0, pret_faza: 0, pret_rowek: 0, pret_rowek_gl: 4, pret_podzial: 40,
       grad_g0: 100, grad_g1: 100, grad_g2: 100, grad_g3: 100, grad_g4: 100, grad_s0: 100, grad_s1: 100, grad_s2: 100, grad_s3: 100, grad_s4: 100, piasta_stozek: 0,
       srodek_wsun: 0, concave_ksz: 1.5, tarcza_concave: 0, faldy: 0, faldy_wys: 8, faldy_szer: 12, faldy_szer2: 50, faldy_kat0: 0,
+      pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
       stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
       tarcza: false, tarcza_grub: 8, tarcza_z: 8, tarcza_r0: 75, tarcza_d1: 0,
@@ -1339,7 +1340,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   function cutDefaults(pre, o) {
     const d = {
       on: false, cel: 0, ksztalt: 0, a: 30, b: 20, boki: 6, zaokr: 6, gladkosc: 32, obrot: 0,
-      szyk: 0, wiaz: 0, liczba: 10, r: 140, kat0: 0, rzedy: 1, odstep: 30, odstep2: 30, przes: 0, ramka: 0, ramka_wys: 3,
+      szyk: 0, wiaz: 0, liczba: 10, r: 140, kat0: 0, rzedy: 1, odstep: 30, odstep2: 30, przes: 0, ramka: 0, ramka_wys: 3, skos: 0,
     };
     Object.assign(d, o);
     const out = {};
@@ -1645,7 +1646,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   const maGradient = (p) => [0, 1, 2, 3, 4].some((i) => p['grad_g' + i] !== 100 || p['grad_s' + i] !== 100);
   // Czy ustawienia uzywaja czegos, czego nie umie stare, proste ramie. Gdy nie, siatka zostaje dokladnie taka jak dawniej.
   function noweRamiona(p) {
-    return !!p._hex || p.wzor > 2 || maGradient(p) || p.pret_szer2 > 0 || p.pret_gleb2 > 0 || p.pret_concave !== 0 || ((p.pret_boki | 0) === 4 && p.pret_obrot === 0 && (p.pret_faza > 0 || p.pret_rowek > 0));
+    return !!p._hex || p.wzor > 2 || (p.pret_grupa > 1 && (p.pret_grupa_typ | 0) === 1) || maGradient(p) || p.pret_szer2 > 0 || p.pret_gleb2 > 0 || p.pret_concave !== 0 || ((p.pret_boki | 0) === 4 && p.pret_obrot === 0 && (p.pret_faza > 0 || p.pret_rowek > 0));
   }
 
   // Wymiary wspolne dla wszystkich ramion felgi. Z0 = srodek przekroju przy piascie, hw = polowa szerokosci obreczy.
@@ -1677,18 +1678,21 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     const r = g.R0 + (g.R1 - g.R0) * t, l0 = g.lat0[para > 0 ? 1 : 0], k = t >= g.tp ? (g.lat1 - l0) / (1 - g.tp) : 0, lat = l0 + k * (t - g.tp);
     return [lat / r, (k * r - lat * (g.R1 - g.R0)) / (r * r)];
   }
+  // Ramie odsuniete w bok o lat mm od promienia: [kat na promieniu r, nachylenie r * pochodna kata]. Dzieki asin biegnie dokladnie rownolegle.
+  const wBok = (lat, r) => { const x = Math.max(-0.95, Math.min(0.95, lat / r)); return [Math.asin(x), -x / Math.sqrt(1 - x * x)]; };
   // Tor od t0 do t1. zn = kierunek skretu, para = 0 cala szprycha albo pien Y, -1 / 1 = lewe / prawe ramie Y, front = glebokosc fazy / rowka przekroju.
+  // lat = stale odsuniecie w bok (mm), gdy ramiona w grupie biegna rownolegle.
   // Przekroj stoi zawsze prostopadle do promienia, wiec fronty krzyzujacych sie ramion leza na tej samej wysokosci.
-  function torNowy(g, a0, zn, para, t0, t1, n, front) {
+  function torNowy(g, a0, zn, para, t0, t1, n, front, lat) {
     const T = { path: [], fr: [], len: [], kx: [], wys: null, koniec: g.koniec }, H = [], K = [], ref = para ? g.wa : g.w0;
     for (let k = 0; k <= n; ++k) {
-      const t = t0 + (t1 - t0) * k / n, r = g.R0 + (g.R1 - g.R0) * t, kp = para ? katPary(g, t, para) : [0, 0];
-      const a = a0 + zn * g.skret * t + para * kp[0], h = g.h(t);
+      const t = t0 + (t1 - t0) * k / n, r = g.R0 + (g.R1 - g.R0) * t, kp = para ? katPary(g, t, para) : [0, 0], od = lat ? wBok(lat, r) : [0, 0];
+      const a = a0 + zn * g.skret * t + para * kp[0] + od[0], h = g.h(t);
       const w = (!g.y ? g.w0 + (g.wb - g.w0) * t : para ? g.wa + (g.wb - g.wa) * (t - g.tp) / (1 - g.tp) : g.w0) * g.sz(t);
       const z = g.przod + t + g.C * g.wyg(t) + g.wyp * Math.sin(PI * t) - h / 2;
       T.path.push([r * Math.cos(a), r * Math.sin(a), z]);
       T.fr.push({ s: [-Math.sin(a), Math.cos(a), 0], u: [0, 0, 1] });
-      T.len.push(r - g.R0); T.kx.push(w / ref * skos(r * (zn * g.skret + para * kp[1]) / (g.R1 - g.R0)));
+      T.len.push(r - g.R0); T.kx.push(w / ref * skos(r * (zn * g.skret + para * kp[1]) / (g.R1 - g.R0) + od[1]));
       H.push(h); K.push(front > 0 ? Math.min(w / ref, h * 0.6 / front) : 1);
     }
     // Faza i rowek maleja razem z szerokoscia (ten sam kat), a tyl ramienia idzie za glebokoscia. Inne przekroje sa po prostu splaszczane.
@@ -1867,11 +1871,13 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       }
       case 10: {  // okno: wycinek pierscienia z zaokraglonymi rogami, dlugosc a (mm) wzdluz okregu o promieniu Rc, wysokosc b wzdluz promienia
         const am = Math.min(a, Rc * PI * 1.8), rc = Math.max(0.2, Math.min(c.zaokr, am / 2 - 0.1, b / 2 - 0.1)), seg = Math.max(3, Math.floor(gl / 4)), na = Math.max(3, Math.floor(gl / 4));
-        const P = (v, u) => { const r = Math.max(1, Rc + v), t = u / Rc; out.push([r * Math.cos(t) - Rc, r * Math.sin(t)]); };
+        const sk = (c.skos || 0) * PI / 180;   // skos: zewnetrzny brzeg obrocony wzgledem wewnetrznego, boki okna ida wtedy po spirali
+        const P = (v, u) => { const r = Math.max(1, Rc + v), t = u / Rc + sk * v / b; out.push([r * Math.cos(t) - Rc, r * Math.sin(t)]); };
         const X = b / 2 - rc, Y = am / 2 - rc, luk = (cx, cy, a0) => { for (let i = 0; i <= seg; ++i) { const t = a0 + (PI / 2) * i / seg; P(cx + rc * Math.cos(t), cy + rc * Math.sin(t)); } };
-        luk(X, Y, 0); luk(-X, Y, PI / 2);
+        const bok = (u, v0, v1) => { if (sk !== 0) for (let i = 1; i < na; ++i) P(v0 + (v1 - v0) * i / na, u); };
+        luk(X, Y, 0); bok(am / 2, X, -X); luk(-X, Y, PI / 2);
         for (let i = 1; i < na; ++i) P(-b / 2, Y - 2 * Y * i / na);
-        luk(-X, -Y, PI); luk(X, -Y, 1.5 * PI);
+        luk(-X, -Y, PI); bok(-am / 2, -X, X); luk(X, -Y, 1.5 * PI);
         for (let i = 1; i < na; ++i) P(b / 2, -Y + 2 * Y * i / na);
         break;
       }
@@ -2067,6 +2073,13 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     return !!p.prety && (c === 2 || c === 3 || (c === 0 && !p.tarcza));
   }
 
+  // Ramiona w grupie: polozenie ramion jednej grupy wzgledem jej srodka, [kat w radianach, odsuniecie w bok w mm]. Razem najwyzej 360 ramion.
+  // Promieniscie: kazde ramie obrocone o kat. Rownolegle: odstep w mm taki, jaki ten kat daje przy obreczy (R1), i wszedzie taki sam.
+  function grupaRamion(p, R1) {
+    const N = Math.max(2, p.n_pretow | 0), n = Math.max(1, Math.min(6, p.pret_grupa | 0 || 1, Math.floor(360 / N))), o = [];
+    for (let i = 0; i < n; ++i) { const d = (i - (n - 1) / 2) * p.pret_grupa_kat * PI / 180; o.push((p.pret_grupa_typ | 0) === 1 ? [0, d * R1] : [d, 0]); }
+    return o;
+  }
   // Srodki wyciec na ramionach: przy powiazaniu z ramionami ida za ich skretem i ustawiaja sie wzdluz ramienia. geo = {R0, R1, skret}.
   function srodkiNaRamionach(p, pre, geo) {
     const g = (k) => p[pre + '_' + k], w = g('wiaz') | 0;
@@ -2079,12 +2092,13 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     else if (p.wzor === 0) fam = [[1, 0], [-1, 0]];
     else if (p.wzor === 2 || w === 3) fam = [[1, -0.5 * roz], [1, 0.5 * roz]];
     else fam = [[1, 0]];
+    if (w !== 2) { const gr = grupaRamion(p, geo.R1); if (gr.length > 1) fam = gr.flatMap(([d, lat]) => fam.map(([zn, off, para]) => [zn, off + d, para, lat])); }
     for (let r = 0; r < rz; ++r) {
       const rad = g('r') + r * g('odstep'), dr = Math.max(1e-6, geo.R1 - geo.R0), t = (rad - geo.R0) / dr;
-      for (let k = 0; k < Nb; ++k) for (const [zn, off, para] of fam) {
+      for (let k = 0; k < Nb; ++k) for (const [zn, off, para, lat = 0] of fam) {
         if (para && w === 1 && t < geo.tp && para < 0) continue;   // w pniu Y jeden otwor, w ramionach po jednym na kazde
-        const kp = para && !(w === 1 && t < geo.tp) ? katPary(geo, t, para) : null;
-        const ang = kat0 + 2 * PI * k / Nb + off + zn * geo.skret * t + r * przes + (kp ? para * kp[0] : 0), dir = ang + Math.atan(rad * (zn * geo.skret + (kp ? para * kp[1] : 0)) / dr);
+        const kp = para && !(w === 1 && t < geo.tp) ? katPary(geo, t, para) : null, od = lat ? wBok(lat, rad) : [0, 0];
+        const ang = kat0 + 2 * PI * k / Nb + off + zn * geo.skret * t + r * przes + (kp ? para * kp[0] : 0) + od[0], dir = ang + Math.atan(rad * (zn * geo.skret + (kp ? para * kp[1] : 0)) / dr + od[1]);
         out.push({ x: rad * Math.cos(ang), y: rad * Math.sin(ang), ex: Math.cos(dir), ey: Math.sin(dir), rc: Math.abs(rad) });
         if (out.length >= 4000) return out;
       }
@@ -2098,7 +2112,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     const cellsOf = (bb) => { const o = []; for (let ix = Math.floor(bb[0] / cell); ix <= Math.floor(bb[2] / cell); ++ix) for (let iy = Math.floor(bb[1] / cell); iy <= Math.floor(bb[3] / cell); ++iy) o.push(ix + ',' + iy); return o; };
     for (const pre of ['wa', 'wb']) {
       if (!wycinaTu(p, pre, gdzie)) continue;
-      const c = { ksztalt: p[pre + '_ksztalt'], a: p[pre + '_a'], b: p[pre + '_b'], boki: p[pre + '_boki'], zaokr: p[pre + '_zaokr'], gladkosc: p[pre + '_gladkosc'] };
+      const c = { ksztalt: p[pre + '_ksztalt'], a: p[pre + '_a'], b: p[pre + '_b'], boki: p[pre + '_boki'], zaokr: p[pre + '_zaokr'], gladkosc: p[pre + '_gladkosc'], skos: p[pre + '_skos'] };
       const rot = p[pre + '_obrot'] * PI / 180, cr = Math.cos(rot), sr = Math.sin(rot);
       for (const ce of geo ? srodkiNaRamionach(p, pre, geo) : srodkiWyciec(p, pre)) {
         if (accepted.length >= 3000) break;
@@ -2427,12 +2441,19 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     revolve(m, zew.concat(wew.reverse()), segm);
     return true;
   }
-  // Dekielek na otworze srodkowym: 1 = okragly z wglebieniem, 2 = kolnierz z szesciokatna nakretka. Nigdy nie wchodzi na gniazda srub.
+  // Dekielek na otworze srodkowym: 1 = okragly z wglebieniem, 2 = kolnierz z szesciokatna nakretka; te dwa nigdy nie wchodza na gniazda srub.
+  // 3 / 4 = centralna nakretka motylkowa z 3 albo 2 skrzydelkami; moze zaslonic cala piaste razem ze srubami.
   function buildDekielek(m, p, segm) {
-    const { cr, rb, rb0, zfront } = wymiaryPiasty(p), max = rb - cr - 1;
+    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = typ > 2 ? Rin - 1 : rb - cr - 1;
     const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : rb0 + 4)), wys = Math.max(1, p.dekielek_wys);
     const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3, ns = Math.max(24, Math.min(96, segm));
-    if ((p.dekielek | 0) === 2) {
+    if (typ > 2) {
+      const z1 = zr + wys * 0.25, z2 = zr + Math.max(3, wys), c = Math.min(3, (z2 - z1) * 0.3);
+      bryla(m, [[R, z0], [R, z1 - 1], [R - 1, z1], [R * 0.62, z1 + (z2 - z1) * 0.35], [R * 0.5, z2 - c], [R * 0.5 - c, z2]], z2 - c * 0.5, ns, 0);
+      skrzydelka(m, typ === 3 ? 3 : 2, R * 0.2, R * 1.32, z1 + (z2 - z1) * 0.1, z2 - c * 0.6, R * 0.8, R * 0.5);
+      return;
+    }
+    if (typ === 2) {
       const k = Math.min(3, wys * 0.4), z1 = zr + k, z2 = Math.max(z1 + 1, zr + wys), rn = R * 0.78, c = Math.min(2.5, (z2 - z1) * 0.4);
       bryla(m, [[R, z0], [R, z1 - k * 0.4], [R - k * 0.4, z1]], z1, ns, 0);
       bryla(m, [[rn, z1 - 0.5], [rn, z2 - c], [rn - c, z2], [rn * 0.55, z2], [rn * 0.5, z2 - c]], z2 - c, 6, PI / 6);
@@ -2440,6 +2461,19 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     }
     const z1 = zr + wys, c = Math.min(2.5, wys * 0.4);
     bryla(m, [[R, z0], [R, z1 - c], [R - c, z1], [R * 0.84, z1], [R * 0.8, z1 - c], [R * 0.5, z1 - c * 0.55]], z1 - c * 0.4, ns, 0);
+  }
+  // Skrzydelka nakretki motylkowej: n lap od promienia r0 do r1, zwezanych od w0 do w1, z zaokraglonym koncem lekko podniesionym do przodu.
+  function skrzydelka(m, n, r0, r1, z0, z1, w0, w1) {
+    const k = 14, D = z1 - z0;
+    for (let i = 0; i < n; ++i) {
+      const a = PI / 2 + 2 * PI * i / n, C = Math.cos(a), S = Math.sin(a), ring = [];
+      for (let j = 0; j <= k; ++j) {
+        const s = Math.sin(PI / 2 * j / k), e = Math.max(0, (s - 0.6) / 0.4), w = (w0 + (w1 - w0) * s) * Math.sqrt(1 - 0.97 * e * e), r = r0 + (r1 - r0) * s, zt = z1 + D * 0.35 * s * s, zb = z0 + D * 0.55 * s, c = Math.min(w * 0.3, (zt - zb) * 0.35);
+        ring.push([[-w / 2, zb + c], [-w / 2 + c, zb], [w / 2 - c, zb], [w / 2, zb + c], [w / 2, zt - c], [w / 2 - c, zt], [-w / 2 + c, zt], [-w / 2, zt - c]].map((q) => m.v(r * C - q[0] * S, r * S + q[0] * C, q[1])));
+      }
+      for (let j = 0; j < k; ++j) sciana(m, ring[j], ring[j + 1]);
+      wachlarz(m, ring[0].slice().reverse()); wachlarz(m, ring[k]);
+    }
   }
   // Beadlock: gruby pierscien przykrecony do zewnetrznego rantu. Zwraca liczbe srub.
   function buildBeadlock(m, ms, p, H, GR, hw, RF, segm) {
@@ -2592,7 +2626,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       const a0 = p.zeb_kat0 * PI / 180 + 2 * PI * i / n, ring = [];
       for (let j = 0; j <= k; ++j) {
         const s = j / k;
-        ring.push(przekr(s).map((q, e) => { const r = r0 + (kon[e] - r0) * s, t = a0 + skret * Math.max(0, Math.min(1, (r0 + (r1 - r0) * s - R0) / (R1 - R0))), C = Math.cos(t), S = Math.sin(t); return m.v(r * C - q[0] * S, r * S + q[0] * C, q[1]); }));
+        ring.push(przekr(s).map((q, e) => { const r = r0 + (kon[e] - r0) * s, t = a0 + (p.zeb_skret || 0) * PI / 180 * s + skret * Math.max(0, Math.min(1, (r0 + (r1 - r0) * s - R0) / (R1 - R0))), C = Math.cos(t), S = Math.sin(t); return m.v(r * C - q[0] * S, r * S + q[0] * C, q[1]); }));
       }
       for (let j = 0; j < k; ++j) sciana(m, ring[j], ring[j + 1]);
       wachlarz(m, ring[0].slice().reverse()); wachlarz(m, ring[k]);
@@ -2734,22 +2768,22 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     const cinf = { placed: 0, poza: 0, zachodza: 0 };
     const naRam = zbierzWyciecia(p, 'ramiona', 0, 0, nowe ? g : { R0, R1, skret }, cinf);
     const zTorem = (T, s) => { if (!naRam.length || !wytnijRamie(P.bars, T, s.q, naRam)) sweep(P.bars, T, s.q, s.czapka); };
-    const ramie = (a0, zn) => zTorem(nowe ? torNowy(g, a0, zn, 0, 0, 1, np, caly.front) : torProsty(sciezka(a0, zn, R0, R1, Z0, Z1, skret, p.pret_wypuk, np)), caly);
-    for (let i = 0; i < N && p.prety; ++i) {
-      const a0 = 2 * PI * i / N;
+    const ramie = (a0, zn, lat) => zTorem(nowe ? torNowy(g, a0, zn, 0, 0, 1, np, caly.front, lat) : torProsty(sciezka(a0, zn, R0, R1, Z0, Z1, skret, p.pret_wypuk, np)), caly);
+    for (let i = 0; i < N && p.prety; ++i) for (const [dg, lat] of grupaRamion(p, R1)) {
+      const a0 = 2 * PI * i / N + dg;
       if (p.wzor > 2) {   // Y: pien, a z niego dwa ramiona; pien konczy sie troche dalej, wiec ich poczatek jest w nim schowany
         const te = Math.min(0.97, g.tp + 0.03);
-        if (g.tp > 0) zTorem(torNowy(g, a0, 1, 0, 0, te, Math.max(2, Math.round(np * te)), caly.front), caly);
-        for (const s of [-1, 1]) zTorem(torNowy(g, a0, 1, s, g.tp, 1, Math.max(3, Math.round(np * (1 - g.tp))), polowa.front), polowa);
-      } else if (p.wzor === 0) { ramie(a0, 1); ramie(a0, -1); }
-      else if (p.wzor === 2) for (const off of [-0.5, 0.5]) ramie(a0 + off * p.pret_rozstaw * PI / 180, 1);
-      else ramie(a0, 1);
+        if (g.tp > 0) zTorem(torNowy(g, a0, 1, 0, 0, te, Math.max(2, Math.round(np * te)), caly.front, lat), caly);
+        for (const s of [-1, 1]) zTorem(torNowy(g, a0, 1, s, g.tp, 1, Math.max(3, Math.round(np * (1 - g.tp))), polowa.front, lat), polowa);
+      } else if (p.wzor === 0) { ramie(a0, 1, lat); ramie(a0, -1, lat); }
+      else if (p.wzor === 2) for (const off of [-0.5, 0.5]) ramie(a0 + off * p.pret_rozstaw * PI / 180, 1, lat);
+      else ramie(a0, 1, lat);
     }
 
     // pierscien
     if (p.pierscien) {
       if (zb - za > 2) {
-        const n = Math.max(6, Math.floor((zb - za) / 2));
+        const n = Math.max(6, Math.floor((zb - za) / 2 + 1e-4));
         const ze = [], we = [];
         for (let i = 0; i <= n; ++i) {
           const z = za + (zb - za) * i / n;
@@ -2870,6 +2904,26 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       mk('Łuki i grzbiety', (p) => { p.srednica_cale = 22; p.szerokosc_j = 12.5; p.et = 65; p.studnia_gleb = 13; p.rant_wys = 12; p.wzor = 3; p.n_pretow = 5; p.skret = 0; p.pret_r0 = 50; p.pret_podzial = 62; p.pret_rozstaw = 20; p.pret_szer = 16; p.pret_szer2 = 10; p.pret_gleb = 20; p.pret_z = 28; p.pret_wypuk = 0; p.pret_faza = 5; p.pret_concave = 70; p.concave_ksz = 3; p.pierscien = false; p.srodek_wsun = 75; p.piasta_grub = 40; p.piasta_wkles = 0; p.srub_gleb = 18; p.piasta_stozek = 14; p.srub_kat0 = 36; p.tarcza = true; p.tarcza_grub = 14; p.tarcza_z = 30; p.tarcza_concave = 70; p.wa_on = true; p.wa_ksztalt = 8; p.wa_a = 170; p.wa_b = 140; p.wa_r = 170; p.wa_obrot = 180; p.wa_liczba = 5; p.wa_kat0 = 36; p.wa_ramka = 11; p.wa_ramka_wys = 7; p.wb_on = true; p.wb_ksztalt = 5; p.wb_a = 30; p.wb_b = 26; p.wb_r = 226; p.wb_liczba = 5; p.wb_kat0 = 0; p.wb_obrot = 180; p.dekielek = 1; p.dekielek_wys = 12; }, true),
       mk('Stożkowe ramiona', (p) => { p.srednica_cale = 22; p.szerokosc_j = 12.5; p.et = 65; p.studnia_gleb = 13; p.rant_wys = 12; p.wzor = 1; p.n_pretow = 5; p.skret = 0; p.pret_r0 = 60; p.pret_boki = 24; p.pret_szer = 24; p.pret_szer2 = 88; p.pret_gleb = 28; p.pret_gleb2 = 56; p.pret_z = 8; p.pret_wypuk = 0; p.pret_concave = 10; p.pierscien_szer = 44; p.pierscien_grub = 42; p.srodek_wsun = 75; p.piasta_grub = 34; p.piasta_wkles = -10; p.srub_gleb = 10; p.piasta_stozek = 0; p.srub_kat0 = 36; p.nakretki = 2; p.nakretki_wys = 18; }, true),
       mk('Rozdwojone ramiona, głęboki rant', (p) => { p.srednica_cale = 22; p.szerokosc_j = 12.5; p.et = 65; p.studnia_gleb = 13; p.rant_wys = 12; p.wzor = 3; p.n_pretow = 5; p.skret = 0; p.pret_podzial = 16; p.pret_rozstaw = 29; p.pret_szer = 54; p.pret_szer2 = 24; p.pret_gleb = 28; p.pret_gleb2 = 20; p.pret_z = 12; p.pret_wypuk = 0; p.pret_faza = 4; p.pret_rowek = 36; p.pret_rowek_gl = 5; p.pret_concave = 45; p.concave_ksz = 4; p.pierscien = false; p.srodek_wsun = 75; p.piasta_grub = 40; p.piasta_wkles = 0; p.srub_gleb = 18; p.piasta_stozek = 14; p.grad_g0 = 130; p.grad_g1 = 110; p.grad_s0 = 120; p.grad_s1 = 105; p.nakretki = 1; p.nakretki_wys = 4; p.dekielek = 1; p.dekielek_wys = 5; }, true),
+      mk('Lata 90: 3 szerokie ramiona', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 26; p.tarcza_z = 27; p.tarcza_concave = 28; p.concave_ksz = 2; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 212; p.wa_b = 104; p.wa_r = 146; p.wa_zaokr = 34; p.wa_liczba = 3; p.wa_kat0 = 60; p.wa_ramka = 6; p.wa_ramka_wys = 3; p.piasta_wkles = 4; p.dekielek = 1; p.dekielek_wys = 6; }, true),
+      mk('Lata 90: równoległe pary, głęboki rant', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 5; p.pret_grupa = 2; p.pret_grupa_typ = 1; p.pret_grupa_kat = 13; p.skret = 0; p.pret_szer = 32; p.pret_szer2 = 28; p.pret_gleb = 28; p.pret_gleb2 = 22; p.pret_faza = 4; p.pret_z = 10; p.pret_wypuk = 0; p.pret_concave = 0; p.srodek_wsun = 32; p.pierscien_szer = 30; p.pierscien_grub = 16; p.sruby_typ = 1; p.sruby_liczba = 30; p.sruby_m = 7; p.dekielek = 1; p.dekielek_wys = 4; }, true),
+      mk('Lata 90: 20 ramion po cztery', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 5; p.pret_grupa = 4; p.pret_grupa_kat = 14; p.skret = 0; p.pret_szer = 13; p.pret_szer2 = 14; p.pret_gleb = 26; p.pret_gleb2 = 20; p.pret_faza = 4; p.pret_z = 14; p.pret_wypuk = 0; p.pret_concave = 6; p.srodek_wsun = 20; p.pierscien_szer = 32; p.pierscien_grub = 12; p.dekielek = 1; p.dekielek_sr = 80; p.dekielek_wys = 7; }, true),
+      mk('Lata 90: równoległe trójki', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 5; p.pret_grupa = 3; p.pret_grupa_typ = 1; p.pret_grupa_kat = 7; p.skret = 0; p.pret_szer = 15; p.pret_szer2 = 14; p.pret_gleb = 30; p.pret_gleb2 = 20; p.pret_faza = 3; p.pret_z = 8; p.pret_wypuk = 0; p.pret_concave = 26; p.srodek_wsun = 15; p.pierscien = false; p.dekielek = 1; p.dekielek_wys = 5; }, true),
+      mk('Lata 90: monoblok, 5 małych okien', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 18; p.tarcza_z = 32; p.tarcza_concave = -14; p.concave_ksz = 2.5; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 84; p.wa_b = 40; p.wa_r = 170; p.wa_zaokr = 15; p.wa_liczba = 5; p.wa_kat0 = 36; p.piasta_wkles = 0; p.dekielek = 1; p.dekielek_sr = 78; p.dekielek_wys = 3; }, true),
+      mk('Lata 90: piła', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 20; p.tarcza_z = 28; p.tarcza_concave = 30; p.concave_ksz = 2; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 34; p.wa_b = 78; p.wa_r = 158; p.wa_zaokr = 8; p.wa_liczba = 16; p.wa_skos = 32; p.piasta_wkles = 6; p.dekielek = 1; p.dekielek_wys = 8; }, true),
+      mk('Lata 90: turbowentylator', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 8; p.tarcza_z = 34; p.tarcza_concave = 26; p.concave_ksz = 2; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 20; p.wa_b = 34; p.wa_r = 178; p.wa_zaokr = 5; p.wa_liczba = 30; p.wa_skos = 10; p.zeb_liczba = 30; p.zeb_kat0 = 0; p.zeb_od = 45; p.zeb_do = 98; p.zeb_szer = 4; p.zeb_szer2 = 7; p.zeb_wys = 5; p.zeb_wys2 = 12; p.zeb_gleb = 6; p.zeb_skret = 26; p.piasta_wkles = 0; p.dekielek = 2; p.dekielek_wys = 22; }, true),
+      mk('Lata 90: 100 drutów, nakrętka motylkowa', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 0; p.n_pretow = 50; p.skret = 38; p.pret_r0 = 50; p.pret_szer = 5; p.pret_gleb = 5; p.pret_boki = 8; p.pret_z = 24; p.pret_wypuk = 0; p.pierscien_szer = 16; p.pierscien_grub = 5; p.srodek_wsun = 20; p.dekielek = 3; p.dekielek_sr = 128; p.dekielek_wys = 34; }, true),
+      mk('Lata 90: wyścigowa, 5 szerokich okien', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 22; p.tarcza_z = 29; p.tarcza_concave = 34; p.concave_ksz = 2; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 126; p.wa_b = 98; p.wa_r = 148; p.wa_zaokr = 30; p.wa_liczba = 5; p.wa_kat0 = 36; p.wa_ramka = 7; p.wa_ramka_wys = 4; p.piasta_wkles = 5; p.dekielek = 1; }, true),
+      mk('Lata 90: 5 rur, głęboki rant', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pret_z = 18; p.tarcza = true; p.tarcza_grub = 12; p.tarcza_z = 28; p.wa_on = true; p.wa_ksztalt = 0; p.wa_a = 82; p.wa_r = 145; p.wa_liczba = 5; p.wa_kat0 = 36; p.wa_ramka = 9; p.wa_ramka_wys = 18; p.wa_gladkosc = 64; p.srodek_wsun = 45; p.pierscien_szer = 22; p.pierscien_grub = 14; p.sruby_typ = 1; p.sruby_liczba = 40; p.sruby_m = 6; p.dekielek = 1; p.dekielek_wys = 6; }, true),
+      mk('Lata 90: wir, 6 zakręconych okien', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 26; p.tarcza_z = 27; p.tarcza_concave = 30; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 108; p.wa_b = 100; p.wa_r = 147; p.wa_zaokr = 10; p.wa_liczba = 6; p.wa_skos = 48; p.piasta_wkles = 4; p.dekielek = 1; p.dekielek_sr = 80; p.dekielek_wys = 10; }, true),
+      mk('Lata 90: duże i małe koła', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 18; p.tarcza_z = 30; p.tarcza_concave = 20; p.wa_on = true; p.wa_ksztalt = 0; p.wa_a = 84; p.wa_r = 152; p.wa_liczba = 5; p.wa_kat0 = 36; p.wa_ramka = 6; p.wa_ramka_wys = 4; p.wa_gladkosc = 64; p.wb_on = true; p.wb_ksztalt = 0; p.wb_a = 38; p.wb_r = 178; p.wb_liczba = 5; p.wb_kat0 = 0; p.wb_ramka = 4; p.wb_ramka_wys = 3; p.dekielek = 1; }, true),
+      mk('Lata 90: 5 zakręconych ramion', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 5; p.skret = 16; p.pret_szer = 54; p.pret_szer2 = 66; p.pret_gleb = 32; p.pret_gleb2 = 28; p.pret_faza = 10; p.pret_z = 10; p.pret_wypuk = 10; p.pret_concave = 12; p.pierscien = false; p.grad_s0 = 142; p.grad_s1 = 112; p.dekielek = 1; p.dekielek_wys = 5; }, true),
+      mk('Lata 90: rajdowa, 8 ramion V', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 3; p.n_pretow = 8; p.skret = 0; p.pret_podzial = 0; p.pret_rozstaw = 22; p.pret_szer = 30; p.pret_szer2 = 14; p.pret_gleb = 28; p.pret_gleb2 = 20; p.pret_faza = 3; p.pret_z = 12; p.pret_wypuk = 0; p.pret_concave = 14; p.pierscien_szer = 26; p.pierscien_grub = 8; p.dekielek = 1; }, true),
+      mk('Lata 90: drag, nawiercana tarcza', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.tarcza = true; p.tarcza_grub = 8; p.tarcza_z = 34; p.tarcza_concave = -8; p.wa_on = true; p.wa_ksztalt = 0; p.wa_a = 28; p.wa_r = 148; p.wa_liczba = 15; p.srodek_wsun = 40; p.pierscien_szer = 14; p.pierscien_grub = 22; p.sruby_typ = 1; p.sruby_liczba = 45; p.sruby_m = 5; p.wb_on = true; p.wb_a = 12; p.wb_r = 112; p.wb_liczba = 15; p.wb_kat0 = 12; p.dekielek = 1; p.dekielek_wys = 12; }, true),
+      mk('Lata 90: 7 owali', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 20; p.tarcza_z = 30; p.tarcza_concave = 24; p.wa_on = true; p.wa_ksztalt = 1; p.wa_a = 96; p.wa_b = 64; p.wa_r = 148; p.wa_liczba = 7; p.wa_ramka = 7; p.wa_ramka_wys = 5; p.wa_gladkosc = 64; p.dekielek = 1; }, true),
+      mk('Lata 90: 16 żyletek', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 16; p.skret = 26; p.pret_szer = 9; p.pret_szer2 = 14; p.pret_gleb = 56; p.pret_gleb2 = 30; p.pret_faza = 3; p.pret_z = -8; p.pret_wypuk = 0; p.pret_concave = 40; p.concave_ksz = 2; p.pierscien = false; p.dekielek = 1; p.dekielek_sr = 80; p.dekielek_wys = 8; }, true),
+      mk('Lata 90: grube i cienkie ramiona, trzyczęściowa', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 1; p.n_pretow = 5; p.skret = 0; p.pret_szer = 46; p.pret_szer2 = 36; p.pret_gleb = 28; p.pret_gleb2 = 22; p.pret_faza = 5; p.pret_rowek = 40; p.pret_rowek_gl = 6; p.pret_z = 12; p.pret_wypuk = 0; p.zeb_liczba = 5; p.zeb_kat0 = 36; p.zeb_od = 26; p.zeb_do = 100; p.zeb_szer = 26; p.zeb_szer2 = 10; p.zeb_wys = -8; p.zeb_wys2 = -4; p.zeb_gleb = 18; p.srodek_wsun = 35; p.pierscien_szer = 26; p.pierscien_grub = 16; p.sruby_typ = 2; p.sruby_liczba = 40; p.sruby_m = 6; p.dekielek = 1; }, true),
+      mk('Lata 90: terenowa, 8 okien', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.prety = false; p.pierscien = false; p.tarcza = true; p.tarcza_grub = 16; p.tarcza_z = 32; p.tarcza_concave = 0; p.wa_on = true; p.wa_ksztalt = 10; p.wa_a = 78; p.wa_b = 62; p.wa_r = 156; p.wa_zaokr = 22; p.wa_liczba = 8; p.wa_ramka = 6; p.wa_ramka_wys = 5; p.srodek_wsun = 40; p.dekielek = 1; p.dekielek_sr = 88; p.dekielek_wys = 40; }, true),
+      mk('Lata 90: podwójna siatka, dwuczęściowa', (p) => { p.srednica_cale = 18; p.szerokosc_j = 9; p.et = 30; p.piasta_grub = 40; p.srub_gleb = 18; p.piasta_stozek = 14; p.wzor = 0; p.n_pretow = 10; p.pret_grupa = 2; p.pret_grupa_kat = 7; p.skret = 54; p.pret_szer = 11; p.pret_szer2 = 9; p.pret_gleb = 24; p.pret_gleb2 = 16; p.pret_faza = 3; p.pret_z = 12; p.pret_wypuk = 0; p.pret_concave = 8; p.srodek_wsun = 20; p.pierscien_szer = 28; p.pierscien_grub = 14; p.sruby_typ = 1; p.sruby_liczba = 35; p.sruby_m = 6; p.dekielek = 2; p.dekielek_wys = 16; }, true),
     ];
   }
 
@@ -2954,6 +3008,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S(k('b'), 'Hole width', 'Szerokość otworu', 'Size across. For a star: diameter of the inner points. For a curved slot or a window: size from the hub towards the rim.', 'Wymiar w poprzek. Dla gwiazdy: średnica wewnętrznych wierzchołków. Dla szczeliny i okna: wymiar od piasty w stronę obręczy.', 'mm', [0.5, 400, 1, 1], also((P) => ![0].includes(P[k('ksztalt')]))),
       S(k('boki'), 'Number of corners / points', 'Liczba rogów / ramion gwiazdy', 'Used by the polygon and the star.', 'Dotyczy wielokąta i gwiazdy.', '', [3, 32, 1, 0], also((P) => [6, 7].includes(P[k('ksztalt')]))),
       S(k('zaokr'), 'Corner radius', 'Promień zaokrąglenia rogów', 'Used by the rounded rectangle and the window.', 'Dotyczy prostokąta zaokrąglonego i okna.', 'mm', [0, 200, 0.5, 1], also((P) => [3, 10].includes(P[k('ksztalt')]))),
+      S(k('skos'), 'Swirl the window', 'Skos okna', 'Turns the outer edge of the window against the inner one. Makes sawblade and swirl wheels.', 'Obraca zewnętrzny brzeg okna względem wewnętrznego. Tak powstają felgi typu piła i wir.', '°', [-90, 90, 1, 0], also((P) => P[k('ksztalt')] === 10)),
       S(k('obrot'), 'Rotate each hole', 'Obrót każdego otworu', 'Turns every hole around its own centre.', 'Obraca każdy otwór wokół jego środka.', '°', [-360, 360, 1, 0], also((P) => P[k('ksztalt')] !== 0)),
       L(k('szyk'), 'Hole layout', 'Rozmieszczenie otworów', 'How the holes are spread over the wheel.', 'Jak otwory są rozłożone na feldze.', [['Circles around the centre', 'Okręgi wokół środka'], ['Rectangular grid', 'Prostokątna siatka'], ['Spiral', 'Spirala']], on),
       L(k('wiaz'), 'Match holes to spokes', 'Dopasuj otwory do ramion', 'Places the holes on or between the spokes and follows their twist.', 'Ustawia otwory na ramionach albo między nimi i idzie za ich skrętem.',
@@ -3012,6 +3067,9 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       L('wzor', 'Spoke style', 'Styl ramion', 'Mesh: two sets of spokes crossing each other. Y: each spoke splits into two arms.', 'Siatka: dwa zestawy ramion, które się krzyżują. Y: ramię rozdziela się na dwie odnogi.', [['Mesh (crossed)', 'Siatka (krzyżowane)'], ['Single spokes', 'Pojedyncze'], ['Double spokes', 'Podwójne'], ['Y spokes', 'Ramiona Y'], ['Y mesh', 'Siatka Y']], (P) => P.prety),
       S('n_pretow', 'Number of spokes', 'Liczba ramion', 'Mesh: number in each of the two sets. Double: number of pairs.', 'Siatka: liczba w każdym z dwóch zestawów. Podwójne: liczba par.', '', [2, 180, 1, 0], (P) => P.prety),
       S('skret', 'Twist', 'Skręt ramion', 'How far a spoke turns between the hub and the rim. 0 = straight.', 'O ile ramię skręca między piastą a obręczą. 0 = proste.', '°', [-540, 540, 1, 0], (P) => P.prety),
+      S('pret_grupa', 'Spokes in a group', 'Ramiona w grupie', '1 = evenly spaced, 2 = pairs, 4 = fours. The number of spokes then means the number of groups.', '1 = równo rozłożone, 2 = pary, 4 = czwórki. Liczba ramion oznacza wtedy liczbę grup.', '', [1, 6, 1, 0], (P) => P.prety),
+      S('pret_grupa_kat', 'Spoke spacing in a group', 'Odstęp ramion w grupie', 'Angle between neighbouring spokes of a group, measured at the rim.', 'Kąt między sąsiednimi ramionami grupy, mierzony przy obręczy.', '°', [1, 60, 0.5, 1], (P) => P.prety && P.pret_grupa > 1),
+      L('pret_grupa_typ', 'Direction in a group', 'Kierunek ramion w grupie', 'Parallel: the gap stays the same from the hub to the rim.', 'Równolegle: odstęp jest taki sam od piasty do obręczy.', [['From the centre', 'Od środka'], ['Parallel', 'Równolegle']], (P) => P.prety && P.pret_grupa > 1),
       S('pret_rozstaw', 'Gap inside a pair', 'Rozstaw w parze', 'Angle between the two spokes of a pair or the two arms of a Y. Y mesh: how far the arms reach past the neighbouring ones.', 'Kąt między dwoma ramionami w parze albo odnogami Y. Siatka Y: o ile odnogi sięgają za odnogi sąsiadów.', '°', [0, 90, 1, 0], (P) => P.prety && P.wzor >= 2),
       S('pret_podzial', 'Where the Y splits', 'Miejsce podziału Y', '0 = right at the hub (V shape), more = closer to the rim.', '0 = od razu przy piaście (kształt V), więcej = bliżej obręczy.', '%', [0, 90, 1, 0], (P) => P.prety && P.wzor > 2),
       S('pret_r0', 'Spoke start (from centre)', 'Początek ramion (od środka)', 'Distance from the wheel centre where the spokes begin.', 'W jakiej odległości od środka felgi zaczynają się ramiona.', 'mm', [4, 300, 1, 0], (P) => P.prety),
@@ -3058,7 +3116,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S('srub_kat0', 'Turn the lug nuts', 'Obrót śrub koła', 'Turns the hub with the lug holes, e.g. 36° puts 5 lug nuts between 5 spokes.', 'Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami.', '°', [-180, 180, 1, 0], auto),
       L('nakretki', 'Lug nuts on the wheel', 'Nakrętki koła', 'Puts nuts into the lug seats.', 'Wkłada nakrętki w gniazda śrub koła.', [['None', 'Brak'], ['Hex', 'Sześciokątne'], ['Rounded', 'Zaokrąglone']], auto),
       S('nakretki_wys', 'Lug nut height', 'Wysokość nakrętek', 'How far they stand out from the hub.', 'O ile wystają ponad piastę.', 'mm', [0, 60, 1, 0], (P) => auto(P) && P.nakretki > 0),
-      L('dekielek', 'Centre cap', 'Dekielek', 'Covers the centre hole. It never covers the lug nuts.', 'Zasłania otwór w środku. Nigdy nie zasłania śrub koła.', [['None', 'Brak'], ['Round', 'Okrągły'], ['With a hex nut', 'Z nakrętką']], auto),
+      L('dekielek', 'Centre cap', 'Dekielek', 'Covers the centre hole. A large spinner nut also covers the lug nuts.', 'Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła.', [['None', 'Brak'], ['Round', 'Okrągły'], ['With a hex nut', 'Z nakrętką'], ['Spinner nut, 3 wings', 'Motylkowa, 3 skrzydełka'], ['Spinner nut, 2 wings', 'Motylkowa, 2 skrzydełka']], auto),
       S('dekielek_sr', 'Cap diameter (0 = auto)', 'Średnica dekielka (0 = auto)', '', '', 'mm', [0, 250, 1, 0], (P) => auto(P) && P.dekielek > 0),
       S('dekielek_wys', 'Cap height', 'Wysokość dekielka', '', '', 'mm', [1, 60, 1, 0], (P) => auto(P) && P.dekielek > 0),
     ] },
@@ -3095,6 +3153,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S('zeb_kat0', 'Turn the ribs', 'Obrót żeberek', 'E.g. 36° puts 5 ribs between 5 spokes.', 'Np. 36° ustawia 5 żeberek między 5 ramionami.', '°', [-180, 180, 0.5, 1], rib),
       S('zeb_od', 'Rib start', 'Początek żeberka', '0 = wheel centre, 100 = rim.', '0 = środek felgi, 100 = obręcz.', '%', [0, 100, 1, 0], rib),
       S('zeb_do', 'Rib end', 'Koniec żeberka', '0 = wheel centre, 100 = rim.', '0 = środek felgi, 100 = obręcz.', '%', [0, 100, 1, 0], rib),
+      S('zeb_skret', 'Rib twist', 'Skręt żeberek', 'How far a rib turns between its start and its end. 0 = straight.', 'O ile żeberko skręca między początkiem a końcem. 0 = proste.', '°', [-180, 180, 1, 0], rib),
       S('zeb_szer', 'Width at the start', 'Szerokość na początku', 'A small width makes a spike.', 'Mała szerokość daje ostry kolec.', 'mm', [0.5, 150, 0.5, 1], rib),
       S('zeb_szer2', 'Width at the end', 'Szerokość na końcu', '', '', 'mm', [0.5, 150, 0.5, 1], rib),
       S('zeb_wys', 'Height at the start', 'Wysokość na początku', 'Above the disc or the front of the spokes.', 'Ponad tarczą albo przodem ramion.', 'mm', [-30, 60, 0.5, 1], rib),
@@ -3118,7 +3177,11 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     ['Bolted lattice, three-piece', 'Krata skręcana, trzyczęściowa'], ['Y mesh, two-piece', 'Siatka Y, dwuczęściowa'], ['Forged six', 'Kuta szóstka'], ['Deep dish, 5 spokes', 'Głęboki rant, 5 ramion'], ['Light pairs, 6 x 2', 'Lekkie pary, 6 x 2'], ['Rally, 12 spokes', 'Rajdowa, 12 ramion'],
     ['Deep concave, 5 Y spokes', 'Głęboki concave, 5 ramion Y'], ['20 thin spokes, concave', '20 cienkich ramion, wklęsła'], ['Turbine, wide blades', 'Turbina, szerokie łopaty'], ['Muscle, 5 spokes', 'Muscle, 5 ramion'], ['Aero disc with slots', 'Aero, tarcza ze szczelinami'], ['Off-road with beadlock', 'Terenowa z beadlockiem'],
     ['Wide blades with spikes', 'Szerokie pióra z kolcami'], ['Star over kidney windows', 'Gwiazda z nerkami'], ['Five windows with creases', 'Pięć okien z przetłoczeniami'], ['Sharp forks, deep lip', 'Ostre widełki, głęboki rant'],
-    ['Classic star, deep lip', 'Klasyczna gwiazda, głęboki rant'], ['Arches and ridges', 'Łuki i grzbiety'], ['Cone spokes', 'Stożkowe ramiona'], ['Split spokes, deep lip', 'Rozdwojone ramiona, głęboki rant']];
+    ['Classic star, deep lip', 'Klasyczna gwiazda, głęboki rant'], ['Arches and ridges', 'Łuki i grzbiety'], ['Cone spokes', 'Stożkowe ramiona'], ['Split spokes, deep lip', 'Rozdwojone ramiona, głęboki rant'],
+    ['90s: 3 wide spokes', 'Lata 90: 3 szerokie ramiona'], ['90s: parallel pairs, deep lip', 'Lata 90: równoległe pary, głęboki rant'], ['90s: 20 spokes in fours', 'Lata 90: 20 ramion po cztery'], ['90s: parallel triples', 'Lata 90: równoległe trójki'], ['90s: monoblock, 5 small windows', 'Lata 90: monoblok, 5 małych okien'],
+    ['90s: sawblade', 'Lata 90: piła'], ['90s: turbofan', 'Lata 90: turbowentylator'], ['90s: 100 wires, spinner nut', 'Lata 90: 100 drutów, nakrętka motylkowa'], ['90s: racing cup, 5 wide windows', 'Lata 90: wyścigowa, 5 szerokich okien'], ['90s: 5 tubes, deep lip', 'Lata 90: 5 rur, głęboki rant'],
+    ['90s: billet swirl', 'Lata 90: wir, 6 zakręconych okien'], ['90s: big and small circles', 'Lata 90: duże i małe koła'], ['90s: 5 curved spokes', 'Lata 90: 5 zakręconych ramion'], ['90s: rally, 8 V spokes', 'Lata 90: rajdowa, 8 ramion V'], ['90s: drag strip, drilled disc', 'Lata 90: drag, nawiercana tarcza'],
+    ['90s: 7 ovals', 'Lata 90: 7 owali'], ['90s: 16 razor blades', 'Lata 90: 16 żyletek'], ['90s: thick and thin spokes, three-piece', 'Lata 90: grube i cienkie ramiona, trzyczęściowa'], ['90s: off-road, 8 windows', 'Lata 90: terenowa, 8 okien'], ['90s: double mesh, two-piece', 'Lata 90: podwójna siatka, dwuczęściowa']];
   root.FELGI_PARAMS = { GROUPS, PRESETY };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -3322,16 +3385,19 @@ window.FELGI_PRESETY_REPO = {
     if (WM.solo) return;
     pas.innerHTML = BUILTIN.map((b, i) => '<button type="button" data-i="' + i + '" title="' + esc(TT(PRESETY[i])) + '" aria-label="' + esc(TT(PRESETY[i])) + '"><img src=' + JSON.stringify(ZDJECIA + String(i).padStart(2, '0') + '.jpg') + ' alt="" width="62" height="62" loading="lazy"></button>').join(''); zaznaczMiniature();
   }
-  function zaznaczMiniature() { for (const b of pas.children) b.setAttribute('aria-pressed', String('b' + b.dataset.i === sel.value)); }
+  function zaznaczMiniature() {
+    for (const b of pas.children) { const tak = 'b' + b.dataset.i === sel.value; b.setAttribute('aria-pressed', String(tak));
+      if (tak && (b.offsetLeft < pas.scrollLeft || b.offsetLeft + b.offsetWidth > pas.scrollLeft + pas.clientWidth)) pas.scrollLeft = b.offsetLeft - (pas.clientWidth - b.offsetWidth) / 2; }   // wybrany wzor ma byc widoczny
+  }
   pas.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { sel.value = 'b' + b.dataset.i; sel.dispatchEvent(new Event('change')); } });
   pas.addEventListener('wheel', (e) => { if (!e.deltaX && e.deltaY) { pas.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   // Preset wbudowany ustawia wzor i uklad, ale zachowuje srednice i ET.
   const CUT_KEYS = [];
   for (const pre of ['wa', 'wb']) for (const k of Object.keys(W.defaults())) if (k.indexOf(pre + '_') === 0) CUT_KEYS.push(k);
-  const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
+  const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'pret_grupa', 'pret_grupa_kat', 'pret_grupa_typ', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
     'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
     'pierscien', 'pierscien_szer', 'pierscien_grub', 'sruby_typ', 'sruby_liczba', 'sruby_m', 'sruby_poz', 'sruby_wyst', 'sruby_kat0', 'sruby_grupa', 'sruby_grupa_kat', 'piasta_grub', 'piasta_wkles', 'srub_gleb',
-    'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'nakretki', 'nakretki_wys', 'srub_kat0']);
+    'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'zeb_skret', 'nakretki', 'nakretki_wys', 'srub_kat0']);
   sel.addEventListener('change', () => {
     const v = sel.value;
     if (!v) return;

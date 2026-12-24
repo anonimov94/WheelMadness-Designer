@@ -52,6 +52,9 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Styl ramion | `wzor` | Siatka (krzyżowane)<br>Pojedyncze<br>Podwójne<br>Ramiona Y<br>Siatka Y | Siatka (krzyżowane) | Siatka: dwa zestawy ramion, które się krzyżują. Y: ramię rozdziela się na dwie odnogi. |
 | Liczba ramion | `n_pretow` | 2 – 180 | 12 | Siatka: liczba w każdym z dwóch zestawów. Podwójne: liczba par. |
 | Skręt ramion | `skret` | -540 – 540 ° | 67 | O ile ramię skręca między piastą a obręczą. 0 = proste. |
+| Ramiona w grupie | `pret_grupa` | 1 – 6 | 1 | 1 = równo rozłożone, 2 = pary, 4 = czwórki. Liczba ramion oznacza wtedy liczbę grup. |
+| Odstęp ramion w grupie | `pret_grupa_kat` | 1 – 60 ° | 10 | Kąt między sąsiednimi ramionami grupy, mierzony przy obręczy. |
+| Kierunek ramion w grupie | `pret_grupa_typ` | Od środka<br>Równolegle | Od środka | Równolegle: odstęp jest taki sam od piasty do obręczy. |
 | Rozstaw w parze | `pret_rozstaw` | 0 – 90 ° | 10 | Kąt między dwoma ramionami w parze albo odnogami Y. Siatka Y: o ile odnogi sięgają za odnogi sąsiadów. |
 | Miejsce podziału Y | `pret_podzial` | 0 – 90 % | 40 | 0 = od razu przy piaście (kształt V), więcej = bliżej obręczy. |
 | Początek ramion (od środka) | `pret_r0` | 4 – 300 mm | 78 | W jakiej odległości od środka felgi zaczynają się ramiona. |
@@ -107,7 +110,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Obrót śrub koła | `srub_kat0` | -180 – 180 ° | 0 | Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami. |
 | Nakrętki koła | `nakretki` | Brak<br>Sześciokątne<br>Zaokrąglone | Brak | Wkłada nakrętki w gniazda śrub koła. |
 | Wysokość nakrętek | `nakretki_wys` | 0 – 60 mm | 6 | O ile wystają ponad piastę. |
-| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką | Brak | Zasłania otwór w środku. Nigdy nie zasłania śrub koła. |
+| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką<br>Motylkowa, 3 skrzydełka<br>Motylkowa, 2 skrzydełka | Brak | Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła. |
 | Średnica dekielka (0 = auto) | `dekielek_sr` | 0 – 250 mm | 0 |  |
 | Wysokość dekielka | `dekielek_wys` | 1 – 60 mm | 6 |  |
 
@@ -156,6 +159,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Obrót żeberek | `zeb_kat0` | -180 – 180 ° | 36 | Np. 36° ustawia 5 żeberek między 5 ramionami. |
 | Początek żeberka | `zeb_od` | 0 – 100 % | 25 | 0 = środek felgi, 100 = obręcz. |
 | Koniec żeberka | `zeb_do` | 0 – 100 % | 60 | 0 = środek felgi, 100 = obręcz. |
+| Skręt żeberek | `zeb_skret` | -180 – 180 ° | 0 | O ile żeberko skręca między początkiem a końcem. 0 = proste. |
 | Szerokość na początku | `zeb_szer` | 0.5 – 150 mm | 14 | Mała szerokość daje ostry kolec. |
 | Szerokość na końcu | `zeb_szer2` | 0.5 – 150 mm | 8 |  |
 | Wysokość na początku | `zeb_wys` | -30 – 60 mm | 6 | Ponad tarczą albo przodem ramion. |
@@ -173,6 +177,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Szerokość otworu | `wa_b` | 0.5 – 400 mm | 30 | Wymiar w poprzek. Dla gwiazdy: średnica wewnętrznych wierzchołków. Dla szczeliny i okna: wymiar od piasty w stronę obręczy. |
 | Liczba rogów / ramion gwiazdy | `wa_boki` | 3 – 32 | 6 | Dotyczy wielokąta i gwiazdy. |
 | Promień zaokrąglenia rogów | `wa_zaokr` | 0 – 200 mm | 6 | Dotyczy prostokąta zaokrąglonego i okna. |
+| Skos okna | `wa_skos` | -90 – 90 ° | 0 | Obraca zewnętrzny brzeg okna względem wewnętrznego. Tak powstają felgi typu piła i wir. |
 | Obrót każdego otworu | `wa_obrot` | -360 – 360 ° | 0 | Obraca każdy otwór wokół jego środka. |
 | Rozmieszczenie otworów | `wa_szyk` | Okręgi wokół środka<br>Prostokątna siatka<br>Spirala | Okręgi wokół środka | Jak otwory są rozłożone na feldze. |
 | Dopasuj otwory do ramion | `wa_wiaz` | Nie, użyj liczby otworów<br>Na każdym ramieniu<br>Między ramionami<br>Po dwa na ramię | Nie, użyj liczby otworów | Ustawia otwory na ramionach albo między nimi i idzie za ich skrętem. |
@@ -198,6 +203,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Szerokość otworu | `wb_b` | 0.5 – 400 mm | 16 | Wymiar w poprzek. Dla gwiazdy: średnica wewnętrznych wierzchołków. Dla szczeliny i okna: wymiar od piasty w stronę obręczy. |
 | Liczba rogów / ramion gwiazdy | `wb_boki` | 3 – 32 | 6 | Dotyczy wielokąta i gwiazdy. |
 | Promień zaokrąglenia rogów | `wb_zaokr` | 0 – 200 mm | 6 | Dotyczy prostokąta zaokrąglonego i okna. |
+| Skos okna | `wb_skos` | -90 – 90 ° | 0 | Obraca zewnętrzny brzeg okna względem wewnętrznego. Tak powstają felgi typu piła i wir. |
 | Obrót każdego otworu | `wb_obrot` | -360 – 360 ° | 0 | Obraca każdy otwór wokół jego środka. |
 | Rozmieszczenie otworów | `wb_szyk` | Okręgi wokół środka<br>Prostokątna siatka<br>Spirala | Okręgi wokół środka | Jak otwory są rozłożone na feldze. |
 | Dopasuj otwory do ramion | `wb_wiaz` | Nie, użyj liczby otworów<br>Na każdym ramieniu<br>Między ramionami<br>Po dwa na ramię | Nie, użyj liczby otworów | Ustawia otwory na ramionach albo między nimi i idzie za ich skrętem. |
