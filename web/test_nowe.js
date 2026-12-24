@@ -115,6 +115,26 @@ t('Y: otwory w obu ramionach', { ...Y, wa_on: true, wa_a: 8, wa_wiaz: 1, wa_r: 1
 t('siatka Y: otwory', { ...Y, wzor: 4, n_pretow: 8, pret_rozstaw: 10, wa_on: true, wa_a: 8, wa_wiaz: 1, wa_r: 175 }, (P) => P.cuts.placed > 0);
 for (let k = 0; k < 10; ++k) t('Y skrecone, ksztalt otworu ' + k, { ...Y, skret: 25, pret_faza: 3, pret_concave: 15, wa_on: true, wa_ksztalt: k, wa_a: 24, wa_b: 9, wa_wiaz: 1, wa_r: 165 }, (P) => P.cuts.placed > 0);
 
+// ---- dekielki 5-9: szesciokat RS, centerlock, wysoki JDM, plaski na sruby, turbofan ----
+{
+  const DK = (d, o) => Object.assign({ wzor: 1, n_pretow: 5, dekielek: d, dekielek_wys: 16 }, o || {});
+  const obj = (o) => vol(W.build(Object.assign(W.defaults(), o)).extra);
+  const wysoko = (o) => przod(W.build(Object.assign(W.defaults(), o)).extra);
+  const rmax = (P) => Math.max(...P.extra.p.map((q) => promien(P, q)));
+  for (const d of [5, 6, 7, 8, 9]) {
+    t('dekielek ' + d + ': zamknieta bryla', DK(d), (P) => vol(P.extra) > 1000);
+    t('dekielek ' + d + ': wysokosc dziala', DK(d), () => wysoko(DK(d, { dekielek_wys: 30 })) - wysoko(DK(d, { dekielek_wys: 16 })) > 10);
+    t('dekielek ' + d + ': gniazdo na logo ujmuje material', DK(d), () => obj(DK(d, { dekielek_logo: 46, dekielek_logo_gl: 6 })) < obj(DK(d, { dekielek_logo: 24, dekielek_logo_gl: 6 })) - 100);
+    t('dekielek ' + d + ': wyoblenie dodaje material', DK(d), () => obj(DK(d, { dekielek_wypuk: 12 })) > obj(DK(d, { dekielek_wypuk: 0 })) + 100);
+    t('dekielek ' + d + ': srednica dziala', DK(d, { dekielek_sr: 90 }), (P) => rmax(P) < 52);
+    t('dekielek ' + d + ': skrajnie male', DK(d, { dekielek_sr: 1, dekielek_wys: 1, dekielek_logo: 150, dekielek_logo_gl: 12, dekielek_faza: 15, dekielek_zaokr: 30, dekielek_wypuk: -15, dekielek_zbiez: 40, dekielek_nakr: 30, dekielek_ile: 40 }));
+    t('dekielek ' + d + ': skrajnie duze', DK(d, { dekielek_sr: 250, dekielek_wys: 60, dekielek_logo: 0, dekielek_faza: 15, dekielek_wypuk: 30, dekielek_nakr: 100, dekielek_ile: 3, dekielek_skret: -90, piasta_wkles: -30 }));
+    t('dekielek ' + d + ': bez ozdob', DK(d, { dekielek_ozdoba: false }), (P) => vol(P.extra) > 0);
+  }
+  t('szesciokat: zaokraglenie narozy ujmuje material', DK(5), () => obj(DK(5, { dekielek_zaokr: 20 })) < obj(DK(5, { dekielek_zaokr: 0 })) - 100);
+  t('szesciokat: rozmiar nakretki dziala', DK(5), () => obj(DK(5, { dekielek_nakr: 90 })) > obj(DK(5, { dekielek_nakr: 40 })) + 1000);
+  t('turbofan: skret zmienia ksztalt', DK(9), () => Math.abs(rmax(W.build(Object.assign(W.defaults(), DK(9)))) - rmax(W.build(Object.assign(W.defaults(), DK(9))))) === 0 && JSON.stringify(W.build(Object.assign(W.defaults(), DK(9, { dekielek_skret: 60 }))).extra.p) !== JSON.stringify(W.build(Object.assign(W.defaults(), DK(9, { dekielek_skret: -60 }))).extra.p));
+}
 // ---- rant, dekielek, beadlock ----
 const B = { ...S, pret_d1: 0, szerokosc_j: 11 };
 t('bez dodatkow czesc extra jest pusta', B, (P) => P.extra.f.length === 0);
@@ -173,7 +193,7 @@ let sd = 4242; const R = (a, b) => { sd = (sd * 1103515245 + 12345) & 0x7fffffff
 for (let i = 0; i < 500; ++i) {
   const o = { wzor: I(0, 4), n_pretow: I(2, 14), skret: R(-120, 120), pret_szer: R(2, 70), pret_gleb: R(3, 50), pret_szer2: I(0, 2) ? R(1, 80) : 0, pret_gleb2: I(0, 2) ? R(1, 60) : 0, pret_concave: I(0, 2) ? R(-60, 150) : 0, pret_faza: I(0, 1) ? R(0, 20) : 0, pret_rowek: I(0, 1) ? R(0, 80) : 0, pret_rowek_gl: R(0, 30), pret_podzial: R(0, 90),
     pret_rozstaw: R(0, 60), pret_boki: I(0, 2) ? 4 : I(3, 12), pret_obrot: I(0, 2) ? 0 : R(-90, 90), pret_wypuk: R(-20, 30), pret_d1: I(0, 4) ? 0 : R(170, 420), np: I(8, 40), segmenty: 48, pierscien: I(0, 1) > 0, pierscien_szer: R(5, 120), pierscien_grub: R(1, 40), et: R(-40, 80), szerokosc_j: R(5, 14), srednica_cale: R(13, 24),
-    stopnie: I(0, 5), stopien_wys: R(0.5, 15), dekielek: I(0, 2), dekielek_sr: I(0, 1) ? R(5, 200) : 0, dekielek_wys: R(1, 40), beadlock: I(0, 2) === 0, beadlock_szer: R(5, 60), beadlock_sruby: I(0, 60), piasta_grub: R(3, 90), piasta_wkles: R(-60, 60), piasta_stozek: I(0, 1) ? R(0, 60) : 0, sruby_typ: I(0, 2), pcd: R(80, 160), liczba_srub: I(3, 8), otwor: R(30, 90) };
+    stopnie: I(0, 5), stopien_wys: R(0.5, 15), dekielek: I(0, 9), dekielek_nakr: R(30, 100), dekielek_zaokr: R(0, 30), dekielek_wypuk: R(-15, 30), dekielek_faza: R(0, 15), dekielek_logo: I(0, 1) ? R(5, 150) : 0, dekielek_ile: I(0, 40), dekielek_skret: R(-90, 90), dekielek_sr: I(0, 1) ? R(5, 200) : 0, dekielek_wys: R(1, 40), beadlock: I(0, 2) === 0, beadlock_szer: R(5, 60), beadlock_sruby: I(0, 60), piasta_grub: R(3, 90), piasta_wkles: R(-60, 60), piasta_stozek: I(0, 1) ? R(0, 60) : 0, sruby_typ: I(0, 2), pcd: R(80, 160), liczba_srub: I(3, 8), otwor: R(30, 90) };
   if (i % 3) for (const k of ['g', 's']) Object.assign(o, G(k, R(20, 300), R(20, 300), R(20, 300), R(20, 300), R(20, 300)));
   if (i % 4 === 1) Object.assign(o, { srodek_wsun: I(0, 1) ? R(0, 200) : 0, concave_ksz: R(1, 8), tarcza: I(0, 2) > 0, tarcza_concave: R(-60, 150), tarcza_z: R(-20, 60), tarcza_grub: R(1, 30), faldy: I(0, 12), faldy_wys: R(-30, 30), faldy_szer: R(1, 60), faldy_szer2: R(1, 120), faldy_kat0: R(-90, 90), zeb_liczba: I(0, 12), zeb_kat0: R(-90, 90), zeb_od: R(0, 100), zeb_do: R(0, 100), zeb_szer: R(0.5, 40), zeb_szer2: R(0.5, 40), zeb_wys: R(-10, 30), zeb_wys2: R(-10, 30), zeb_gleb: R(1, 40), nakretki: I(0, 2), nakretki_wys: R(0, 40), srub_kat0: R(-180, 180), wa_ramka: R(0, 15), wa_ramka_wys: R(0.5, 10), wb_ramka: R(0, 15), wb_ramka_wys: R(0.5, 10) });
   if (i % 2) for (const w of ['wa', 'wb']) Object.assign(o, { [w + '_on']: true, [w + '_cel']: o.tarcza ? 3 : 2, [w + '_ksztalt']: I(0, 10), [w + '_a']: R(4, 70), [w + '_b']: R(4, 40), [w + '_boki']: I(3, 9), [w + '_obrot']: R(-180, 180), [w + '_wiaz']: I(0, 3), [w + '_liczba']: I(1, 14), [w + '_r']: R(80, 220), [w + '_rzedy']: I(1, 3), [w + '_gladkosc']: I(6, 40) });

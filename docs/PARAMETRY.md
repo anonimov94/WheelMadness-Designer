@@ -110,9 +110,19 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Obrót śrub koła | `srub_kat0` | -180 – 180 ° | 0 | Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami. |
 | Nakrętki koła | `nakretki` | Brak<br>Sześciokątne<br>Zaokrąglone | Brak | Wkłada nakrętki w gniazda śrub koła. |
 | Wysokość nakrętek | `nakretki_wys` | 0 – 60 mm | 6 | O ile wystają ponad piastę. |
-| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką<br>Motylkowa, 3 skrzydełka<br>Motylkowa, 2 skrzydełka | Brak | Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła. |
+| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką<br>Motylkowa, 3 skrzydełka<br>Motylkowa, 2 skrzydełka<br>Sześciokąt RS<br>Centerlock<br>Wysoki JDM<br>Płaski na śruby<br>Turbofan | Brak | Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła. |
 | Średnica dekielka (0 = auto) | `dekielek_sr` | 0 – 250 mm | 0 |  |
 | Wysokość dekielka | `dekielek_wys` | 1 – 60 mm | 6 |  |
+| Wielkość nakrętki | `dekielek_nakr` | 30 – 100 % | 62 | Część średnicy dekielka. |
+| Promień zaokrąglenia naroży | `dekielek_zaokr` | 0 – 30 mm | 4 |  |
+| Wyoblenie czoła | `dekielek_wypuk` | -15 – 30 mm | 2 | Plus: wypukłe. Minus: wklęsłe. |
+| Faza na krawędzi | `dekielek_faza` | 0 – 15 mm | 3 |  |
+| Zbieżność (stożek) | `dekielek_zbiez` | 0 – 40 % | 8 | O ile węższy jest przód. |
+| Średnica gniazda na logo (0 = brak) | `dekielek_logo` | 0 – 150 mm | 40 |  |
+| Głębokość gniazda na logo | `dekielek_logo_gl` | 0.5 – 12 mm | 2 |  |
+| Komórki / wycięcia / śruby / łopatki (0 = auto) | `dekielek_ile` | 0 – 40 | 0 |  |
+| Ozdoby: plaster / zawleczka / żebra / obwódka | `dekielek_ozdoba` | tak / nie | tak |  |
+| Skręt łopatek | `dekielek_skret` | -90 – 90 ° | 35 | Znak ustawia kierunek. |
 
 ## Pierścień przy obręczy
 

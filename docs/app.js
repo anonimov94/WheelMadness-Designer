@@ -97,7 +97,7 @@
           body.appendChild(row);
           const se = row.querySelector('select');
           it.o.forEach((n, i) => { const o = document.createElement('option'); o.value = i; o.textContent = TT(n); se.appendChild(o); });
-          se.addEventListener('change', () => { P[it.k] = parseInt(se.value, 10); if (it.k === 'typ') switchTyp(P.typ); else { updateVis(); schedule(); } });
+          se.addEventListener('change', () => { P[it.k] = parseInt(se.value, 10); if (it.k === 'dekielek') startDekielka(); if (it.k === 'typ') switchTyp(P.typ); else { updateVis(); schedule(); } });
           controls[it.k] = { set: (v) => { P[it.k] = v | 0; se.value = P[it.k]; } };
         } else row = addRow(body, it);
         const h = T(it.he, it.hp);
@@ -105,6 +105,11 @@
         rows.push({ it, row });
       }
     }
+  }
+  // Wybor dekielka 5-9: wysokosc startowa pasujaca do ksztaltu, dalej mozna ja dowolnie zmieniac.
+  function startDekielka() {
+    const h = { 5: 18, 6: 20, 7: 34, 8: 10, 9: 16 }[P.dekielek];
+    if (h) controls.dekielek_wys.set(h);
   }
   // Wlaczenie otworow bez tarczy: od razu ustaw je na ramionach w rozmiarze, ktory sie na nich miesci.
   function podpowiedzWyciecia(k) {
@@ -195,7 +200,7 @@
   const CUT_KEYS = [];
   for (const pre of ['wa', 'wb']) for (const k of Object.keys(W.defaults())) if (k.indexOf(pre + '_') === 0) CUT_KEYS.push(k);
   const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'pret_grupa', 'pret_grupa_kat', 'pret_grupa_typ', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
-    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
+    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'dekielek_nakr', 'dekielek_zaokr', 'dekielek_wypuk', 'dekielek_faza', 'dekielek_zbiez', 'dekielek_logo', 'dekielek_logo_gl', 'dekielek_ile', 'dekielek_ozdoba', 'dekielek_skret', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
     'pierscien', 'pierscien_szer', 'pierscien_grub', 'sruby_typ', 'sruby_liczba', 'sruby_m', 'sruby_poz', 'sruby_wyst', 'sruby_kat0', 'sruby_grupa', 'sruby_grupa_kat', 'piasta_grub', 'piasta_wkles', 'srub_gleb',
     'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'zeb_skret', 'nakretki', 'nakretki_wys', 'srub_kat0']);
   sel.addEventListener('change', () => {
