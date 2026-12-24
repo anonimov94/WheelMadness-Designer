@@ -2751,6 +2751,30 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   }
   const obroc = (m, kat) => { const c = Math.cos(kat), s = Math.sin(kat); for (const q of m.p) { const x = q[0], y = q[1]; q[0] = x * c - y * s; q[1] = x * s + y * c; } };
 
+  // Gdy wierzcholki kilku otworow leza na jednej prostej, earcut gubi trojkat o zerowym polu: zostaje dluga krawedz przechodzaca przez cudzy
+  // wierzcholek i siatka nie jest zamknieta. Trojkat z taka krawedzia dzielimy w tym wierzcholku.
+  function zszyjSzczeliny(data, tri, rings) {
+    const N = data.length / 2, nast = new Int32Array(N);
+    for (const [s0, e0] of rings) for (let i = s0; i < e0; ++i) nast[i] = i + 1 < e0 ? i + 1 : s0;
+    for (let proba = 0; proba < 100; ++proba) {
+      const kr = new Set(), wolne = [], ruszone = new Set();   // wolne = [trojkat, bok]: krawedzie bez pary, ktore nie sa brzegiem
+      for (let i = 0; i < tri.length; i += 3) for (let k = 0; k < 3; ++k) kr.add(tri[i + k] * N + tri[i + (k + 1) % 3]);
+      for (let i = 0; i < tri.length; i += 3) for (let k = 0; k < 3; ++k) { const a = tri[i + k], b = tri[i + (k + 1) % 3]; if (!kr.has(b * N + a) && nast[a] !== b && nast[b] !== a) wolne.push([i, k]); }
+      const pocz = wolne.map(([i, k]) => tri[i + k]);
+      for (const [i, k] of wolne) {
+        if (ruszone.has(i)) continue;
+        const a = tri[i + k], b = tri[i + (k + 1) % 3], c = tri[i + (k + 2) % 3], ax = data[2 * a], ay = data[2 * a + 1], dx = data[2 * b] - ax, dy = data[2 * b + 1] - ay, l2 = dx * dx + dy * dy;
+        for (const v of pocz) {
+          if (v === a || v === b || v === c) continue;
+          const x = data[2 * v] - ax, y = data[2 * v + 1] - ay, s = x * dx + y * dy;
+          if (!(s > 0 && s < l2 && Math.abs(x * dy - y * dx) < 1e-7 * Math.sqrt(l2))) continue;
+          tri[i] = a; tri[i + 1] = v; tri[i + 2] = c; tri.push(v, b, c); ruszone.add(i); break;
+        }
+      }
+      if (!ruszone.size) return;
+    }
+  }
+
   function buildDisc(m, p, H, GR, hw, me) {
     const info = { placed: 0, poza: 0, zachodza: 0, aktywna: false };
     const w = wymiaryTarczy(p, H, GR, hw), { zt, zb, rin, rout } = w;
@@ -2771,6 +2795,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 
     const holeIdx = rings.slice(1).map((r) => r[0]);
     const tri = earcut(data, holeIdx, 2);
+    zszyjSzczeliny(data, tri, rings);
     const fa = przetloczenia(p, w), front = (x, y) => zt + w.dz(Math.hypot(x, y)) + fa.h(x, y);
     for (const c of accepted) if (p[c.pre + '_ramka'] > 0) obwodka(me, c.pts, p[c.pre + '_ramka'], Math.max(0.2, p[c.pre + '_ramka_wys']), front, Math.min(1.5, (zt - zb) / 2));
     if (w.C !== 0 || fa.kier.length) {   // wygieta tarcza: siatka pocieta na male pola, kazdy punkt na swojej wysokosci

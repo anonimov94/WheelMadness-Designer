@@ -159,6 +159,11 @@ for (const x of W.presety().filter((x) => x.skaluj)) for (const [d, j, et] of [[
   t(x.nazwa + ' na obreczy ' + d + ' x ' + j, Object.assign(W.dopasuj(x.p, c), { srednica_cale: d, szerokosc_j: j, et }), (P) => P.cuts.poza + P.cuts.zachodza === 0 && !(x.p.sruby_typ && P.sruby < 10));
 }
 t('otwor dookola calego srodka felgi jest pomijany', { prety: false, tarcza: true, wa_on: true, wa_a: 260, wa_b: 205, wa_szyk: 1, wa_liczba: 1 }, (P) => P.cuts.placed === 0 && P.cuts.poza === 1);
+// trzy trojkatne otwory z wierzcholkami na jednej prostej: earcut gubil tam trojkat o zerowym polu i siatka nie byla zamknieta
+const WSPOL = { tarcza: true, wa_on: true, wa_ksztalt: 5, wa_rzedy: 3 };
+t('tarcza: otwory w jednej linii, plaska', { ...WSPOL, wa_obrot: 112.6687432698294, srednica_cale: 23.226574306481787 });
+t('tarcza: otwory w jednej linii, wygieta', { ...WSPOL, wa_obrot: 112.6687432698294, tarcza_concave: 113.96273919100071 });
+t('tarcza: otwory w jednej linii, mniej otworow', { ...WSPOL, wa_obrot: 110.81608785820009, wa_r: 90.80856264140856 });
 // losowe tarcze: wygiete, z przetloczeniami, otworami, obwodkami i zeberkami, takze przy skrajnych ustawieniach
 let zi = 77; const los = () => { zi = (zi + 0x6D2B79F5) | 0; let x = Math.imul(zi ^ (zi >>> 15), 1 | zi); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }, od = (a, b) => a + (b - a) * los(), ca = (a, b) => Math.floor(od(a, b + 1));
 for (let i = 0; i < 150; ++i) {
