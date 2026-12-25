@@ -2488,6 +2488,82 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     for (let j = 0; j < k; ++j) sciana(m, ring[j], ring[j + 1]);
     wachlarz(m, ring[0].slice().reverse()); wachlarz(m, ring[k]);
   }
+  // Dekielek 5 w proporcjach klasycznego wienca z nakretka (promien R = 1):
+  // Glebokosc wielokata wypuklego w punkcie (u, v): > 0 w srodku. Wierzcholki przeciwnie do ruchu wskazowek.
+  function wewnatrz(w, u, v) {
+    let suma = 0;
+    for (let i = 0; i < w.length; ++i) {
+      const a = w[i], b = w[(i + 1) % w.length], x = b[0] - a[0], y = b[1] - a[1];
+      suma += Math.exp(-(x * (v - a[1]) - y * (u - a[0])) / Math.sqrt(x * x + y * y) / 0.013);   // miekkie minimum: zaokraglone narozniki
+    }
+    return -0.013 * Math.log(suma);
+  }
+  const gladko = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // Wieniec: jedna rzezbiona powierzchnia. n pieciokatnych komorek szpicem na zewnatrz, miedzy nimi przy brzegu drugi, uciety rzad,
+  // falowana krawedz, a w srodku gladki kolnierz z walkiem, w ktorym siedzi nakretka. z0 = spod, top = grzbiety zeber, D = glebokosc rzezby.
+  function wieniecRS(m, R, z0, top, D, n, wzor) {
+    const S = 2 * PI / n, k = 20 / n, NA = n * 40, NR = 72, r0 = 0.56;
+    const piec = [[0, 0.95], [-0.125 * k, 0.882], [-0.09 * k, 0.732], [0.09 * k, 0.732], [0.125 * k, 0.882]];
+    const brzeg = [[0, 0.907], [0.056 * k, 0.95], [0.09 * k, 1.06], [-0.09 * k, 1.06], [-0.056 * k, 0.95]];
+    const wys = (r, th) => {   // r w jednostkach promienia
+      if (r < 0.715) {   // kolnierz: dno, walek, przejscie do zeber
+        const walek = gladko(0.64, 0.675, r) * (1 - gladko(0.695, 0.715, r));
+        return top - D * 0.8 + D * 0.8 * gladko(0.7, 0.715, r) + D * 1.05 * walek;
+      }
+      if (!wzor) return top;
+      let f = th - S * Math.floor(th / S + 0.5);
+      let d = wewnatrz(piec, r * Math.sin(f), r * Math.cos(f));
+      f = th - S * (Math.floor(th / S) + 0.5);
+      d = Math.max(d, wewnatrz(brzeg, r * Math.sin(f), r * Math.cos(f)));
+      if (d >= 0) return top - D * gladko(-0.012, 0.038, d);
+      return top - D * 0.4 * gladko(0.008, 0.02, -d);
+    };
+    const ring = [], zs = [];
+    for (let j = 0; j <= NR; ++j) {
+      const q = [], qz = [];
+      for (let i = 0; i < NA; ++i) {
+        const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)), r = r0 + (rmax - r0) * j / NR;
+        const z = j === NR ? top - D * 0.9 : wys(r, th);
+        q.push(m.v(R * r * Math.cos(th), R * r * Math.sin(th), z)); qz.push(z);
+      }
+      ring.push(q); zs.push(qz);
+    }
+    const c = m.v(0, 0, top - D * 0.8);
+    for (let i = 0; i < NA; ++i) m.tri(c, ring[0][i], ring[0][(i + 1) % NA]);
+    for (let j = 0; j < NR; ++j) for (let i = 0; i < NA; ++i) {   // przekatna wzdluz zebra, bez schodkow
+      const k = (i + 1) % NA, a = ring[j][i], b = ring[j + 1][i], c2 = ring[j + 1][k], d = ring[j][k];
+      if (Math.abs(zs[j][i] - zs[j + 1][k]) <= Math.abs(zs[j + 1][i] - zs[j][k]) + 1e-9) { m.tri(a, b, c2); m.tri(a, c2, d); }
+      else { m.tri(a, b, d); m.tri(b, c2, d); }
+    }
+    const spod = [];
+    for (let i = 0; i < NA; ++i) { const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)); spod.push(m.v(R * rmax * Math.cos(th), R * rmax * Math.sin(th), z0)); }
+    sciana(m, ring[NR], spod);
+    const o = m.v(0, 0, z0);
+    for (let i = 0; i < NA; ++i) m.tri(o, spod[(i + 1) % NA], spod[i]);
+  }
+  // Nakretka szesciokatna: rogi na boki, faza mocniejsza na rogach, czolo, kolnierzyk i gniazdo na logo.
+  function nakretkaRS(m, Rn, z0, h0, o) {
+    const N = 96, f = rogi(Rn, 6, o.zaokr), th = [], r = [];
+    let ap = 1e9;
+    for (let i = 0; i < N; ++i) { th.push(2 * PI * i / N); r.push(f(th[i])); ap = Math.min(ap, r[i]); }
+    const s = 1 - o.zbiez / 100, h = Math.max(h0, z0 + 3), faza = Math.max(0.4, Math.min(o.faza, ap * s * 0.25, (h - z0 - 1) * 0.8));
+    const rc = ap * s - faza * 0.4, wyp = Math.max(o.wyp, -(h - z0 - 2)), zt = h + wyp;
+    const ri = Math.max(0.5, Math.min(Math.max(o.logo / 2, ap * 0.2), rc * 0.82)), rk = ri + (rc - ri) * 0.3, lip = Math.min(1.2, (rk - ri) * 0.5);
+    const pierscien = (rr, z) => { const q = []; for (let i = 0; i < N; ++i) q.push(m.v(rr(i) * Math.cos(th[i]), rr(i) * Math.sin(th[i]), z(i))); return q; };
+    let prev = pierscien((i) => r[i], () => z0); wachlarz(m, prev);
+    const dalej = (q) => { sciana(m, prev, q); prev = q; };
+    const bok = (i) => Math.max(z0 + 0.5, h - Math.max(faza * 0.3, (r[i] * s - rc) * 0.75));
+    dalej(pierscien((i) => r[i] * s, bok));
+    dalej(pierscien(() => rc, () => h));
+    for (let k = 1; k <= 5; ++k) { const u = k / 5, v = 1 - (1 - u) * (1 - u); dalej(pierscien(() => (1 - u) * rc + u * rk, () => h + wyp * v)); }
+    dalej(pierscien(() => rk - lip * 0.5, () => zt + lip));
+    dalej(pierscien(() => ri + lip * 0.3, () => zt + lip));
+    let dno = zt;
+    if (o.logo > 0) { dno = Math.max(z0 + 1, zt - o.logoGl); dalej(pierscien(() => ri, () => zt)); dalej(pierscien(() => ri, () => dno)); }
+    else dalej(pierscien(() => ri, () => zt));
+    const c = m.v(0, 0, dno);
+    for (let i = 0; i < N; ++i) m.tri(c, prev[i], prev[(i + 1) % N]);
+  }
   function dekielekNowy(m, p, segm) {
     const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = Rin - 1;
     const auto = typ === 7 ? Math.max(rb0 + 8, rb - cr * 0.5) : max;
@@ -2498,13 +2574,9 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     const plyta = () => bryla(m, [[R, z0], [R, zp - 1], [R - Math.min(1, R * 0.2), zp]], zp, ns, 0);
     const Rn = R * Math.max(30, Math.min(100, p.dekielek_nakr)) / 100;
     if (typ === 5) {   // wieniec z komorek i duza szesciokatna nakretka
-      plyta();
-      const n = Math.max(3, ile || 18), rc = (Rn + R) / 2, k = Math.min((R - Rn) / 2, PI * rc / n);
-      if (ozd && k > 2) for (let i = 0; i < n; ++i) {
-        const a = 2 * PI * i / n, x = rc * Math.cos(a), y = rc * Math.sin(a);
-        wieniec(m, kolo(x, y, k * 1.08, a, 6), kolo(x, y, k * 0.68, a, 6), zp - 0.5, zp + Math.max(4, wys * 0.35));
-      }
-      korpus(m, 72, PI / 6, rogi(Rn, 6, p.dekielek_zaokr), o(zp - 0.5, zp + wys, p.dekielek_zbiez));
+      const n = Math.max(8, Math.min(40, ile || 20)), D = Math.max(1.2, R * 0.055), top = zp + D;
+      wieniecRS(m, R, z0, top, D, n, ozd);
+      nakretkaRS(m, Rn, top - D * 1.6, top - D * 0.8 + wys, { zaokr: p.dekielek_zaokr, zbiez: p.dekielek_zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: p.dekielek_logo, logoGl: p.dekielek_logo_gl });
     } else if (typ === 6) {   // jedna centralna nakretka z wycieciami
       plyta();
       const n = Math.max(3, ile || 8), gl = Rn * 0.13, mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
@@ -3490,10 +3562,11 @@ window.FELGI_PRESETY_REPO = {
       }
     }
   }
-  // Wybor dekielka 5-9: wysokosc startowa pasujaca do ksztaltu, dalej mozna ja dowolnie zmieniac.
+  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu, dalej mozna je dowolnie zmieniac.
   function startDekielka() {
-    const h = { 5: 18, 6: 20, 7: 34, 8: 10, 9: 16 }[P.dekielek];
-    if (h) controls.dekielek_wys.set(h);
+    const D = W.defaults(), wsp = {}; for (const k of ['nakr', 'zaokr', 'wypuk', 'faza', 'zbiez', 'logo', 'logo_gl']) wsp['dekielek_' + k] = D['dekielek_' + k];
+    const s = { 5: { dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 }, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
+    if (s) for (const [k, v] of Object.entries(Object.assign(wsp, s))) controls[k].set(v);
   }
   // Wlaczenie otworow bez tarczy: od razu ustaw je na ramionach w rozmiarze, ktory sie na nich miesci.
   function podpowiedzWyciecia(k) {

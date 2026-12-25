@@ -106,10 +106,11 @@
       }
     }
   }
-  // Wybor dekielka 5-9: wysokosc startowa pasujaca do ksztaltu, dalej mozna ja dowolnie zmieniac.
+  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu, dalej mozna je dowolnie zmieniac.
   function startDekielka() {
-    const h = { 5: 18, 6: 20, 7: 34, 8: 10, 9: 16 }[P.dekielek];
-    if (h) controls.dekielek_wys.set(h);
+    const D = W.defaults(), wsp = {}; for (const k of ['nakr', 'zaokr', 'wypuk', 'faza', 'zbiez', 'logo', 'logo_gl']) wsp['dekielek_' + k] = D['dekielek_' + k];
+    const s = { 5: { dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 }, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
+    if (s) for (const [k, v] of Object.entries(Object.assign(wsp, s))) controls[k].set(v);
   }
   // Wlaczenie otworow bez tarczy: od razu ustaw je na ramionach w rozmiarze, ktory sie na nich miesci.
   function podpowiedzWyciecia(k) {
