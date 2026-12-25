@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title data-en="WheelMadness – docs" data-pl="WheelMadness – dokumentacja">WheelMadness – docs</title>
+<title data-en="RIM LAB – docs" data-pl="RIM LAB – dokumentacja">RIM LAB – docs</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="wspolne.css">
 <style>
@@ -23,7 +23,7 @@ main table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:16px;
 <script src="wspolne.js"></script>
 <div class="tytul"><div>
 <h1 data-en="Docs" data-pl="Dokumentacja">Docs</h1>
-<p><span class="en">How to use WheelMadness <span data-wersja="*"></span>, from your first wheel to every single setting.</span><span class="pl">Jak używać WheelMadness <span data-wersja="*"></span>, od pierwszej felgi po każde ustawienie.</span></p>
+<p><span class="en">How to use RIM LAB <span data-wersja="*"></span>, from your first wheel to every single setting.</span><span class="pl">Jak używać RIM LAB <span data-wersja="*"></span>, od pierwszej felgi po każde ustawienie.</span></p>
 </div></div>
 <div class="uklad">
 <nav id="spis" data-en-aria="Contents" data-pl-aria="Spis treści"></nav>
@@ -54,6 +54,8 @@ main table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:16px;
 <p>The gradient has five points between the hub and the rim, and the spoke changes smoothly between them. 100 means no change.</p>
 </section>
 <section data-id="share">
+<h2>Turbofan</h2>
+<p>The "Turbofan (fan cover)" group adds a separate disc with bent sheet-metal blades on top of any wheel; the centre cap (for example Centerlock) stays in the middle. Blades can sit outside or inside the wheel (behind the disc, so they move air); a preview see-through shows the inner ones. The sticker covers the whole disc unless you set a smaller diameter. Pick a ready style, a pattern and up to two texts around the circle, then download the sticker (SVG or PNG, 1:1, flat disc only) or the turbofan alone as STL.</p>
 <h2>Save and share</h2>
 <ul><li><b>Save</b> keeps a design in this browser. It is under “Your designs” in the list.</li><li><b>Share / import</b> makes a code that starts with <code>WM1:</code>. Paste it in a message. Your friend opens the same window, pastes the code and presses <b>Load the wheel</b>.</li><li>In the same window <b>Save file</b> gives you a small file with the settings. Drop it there later to open it again.</li><li>To move everything to another browser, open “Settings as text” at the bottom of the sliders, press <b>Copy all my designs</b>, and paste the text there with <b>Import designs</b>.</li></ul>
 <p>Designs live only in your browser. Clearing the browser data deletes them, so save a file of the ones you care about.</p>
@@ -99,6 +101,8 @@ main table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:16px;
 <p>Gradient ma pięć punktów między piastą a obręczą, a ramię zmienia się między nimi płynnie. 100 oznacza brak zmian.</p>
 </section>
 <section data-id="share">
+<h2>Turbofan</h2>
+<p>Grupa „Turbofan (tarcza z łopatkami)” zakłada na dowolną felgę osobną tarczę z łopatkami z zagiętej blachy; dekielek (np. Centerlock) zostaje w środku. Łopatki mogą być na zewnątrz albo wewnątrz felgi (za tarczą, żeby poruszały powietrze); prześwit w podglądzie pokazuje te wewnętrzne. Naklejka obejmuje całą tarczę, chyba że ustawisz mniejszą średnicę. Wybierz gotowy styl, wzór i do dwóch napisów po okręgu, a potem pobierz naklejkę (SVG albo PNG 1:1, tylko przy płaskiej tarczy) albo sam turbofan jako STL.</p>
 <h2>Zapisz i wyślij</h2>
 <ul><li><b>Zapisz</b> zachowuje wzór w tej przeglądarce. Jest na liście pod „Twoje”.</li><li><b>Udostępnij / importuj</b> robi kod, który zaczyna się od <code>WM1:</code>. Wklej go w wiadomości. Znajomy otwiera to samo okno, wkleja kod i naciska <b>Wczytaj felgę</b>.</li><li>W tym samym oknie <b>Zapisz plik</b> daje mały plik z ustawieniami. Później upuść go tam, żeby otworzyć felgę.</li><li>Żeby przenieść wszystko do innej przeglądarki, otwórz „Ustawienia jako tekst” pod suwakami, naciśnij <b>Kopiuj moje wzory</b>, a tam wklej tekst i naciśnij <b>Import wzorów</b>.</li></ul>
 <p>Wzory są tylko w Twojej przeglądarce. Wyczyszczenie jej danych je usuwa, więc te ważne zapisz do pliku.</p>
@@ -130,7 +134,7 @@ main table{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:16px;
 {
   const WM = window.WM, T = WM.T, esc = WM.esc, $ = (id) => document.getElementById(id);
   // Tabela ustawien prosto z params.js: ta sama, z ktorej powstaja suwaki.
-  const zakres = (i) => i.t === 'bool' ? T('on / off', 'tak / nie') : i.t === 'sel' ? i.o.map((x) => T(x[0], x[1])).join(', ') : [T(`${i.r[0]} to ${i.r[1]}`, `od ${String(i.r[0]).replace('.', ',')} do ${String(i.r[1]).replace('.', ',')}`), i.u === 'in' ? T('inch', 'cala') : i.u || ''].join(' ');
+  const zakres = (i) => i.t === 'text' ? T('text', 'tekst') : i.t === 'color' ? T('colour', 'kolor') : i.t === 'bool' ? T('on / off', 'tak / nie') : i.t === 'sel' ? i.o.map((x) => T(x[0], x[1])).join(', ') : [T(`${i.r[0]} to ${i.r[1]}`, `od ${String(i.r[0]).replace('.', ',')} do ${String(i.r[1]).replace('.', ',')}`), i.u === 'in' ? T('inch', 'cala') : i.u || ''].join(' ');
   function param() {
     const q = $('szuk').value.trim().toLowerCase(), pas = (g, i) => !q || [i.en, i.pl, i.he, i.hp, i.k, g.en, g.pl].join(' ').toLowerCase().includes(q);
     $('param').innerHTML = window.FELGI_PARAMS.GROUPS.map((g) => { const w = g.items.filter((i) => pas(g, i)); return w.length ? `<h3>${esc(T(g.en, g.pl))}</h3><table><tr><th>${T('Setting', 'Ustawienie')}</th><th>${T('Range', 'Zakres')}</th><th>${T('What it does', 'Co robi')}</th></tr>${w.map((i) => `<tr><td>${esc(T(i.en, i.pl))}<code>${i.k}</code></td><td>${esc(zakres(i))}</td><td>${esc(T(i.he, i.hp) || '')}</td></tr>`).join('')}</table>` : ''; }).join('') || `<p class="mut">${T('Nothing found.', 'Nic nie znaleziono.')}</p>`;

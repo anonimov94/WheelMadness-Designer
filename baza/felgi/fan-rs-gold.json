@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "Turbofan: gold cross-spoke mesh",
+  "pl": "Turbofan: złota siatka"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "szerokosc_j": 10,
+  "et": 25,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 36,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_gr_wzor": 2,
+  "tf_gr_ile": 20,
+  "tf_gr_linia": 4,
+  "tf_kolor_tarczy": "#c9a24a",
+  "tf_kolor_wzor": "#f2f2f2",
+  "tf_kolor_akcent": "#17181c",
+  "tf_kolor_lop": "#e8e9ec",
+  "tf_l_od_sr": 340,
+  "sruby_typ": 1
+ }
+}

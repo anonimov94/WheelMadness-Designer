@@ -1,6 +1,6 @@
-![WheelMadness: zaprojektuj felgi, wydrukuj je i jeździj swoim RC](docs/img/banner.jpg)
+![RIM LAB: zaprojektuj felgi, wydrukuj je i jeździj swoim RC](docs/img/banner.jpg)
 
-# WheelMadness Designer
+# RIM LAB Designer
 
 [English](README.md) · **Polski**
 

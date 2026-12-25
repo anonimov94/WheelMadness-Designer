@@ -86,7 +86,7 @@
     ['Diamonds', 'Diamenty', { ...START5, dk5_ksztalt: 3, dk5_ile: 30, dk5_rzedy: 2, dk5_zebro: 1.2, dk5_zaokr_kom: 0.2 }],
     ['Petals', 'Płatki', { ...START5, dk5_ksztalt: 5, dk5_ile: 10, dk5_zebro: 4, dk5_zaokr_kom: 3.5, dk5_sciana: 3, dk5_od_sr: 112, dk5_do_sr: 144, dk5_rzad: false, dk5_fala_gl: 8, dk5_srodek: 2, dekielek_wys: 18 }],
     ['Three-piece, threaded', 'Trzyczęściowy z gwintem', { ...START5, dk5_sruby: 30, dk5_srodek: 1, dk5_gwint: 5, dk5_ile: 24, dekielek_logo: 56, dekielek_wys: 26 }],
-    ['Centerlock', 'Centerlock', { dekielek: 6, dekielek_wys: 30, dk6_ile: 10, dk6_sr: 106, dk6_gleb: 9, dk6_pin: 7, dk6_pin_kat: 35, dekielek_faza: 6, dekielek_wypuk: 5, dekielek_logo: 46, dekielek_logo_gl: 7 }],
+    ['Centerlock', 'Centerlock', { dekielek: 6, dekielek_wys: 34, dk6_ile: 6, dk6_gleb: 8, dk6_pin: 4, dekielek_faza: 4, dekielek_wypuk: 0, dekielek_logo: 46 }],
     ['Spinner, 3 wings', 'Motylkowa, 3 skrzydełka', { dekielek: 3, dekielek_wys: 30 }],
     ['JDM with bands', 'JDM z pierścieniami', { dekielek: 7, dekielek_wys: 34, dk7_pasy: 3, dekielek_zbiez: 12, dekielek_wypuk: 6, dekielek_logo: 40 }],
     ['Turbofan', 'Turbofan', { dekielek: 9, dekielek_wys: 18, dk9_ile: 24, dekielek_skret: -55, dekielek_logo: 30 }],
@@ -169,6 +169,105 @@
     sec.addEventListener('toggle', rysuj); setTimeout(rysuj, 400);
   }
 
+  // ---- turbofan: style, naklejka i STL, wlasna czcionka, kolory i grafika w podgladzie --------------------
+  let czcionkaPliku = '';
+  const naklejka = (p, geo, linie) => window.Turbofan.svg(p, geo, { czcionka: czcionkaPliku, linie });
+  // SVG -> obrazek na plotnie o boku px.
+  function naPlotno(svg, px) {
+    return new Promise((ok, zle) => {
+      const img = new Image(), url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      img.onload = () => { const c = document.createElement('canvas'); c.width = c.height = px; c.getContext('2d').drawImage(img, 0, 0, px, px); ok(c); };
+      img.onerror = () => zle(new Error('SVG'));
+      img.src = url;
+    });
+  }
+  const matTf = { tarcza: new THREE.MeshStandardMaterial({ metalness: 0.2, roughness: 0.45, envMapIntensity: 0.4 }), lop: new THREE.MeshStandardMaterial({ metalness: 0.65, roughness: 0.32, envMapIntensity: 0.55 }), nit: new THREE.MeshStandardMaterial({ metalness: 0.8, roughness: 0.25, envMapIntensity: 0.6 }) };
+  // Wspolrzedne tekstury: rzut plaski od przodu na kwadrat o boku srednicy naklejki; poza nia brzegowy kolor tarczy.
+  function rzutTarczy(geo, pos, R, RF) {
+    const uv = new Float32Array(pos.length / 3 * 2);
+    for (let i = 0; i < pos.length / 3; ++i) { uv[2 * i] = pos[3 * i] / (2 * R) + 0.5; uv[2 * i + 1] = (pos[3 * i + 2] - RF) / (2 * R) + 0.5; }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+  // Tekstura: kwadrat w kolorze tarczy, na nim okragla naklejka z marginesem (brzegowe piksele powtarzaja sie poza kwadratem, musza byc gladkie).
+  async function teksturaTarczy(p, geo, px) {
+    const R = window.Turbofan.promien(p, geo), img = await naPlotno(naklejka(p, geo, false), px), c = document.createElement('canvas'), g = c.getContext('2d'), m = Math.round(px * 0.015);
+    c.width = c.height = px; g.fillStyle = /^#[0-9a-f]{6}$/i.test(p.tf_kolor_tarczy) ? p.tf_kolor_tarczy : '#e8e9ec'; g.fillRect(0, 0, px, px); g.drawImage(img, m, m, px - 2 * m, px - 2 * m);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+    return { t, R: R * px / (px - 2 * m) };
+  }
+  let tfNr = 0;
+  // Przeswit: przy lopatkach w srodku tarcza w podgladzie jest polprzezroczysta, zeby bylo widac, co sie projektuje. Model i pliki sie nie zmieniaja.
+  let przeswit = WM.pamiec('wm-tf-przeswit') !== '0';
+  function ustawPrzeswit(p, m) {
+    const tak = przeswit && !!p.tf_wewn && p.tf_ile > 0;
+    m.transparent = tak; m.opacity = tak ? 0.42 : 1; m.depthWrite = !tak; m.needsUpdate = true;
+  }
+  // Materialy i tekstura turbofanu dla zbudowanej felgi; po() po narysowaniu grafiki.
+  function malujTurbo(p, wheel, siatki, mats, po) {
+    mats.lop.color.set(p.tf_kolor_lop); mats.nit.color.set(p.tf_kolor_nit);
+    for (const m of Object.values(mats)) m.wireframe = $('wire').checked;
+    ustawPrzeswit(p, mats.tarcza);
+    if (!wheel.turbo || !siatki.fan) return Promise.resolve();
+    const nr = mats === matTf ? ++tfNr : 0;
+    return teksturaTarczy(p, wheel.turbo, mats === matTf ? 2048 : 512).then(({ t, R }) => {
+      if (nr && nr !== tfNr) { t.dispose(); return; }
+      rzutTarczy(siatki.fan.geometry, siatki.fan.geometry.attributes.position.array, R, wheel.RF);
+      if (mats.tarcza.map) mats.tarcza.map.dispose();
+      mats.tarcza.map = t; mats.tarcza.color.setHex(0xffffff); mats.tarcza.needsUpdate = true; po();
+    }).catch(() => { mats.tarcza.map = null; mats.tarcza.color.set(p.tf_kolor_tarczy); mats.tarcza.needsUpdate = true; po(); });
+  }
+  const START_TF = { turbo: true };
+  const STYLE_TF = [
+    ['Race, plain', 'Wyścigowy, gładki', {}],
+    ['RS mesh', 'Siatka RS', { tf_gr_wzor: 2, tf_gr_ile: 20, tf_gr_linia: 4, tf_kolor_tarczy: '#d9b45a', tf_kolor_wzor: '#f2f2f2', tf_kolor_akcent: '#17181c', tf_kolor_lop: '#e8e9ec', tf_l_od_sr: 340 }],
+    ['Twin spokes', 'Podwójne szprychy', { tf_gr_wzor: 3, tf_gr_ile: 7, tf_gr_linia: 7, tf_kolor_tarczy: '#17181c', tf_kolor_wzor: '#e8e9ec', tf_kolor_akcent: '#c8102e', tf_kolor_lop: '#17181c' }],
+    ['Hex mosaic', 'Mozaika', { tf_gr_wzor: 1, tf_gr_rzut: 1, tf_gr_ile: 36, tf_gr_rzedy: 5, tf_gr_linia: 2, tf_kolor_tarczy: '#101418', tf_kolor_wzor: '#2b6cb0', tf_kolor_akcent: '#7dd3fc', tf_ile: 24, tf_l_ksztalt: 2 }],
+    ['Chequered', 'Szachownica', { tf_gr_wzor: 5, tf_gr_rzut: 1, tf_gr_ile: 40, tf_gr_rzedy: 3, tf_t1: 'ENDURANCE', tf_t1_czc: 2, tf_t1_sr: 190 }],
+    ['Cone aero', 'Stożek aero', { tf_stozek: 35, tf_ile: 36, tf_l_wys: 8, tf_l_wys2: 20, tf_l_kat: 45, tf_l_ksztalt: 2, tf_mocow: 1, tf_kolor_tarczy: '#2a2d33', tf_kolor_lop: '#c8102e' }],
+  ];
+  const KLUCZE_TF = Object.keys(W.defaults()).filter((k) => /^(turbo$|tf_)/.test(k));
+  function nalozTurbo(patch) {
+    const D = W.defaults(), q = Object.assign({}, START_TF, patch);
+    for (const k of KLUCZE_TF) if (controls[k]) controls[k].set(k in q ? q[k] : D[k]);
+    updateVis(); schedule();
+  }
+  async function pobierzNaklejke(png) {
+    const K = W.build(Object.assign({}, P));
+    if (!K.turbo) { note(T('Add a turbofan first.', 'Najpierw załóż turbofan.')); return; }
+    if (P.tf_stozek > 0) { note(T('A sticker fits only a flat disc: set the cone height to 0.', 'Naklejka pasuje tylko do płaskiej tarczy: ustaw wysokość stożka na 0.')); return; }
+    const svg = naklejka(P, K.turbo, true), mm = 2 * window.Turbofan.promien(P, K.turbo);
+    if (!png) { saveBlob(new Blob([svg], { type: 'image/svg+xml' }), 'turbofan-sticker-' + Math.round(mm) + 'mm.svg'); return; }
+    const c = await naPlotno(svg, Math.min(8192, Math.round(mm / 25.4 * 300)));
+    c.toBlob((b) => saveBlob(b, 'turbofan-sticker-' + Math.round(mm) + 'mm-300dpi.png'), 'image/png');
+  }
+  function sekcjaTurbo(body) {
+    const rzad = document.createElement('div'); rzad.className = 'dk-przyciski';
+    const guzik = (id, tekst, fn) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = tekst; b.onclick = fn; rzad.appendChild(b); };
+    guzik('tf-svg', T('Sticker SVG 1:1', 'Naklejka SVG 1:1'), () => pobierzNaklejke(false));
+    guzik('tf-png', T('Sticker PNG 300 dpi', 'Naklejka PNG 300 dpi'), () => pobierzNaklejke(true));
+    guzik('tf-stl', T('Turbofan only, STL', 'Sam turbofan, STL'), () => {
+      const stl = W.exportStlTurbo(W.build(Object.assign({}, P)), 1);
+      if (stl) saveBlob(new Blob([stl], { type: 'application/sla' }), 'turbofan.stl'); else note(T('Add a turbofan first.', 'Najpierw załóż turbofan.'));
+    });
+    const style = document.createElement('div'); style.className = 'dk-style tf-style';
+    for (const [en, pl, patch] of STYLE_TF) { const b = document.createElement('button'); b.type = 'button'; b.textContent = T(en, pl); b.onclick = () => nalozTurbo(patch); style.appendChild(b); }
+    const plik = document.createElement('label'); plik.className = 'tf-czcionka';
+    plik.textContent = T('Your font file (.ttf, .otf, .woff2)', 'Własna czcionka (.ttf, .otf, .woff2)');
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.ttf,.otf,.woff,.woff2';
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { czcionkaPliku = String(r.result).replace(/^data:[^;,]*;/, 'data:font/ttf;'); for (const i of [1, 2]) if (P['tf_t' + i] && controls['tf_t' + i + '_czc']) controls['tf_t' + i + '_czc'].set(window.Turbofan.CZCIONKI.length - 1); schedule(true); };
+      r.readAsDataURL(f);
+    };
+    plik.appendChild(inp);
+    const widok = document.createElement('label'); widok.className = 'tf-przeswit';
+    const pt = document.createElement('input'); pt.type = 'checkbox'; pt.id = 'tf-przeswit'; pt.checked = przeswit;
+    pt.onchange = () => { przeswit = pt.checked; WM.zapamietaj('wm-tf-przeswit', przeswit ? '1' : '0'); ustawPrzeswit(P, matTf.tarcza); needsRender = true; };
+    widok.append(pt, ' ' + T('See inner blades through the disc (preview only)', 'Prześwit: pokaż łopatki przez tarczę (tylko podgląd)'));
+    body.prepend(rzad, style, plik, widok);
+  }
+
   const rows = [];  // {it, row} - do ukrywania suwakow, ktore przy obecnych ustawieniach nic nie robia
   const otwarte = {};
   // Sklada caly panel ustawien z tabeli w params.js (takze po zmianie jezyka).
@@ -204,6 +303,15 @@
           it.o.forEach((n, i) => { const o = document.createElement('option'); o.value = i; o.textContent = TT(n); se.appendChild(o); });
           se.addEventListener('change', () => { P[it.k] = parseInt(se.value, 10); if (it.k === 'dekielek') startDekielka(); if (it.k === 'typ') switchTyp(P.typ); else { updateVis(); schedule(); } });
           controls[it.k] = { set: (v) => { P[it.k] = v | 0; se.value = P[it.k]; } };
+        } else if (it.t === 'text' || it.t === 'color') {
+          row = document.createElement('div');
+          row.className = 'row sel';
+          row.innerHTML = '<label for="x_' + it.k + '">' + esc(T(it.en, it.pl)) + '</label><input id="x_' + it.k + '" type="' + it.t + '"' + (it.t === 'text' ? ' maxlength="60"' : '') + '>';
+          body.appendChild(row);
+          const x = row.querySelector('input');
+          x.addEventListener('input', () => { P[it.k] = x.value; updateVis(); schedule(); });
+          controls[it.k] = { set: (v) => { P[it.k] = String(v); x.value = P[it.k]; } };
+          x.value = P[it.k];
         } else row = addRow(body, it);
         const h = T(it.he, it.hp);
         if (h) { const e = document.createElement('div'); e.className = 'hint'; e.textContent = h; row.appendChild(e); }
@@ -215,6 +323,7 @@
         }
       }
       if (g.id === 'dekielek') sekcjaDekielka(body, sec);
+      if (g.id === 'turbofan') sekcjaTurbo(body);
     }
   }
   // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu; "Przywroc ustawienia" (wszystko) zeruje tez jego suwaki.
@@ -373,21 +482,31 @@
   }
   // Zdjecie felgi od przodu, rysowane na miejscu z ustawien.
   const bazaZdjecia = new Map();
-  function zdjecieFelgi(p) {
-    const K = W.build(zBazy(p)), bufs = W.toBuffers(K, 1), sc = new THREE.Scene();
+  async function zdjecieFelgi(p) {
+    const q = zBazy(p), K = W.build(q), siatki = {},
+      mt = { tarcza: matTf.tarcza.clone(), lop: matTf.lop.clone(), nit: matTf.nit.clone() }; mt.tarcza.map = null;
+    const bufs = W.toBuffers(K, 1), sc = new THREE.Scene();
     const m = new THREE.MeshStandardMaterial({ color: 0xd9dce1, metalness: 0.55, roughness: 0.35, side: THREE.DoubleSide }), grupa = new THREE.Group(), geo = [];
     for (const b of Object.values(bufs)) {
       if (!b || !b.pos || !b.pos.length) continue;
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.nrm, 3));
-      g.rotateX(-Math.PI / 2); geo.push(g); grupa.add(new THREE.Mesh(g, m));
+      geo.push(g);
     }
+    let nr = 0;
+    for (const [k, b] of Object.entries(bufs)) {
+      if (!b || !b.pos || !b.pos.length) continue;
+      const siatka = new THREE.Mesh(geo[nr++], k === 'fan' ? mt.tarcza : k === 'vanes' ? mt.lop : k === 'rivets' ? mt.nit : m);
+      siatki[k] = siatka; grupa.add(siatka);
+    }
+    await malujTurbo(q, K, siatki, mt, () => {});
+    for (const g of geo) g.rotateX(-Math.PI / 2);
     const l = new THREE.DirectionalLight(0xffffff, 0.95); l.position.set(-200, 300, 250);
     sc.add(grupa, new THREE.HemisphereLight(0xffffff, 0x3a3d44, 0.75), l);
     if (!rdMini) { rdMini = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); rdMini.setSize(160, 160); }
     const box = new THREE.Box3().setFromObject(grupa), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), R = Math.max(s.x, s.y) / 2 * 1.04;
     const cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 8000);
     cam.position.set(c.x - 500, c.y + 260, c.z + 1800); cam.lookAt(c); rdMini.render(sc, cam);
-    const url = rdMini.domElement.toDataURL(); for (const g of geo) g.dispose(); m.dispose();
+    const url = rdMini.domElement.toDataURL(); for (const g of geo) g.dispose(); m.dispose(); if (mt.tarcza.map) mt.tarcza.map.dispose(); for (const x of Object.values(mt)) x.dispose();
     return url;
   }
   function zapiszDoBazy() {
@@ -426,10 +545,10 @@
     if (bazaObserwator) bazaObserwator.disconnect();
     siatka.textContent = '';
     const kolejka = []; let pracuje = false;
-    const rysuj = () => {
+    const rysuj = async () => {
       const b = kolejka.shift(); if (!b) { pracuje = false; return; }
       pracuje = true;
-      if (b.isConnected) { const f = b.felga, k = JSON.stringify(f.p); try { if (!bazaZdjecia.has(k)) bazaZdjecia.set(k, zdjecieFelgi(f.p)); b.querySelector('img').src = bazaZdjecia.get(k); } catch (e) { /* bez WebGL zostaje sama nazwa */ } }
+      if (b.isConnected) { const f = b.felga, k = JSON.stringify(f.p); try { if (!bazaZdjecia.has(k)) bazaZdjecia.set(k, await zdjecieFelgi(f.p)); b.querySelector('img').src = bazaZdjecia.get(k); } catch (e) { /* bez WebGL zostaje sama nazwa */ } }
       setTimeout(rysuj, 20);
     };
     // Zdjecia powstaja tylko dla kafelkow, ktore widac.
@@ -452,7 +571,7 @@
   // i #felga={...} (ustawienia ze strony glownej). Z adresu biore tylko znane ustawienia i liczby w zakresie suwaka.
   function zLinku(t) {
     let o; try { o = JSON.parse(t); } catch (e) { return null; }
-    const w = W.start(); for (const g of GROUPS) for (const it of g.items) { const v = o && o[it.k]; if (typeof v === 'boolean' && it.t === 'bool') w[it.k] = v; else if (typeof v === 'number' && isFinite(v) && it.t !== 'bool') w[it.k] = it.r ? Math.max(it.r[0], Math.min(it.r[1], v)) : Math.max(0, Math.min(it.o.length - 1, v | 0)); }
+    const w = W.start(); for (const g of GROUPS) for (const it of g.items) { const v = o && o[it.k]; if (typeof v === 'boolean' && it.t === 'bool') w[it.k] = v; else if (typeof v === 'string' && (it.t === 'text' || it.t === 'color')) w[it.k] = v.slice(0, 60); else if (typeof v === 'number' && isFinite(v) && it.t !== 'bool') w[it.k] = it.r ? Math.max(it.r[0], Math.min(it.r[1], v)) : Math.max(0, Math.min(it.o.length - 1, v | 0)); }
     return w;
   }
   function zAdresu() {
@@ -650,7 +769,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3));
       g.setAttribute('normal', new THREE.BufferAttribute(b.nrm, 3));
-      const m = new THREE.Mesh(g, k === 'bolts' ? matSrub : mat);
+      const m = new THREE.Mesh(g, k === 'bolts' ? matSrub : k === 'fan' ? matTf.tarcza : k === 'vanes' ? matTf.lop : k === 'rivets' ? matTf.nit : mat);
       meshes[k] = m; group.add(m);
     }
     // Dekielek jako osobne siatki (wieniec i nakretka): wlasne kolory i widok z bliska.
@@ -678,6 +797,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
       }
     }
     malujDekielek();
+    malujTurbo(p, wheel, meshes, matTf, () => { needsRender = true; });
     if (zBliska && !meshes.dkW) widokDekielka(false);   // dekielek wylaczony: wroc do calej felgi
     else if (zBliska) for (const k of Object.keys(meshes)) meshes[k].visible = k === 'dkW' || k === 'dkN';
     lastWheel = wheel; lastP = p;

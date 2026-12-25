@@ -14,7 +14,7 @@ for (const [l, file] of [[0, 'PARAMETERS.md'], [1, 'PARAMETRY.md']]) {
     o += `\n## ${T(g)}\n\n` + (l ? '| Nazwa | Klucz | Zakres | Domyślnie | Opis |' : '| Name | Key | Range | Default | What it does |') + '\n|---|---|---|---|---|\n';
     for (const it of g.items) {
       const d = D[it.k], yn = (v) => (v ? (l ? 'tak' : 'on') : (l ? 'nie' : 'off'));
-      const rng = it.t === 'bool' ? (l ? 'tak / nie' : 'on / off') : it.t === 'sel' ? it.o.map((x) => x[l]).join('<br>') : `${it.r[0]} – ${it.r[1]} ${un(it.u)}`.trim();
+      const rng = it.t === 'text' ? (l ? 'tekst' : 'text') : it.t === 'color' ? '#rrggbb' : it.t === 'bool' ? (l ? 'tak / nie' : 'on / off') : it.t === 'sel' ? it.o.map((x) => x[l]).join('<br>') : `${it.r[0]} – ${it.r[1]} ${un(it.u)}`.trim();
       o += `| ${T(it)} | \`${it.k}\` | ${rng} | ${it.t === 'bool' ? yn(d) : it.t === 'sel' ? it.o[d][l] : d} | ${H(it)} |\n`;
     }
   }

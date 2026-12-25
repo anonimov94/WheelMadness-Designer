@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>WheelMadness</title>
+<title>RIM LAB</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff6b57">
+<meta name="theme-color" content="#16232e">
 <meta name="description" content="Design alloy wheels in your browser and 3D print them for your RC car. Free and open source.">
-<meta property="og:title" content="WheelMadness"><meta property="og:description" content="Design your own wheels, print them and drive them on your RC car."><meta property="og:image" content="https://anonimov94.github.io/WheelMadness-Designer/img/banner.jpg">
+<meta property="og:title" content="RIM LAB"><meta property="og:description" content="Design your own wheels, print them and drive them on your RC car."><meta property="og:image" content="https://anonimov94.github.io/WheelMadness-Designer/img/banner.jpg">
 <link rel="stylesheet" href="wspolne.css">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:var(--pasek)}body{font-size:17px;line-height:1.55;overflow-x:clip}
@@ -17,11 +17,11 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 .start .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:center}
 .start h1{font-size:clamp(40px,5.5vw,84px);line-height:1;letter-spacing:-.035em}.start .g p{font-size:19px;max-width:44ch;margin:22px 0 28px}
 .start .g>div:first-child{padding:36px 0}
-.nowosc{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:0 18px;margin-bottom:18px;border-radius:99px;background:#fff;color:var(--ink);font-size:17px;text-decoration:none}.nowosc:hover{text-decoration:underline;text-underline-offset:3px}
+.nowosc{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:0 18px;margin-bottom:18px;border-radius:99px;background:var(--pole);color:var(--ink);font-size:17px;text-decoration:none}.nowosc:hover{text-decoration:underline;text-underline-offset:3px}
 #scena{position:relative;align-self:end;width:min(100%,calc(100svh - 230px),700px);min-width:min(100%,430px);aspect-ratio:1;margin:0 auto -34px;background:url(../docs/img/start.jpg) center/100%}#scena.jest{background:none}
-#scena::before{content:"";position:absolute;z-index:-1;left:20%;right:10%;bottom:2.5%;height:7.5%;border-radius:50%;background:#c4402e}
+#scena::before{content:"";position:absolute;z-index:-1;left:20%;right:10%;bottom:2.5%;height:7.5%;border-radius:50%;background:#0c161e}
 .wybor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:center;min-height:156px;padding:44px 0 22px}
-#mini{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:none}#mini button{flex:none;width:72px;height:72px;padding:0;border:3px solid transparent;border-radius:18px;background:#f5f4f3;cursor:pointer;overflow:hidden}#mini img{width:100%;height:100%}#mini button:hover{border-color:#17181c55}#mini button[aria-pressed=true]{border-color:var(--ink)}
+#mini{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:none}#mini button{flex:none;width:72px;height:72px;padding:0;border:3px solid transparent;border-radius:18px;background:#22384a;cursor:pointer;overflow:hidden}#mini img{width:100%;height:100%}#mini button:hover{border-color:#7fe9f055}#mini button[aria-pressed=true]{border-color:var(--ink)}
 .opis{display:grid;justify-items:end;gap:6px;text-align:right}.opis b{font-size:19px;font-weight:600;line-height:1.2}.opis a{font-weight:600}
 #kolory{display:flex;gap:2px}#kolory button{width:40px;height:40px;padding:5px;border:0;background:none;cursor:pointer;border-radius:50%}#kolory span{display:block;width:100%;height:100%;border-radius:50%;border:2px solid var(--ink)}#kolory button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
 @media(max-width:860px){.start{background:linear-gradient(var(--koral) 0 calc(100% - 224px),var(--koral-c) 0)}.start .g{grid-template-columns:minmax(0,1fr);gap:0}.start .g>div:first-child{padding:28px 0 0}.start .g p{margin:16px 0 20px;font-size:18px}#scena{width:min(100%,520px);min-width:0;margin-top:6px}.wybor{grid-template-columns:minmax(0,1fr);min-height:190px;padding-top:42px}.opis{justify-items:start;text-align:left;grid-template-columns:minmax(0,1fr) auto;align-items:center}.opis b{grid-column:1}.opis a{grid-column:1}#kolory{grid-column:2;grid-row:1/3}#kolory button{width:34px;height:44px;padding:10px 4px}#kolory span{height:24px}#mini{margin-right:-20px}}
@@ -51,7 +51,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 .suw .o{display:grid;gap:14px 64px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(26px,3vw,44px)}.suw .o p{font-size:19px;max-width:56ch}
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;background:var(--koral)}
 #proba{aspect-ratio:1;max-height:620px;width:100%}
-#suwaki{display:grid;align-content:center;gap:18px;padding:clamp(20px,3.4vw,52px)}#suwaki label{display:grid;grid-template-columns:1fr auto;gap:0 14px;font-weight:600}#suwaki output{font:italic 800 26px/1 var(--bok)}#suwaki input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--ink)}#suwaki .cta{margin-top:6px}
+#suwaki{display:grid;align-content:center;gap:18px;padding:clamp(20px,3.4vw,52px)}#suwaki label{display:grid;grid-template-columns:1fr auto;gap:0 14px;font-weight:600}#suwaki output{font:italic 800 26px/1 var(--bok)}#suwaki input{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:var(--akc)}#suwaki .cta{margin-top:6px}
 .fakty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 36px;margin-top:clamp(34px,4vw,60px)}.fakty h3{margin-bottom:6px}
 @media(max-width:900px){.fakty{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.suw .o,.lab{grid-template-columns:minmax(0,1fr)}.lab{margin-inline:-20px;border-radius:0}}
@@ -79,7 +79,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 <style>
 .rc .in{display:grid;gap:36px 72px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}.rc .wstep{font-size:19px;margin-top:18px;max-width:52ch}
 .rc ol{list-style:none;counter-reset:k;margin:28px 0 32px;padding:0;display:grid;gap:16px;font-size:18px}.rc li{counter-increment:k;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start}.rc li::before{content:counter(k);font:italic 800 42px/.8 var(--bok)}
-#felgirc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#felgirc a{display:block;border-radius:22px;overflow:hidden;background:#f5f4f3}#felgirc a:first-child{grid-column:span 2;grid-row:span 2}#felgirc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}#felgirc a:hover img{transform:rotate(-14deg)}
+#felgirc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#felgirc a{display:block;border-radius:22px;overflow:hidden;background:#22384a}#felgirc a:first-child{grid-column:span 2;grid-row:span 2}#felgirc img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}#felgirc a:hover img{transform:rotate(-14deg)}
 @media(max-width:860px){.rc .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band koral rc" id="rc">
@@ -100,7 +100,7 @@ h2{font-size:clamp(36px,5vw,64px)}h3{font-size:22px}
 </section>
 
 <style>
-#filtr{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}#filtr button{font:600 16px var(--tekst);min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}#filtr button[aria-pressed=true]{background:var(--ink);color:#fff}
+#filtr{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}#filtr button{font:600 16px var(--tekst);min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}#filtr button[aria-pressed=true]{background:var(--akc);color:var(--na-akc)}
 #galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 14px}#galeria a{text-decoration:none;font-weight:500;line-height:1.25;display:grid;gap:6px;align-content:start;text-align:center}#galeria img{width:100%;transition:transform .25s}#galeria a:hover img{transform:rotate(-14deg)}#galeria a:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){#galeria{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}#galeria a{font-size:14px}}
 </style>

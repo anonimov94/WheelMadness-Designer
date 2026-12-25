@@ -1,4 +1,4 @@
-# Zdjecia wszystkich gotowych wzorow (docs/img/wz00.jpg ...), zdjecie na strone glowna (start.jpg) i baner (banner.jpg).
+# Zdjecia wszystkich gotowych wzorow (docs/img/wz00.jpg ...), zdjecie na strone glowna (start.jpg).
 # Uzycie: python tools/zdjecia_wzorow.py, potem otworz w przegladarce wypisany adres i poczekaj na napis "Gotowe". Ctrl+C konczy.
 # Rysuje przegladarka (web/felga3d.js, ten sam kod co na stronie), ten skrypt tylko podaje pliki z repozytorium i zapisuje obrazki.
 # Po dodaniu wzoru w params.js uruchom jeszcze raz. Kolory felg sa w tablicy K na dole.
@@ -16,11 +16,7 @@ STRONA = r'''<!DOCTYPE html><meta charset="utf-8"><title>Zdjecia wzorow</title><
   F.rozmiar(960, 960);
   for (let i = 0; i < wz.length; i++) { s.textContent = i + ' / ' + wz.length; const [c, g] = plotno(480, 480, '#f5f4f3'); g.drawImage(felga(i, K[i] || 'srebrny'), 0, 0, 480, 480); await zapisz(c, 'wz' + String(i).padStart(2, '0') + '.jpg', 0.84); await new Promise((r) => setTimeout(r)); }
   F.rozmiar(1800, 1800);
-  { const [c, g] = plotno(1100, 1100, '#ff6b57'); g.drawImage(felga(52, 'srebrny', { obrot: -0.55, pochyl: 0.1 }), 0, 0, 1100, 1100); await zapisz(c, 'start.jpg', 0.86); }
-  { const [c, g] = plotno(1600, 800, '#ff6b57'); g.fillStyle = '#ee5641'; g.fillRect(0, 640, 1600, 160);
-    for (const [i, k, x, r] of [[41, 'niebieski', 1190, 400], [40, 'srebrny', 810, 610]]) { const y = 715 - r; g.fillStyle = '#c23f2d'; g.beginPath(); g.ellipse(x + r * 0.53, y + r * 0.965, r * 0.36, r * 0.035, 0, 0, 7); g.fill(); g.drawImage(felga(i, k, { obrot: -0.5 }), x, y, r, r); }
-    g.fillStyle = '#17181c'; g.textBaseline = 'alphabetic'; g.font = '600 86px Barlow'; g.letterSpacing = '-2px'; ['Design your wheels.', 'Print them.', 'Drive your RC.'].forEach((t, i) => g.fillText(t, 70, 310 + i * 92));
-    g.font = 'italic 800 64px "Barlow Condensed"'; g.letterSpacing = '0px'; g.fillText('WHEELMADNESS', 70, 140); await zapisz(c, 'banner.jpg', 0.88); }
+  { const [c, g] = plotno(1100, 1100, '#1b2b39'); g.drawImage(felga(52, 'srebrny', { obrot: -0.55, pochyl: 0.1 }), 0, 0, 1100, 1100); await zapisz(c, 'start.jpg', 0.86); }
   s.textContent = 'Gotowe';
 })();
 </script>'''

@@ -18,7 +18,7 @@
   // Napis na boku opony: obwod podzielony na dwie polowy, na kazdej ten sam pasek.
   function pasekNapisu(tekst) {
     const c = document.createElement('canvas'); c.width = 4096; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textBaseline = 'middle';
-    g.font = 'italic 800 128px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.fillText('W H E E L M A D N E S S', 1024, 70);
+    g.font = 'italic 800 128px "Barlow Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.fillText('R I M   L A B', 1024, 70);
     g.font = 'italic 700 96px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(tekst, 3072, 70); return c;
   }
   function obrotowa(profil, n) {   // profil [[r, z], ...] wokol osi z

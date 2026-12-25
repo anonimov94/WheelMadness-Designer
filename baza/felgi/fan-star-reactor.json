@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "Turbofan: star reactor",
+  "pl": "Turbofan: gwiezdny reaktor"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "szerokosc_j": 10,
+  "et": 25,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 36,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_gr_wzor": 4,
+  "tf_gr_ile": 12,
+  "tf_kolor_tarczy": "#232733",
+  "tf_kolor_wzor": "#8b5cf6",
+  "tf_ile": 48,
+  "tf_l_kat": 12,
+  "tf_l_wys": 16,
+  "tf_l_wys2": 16,
+  "tf_nity": 2
+ }
+}

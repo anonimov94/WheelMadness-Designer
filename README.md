@@ -1,6 +1,6 @@
-![WheelMadness: design your wheels, print them, drive your RC](docs/img/banner.jpg)
+![RIM LAB: design your wheels, print them, drive your RC](docs/img/banner.jpg)
 
-# WheelMadness Designer
+# RIM LAB Designer
 
 **English** · [Polski](README.pl.md)
 

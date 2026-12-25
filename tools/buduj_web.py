@@ -5,7 +5,7 @@ import base64, hashlib, os, re
 R = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); J = lambda *p: os.path.join(R, *p)
 rd = lambda *p: open(J(*p), encoding='utf-8').read()
 STRONY = ['index.html', 'designer.html', 'docs.html']; JEDEN = 'WheelMadness-Designer.html'
-SKRYPTY = ['wspolne.js', 'wheelgen.js', 'params.js', 'presety_uzytkownika.js', 'app.js', 'udostepnij.js', 'felga3d.js']
+SKRYPTY = ['wspolne.js', 'wheelgen.js', 'turbofan.js', 'params.js', 'presety_uzytkownika.js', 'app.js', 'udostepnij.js', 'felga3d.js']
 LIB = ['three.min.js', 'OrbitControls.js', 'earcut.min.js', 'LICENSE-three.txt', 'LICENSE-earcut.txt']
 WER = re.search(r"wersja: '([\d.]+)'", rd('web/wspolne.js'))[1]
 wzgl = lambda s: s.replace('../docs/', '')
