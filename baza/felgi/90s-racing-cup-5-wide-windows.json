@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "90s: racing cup, 5 wide windows",
+  "pl": "Lata 90: wyścigowa, 5 szerokich okien"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 5,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 34,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 22,
+  "tarcza_z": 29,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 126,
+  "wa_b": 98,
+  "wa_zaokr": 30,
+  "wa_liczba": 5,
+  "wa_r": 148,
+  "wa_kat0": 36,
+  "wa_ramka": 7,
+  "wa_ramka_wys": 4
+ }
+}

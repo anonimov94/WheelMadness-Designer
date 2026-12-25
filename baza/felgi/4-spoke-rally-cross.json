@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "4-spoke: rally cross",
+  "pl": "4 ramiona: rajdowy krzyż"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 86,
+  "pret_gleb": 30,
+  "n_pretow": 4,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 8,
+  "pierscien": false,
+  "pret_szer2": 62,
+  "pret_gleb2": 26,
+  "pret_faza": 8,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "dekielek_sr": 96,
+  "dekielek_wys": 10
+ }
+}

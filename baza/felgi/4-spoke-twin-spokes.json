@@ -1,0 +1,31 @@
+{
+ "nazwa": {
+  "en": "4-spoke: twin spokes",
+  "pl": "4 ramiona: podwójne"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 2,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 26,
+  "pret_gleb": 28,
+  "n_pretow": 4,
+  "skret": 0,
+  "pret_rozstaw": 15,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien_szer": 30,
+  "pierscien_grub": 12,
+  "pret_szer2": 24,
+  "pret_gleb2": 20,
+  "pret_concave": 14,
+  "pret_faza": 4,
+  "piasta_stozek": 14,
+  "dekielek": 1
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "nazwa": {
+  "en": "5 double spokes",
+  "pl": "5 podwójnych ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 2,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 20,
+  "n_pretow": 5,
+  "skret": 10,
+  "pret_rozstaw": 16,
+  "pret_z": 16,
+  "pierscien_szer": 52,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 115,
+  "grad_s1": 103,
+  "piasta_stozek": 14
+ }
+}

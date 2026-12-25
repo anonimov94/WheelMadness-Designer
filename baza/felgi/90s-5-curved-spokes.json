@@ -1,0 +1,34 @@
+{
+ "nazwa": {
+  "en": "90s: 5 curved spokes",
+  "pl": "Lata 90: 5 zakręconych ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 54,
+  "pret_gleb": 32,
+  "n_pretow": 5,
+  "skret": 16,
+  "pret_z": 10,
+  "pret_wypuk": 10,
+  "pierscien": false,
+  "pret_szer2": 66,
+  "pret_gleb2": 28,
+  "pret_concave": 12,
+  "pret_faza": 10,
+  "grad_s0": 142,
+  "grad_s1": 112,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "dekielek_wys": 5
+ }
+}

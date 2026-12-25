@@ -1,0 +1,22 @@
+{
+ "nazwa": {
+  "en": "Disc: stars",
+  "pl": "Tarcza: gwiazdy"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true,
+  "wa_ksztalt": 7,
+  "wa_a": 60,
+  "wa_b": 26,
+  "wa_boki": 5,
+  "wa_liczba": 7
+ }
+}

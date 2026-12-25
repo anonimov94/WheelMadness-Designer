@@ -1,0 +1,36 @@
+{
+ "nazwa": {
+  "en": "90s: billet swirl",
+  "pl": "Lata 90: wir, 6 zakręconych okien"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "tarcza_concave": 30,
+  "dekielek": 1,
+  "dekielek_sr": 80,
+  "dekielek_wys": 10,
+  "tarcza": true,
+  "tarcza_grub": 26,
+  "tarcza_z": 27,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 108,
+  "wa_b": 100,
+  "wa_zaokr": 10,
+  "wa_liczba": 6,
+  "wa_r": 147,
+  "wa_skos": 48
+ }
+}

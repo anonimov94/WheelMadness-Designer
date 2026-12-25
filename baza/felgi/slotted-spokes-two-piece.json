@@ -1,0 +1,32 @@
+{
+ "nazwa": {
+  "en": "Slotted spokes, two-piece",
+  "pl": "Ramiona ze szczelinami, dwuczęściowa"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "srub_gleb": 18,
+  "pret_szer": 38,
+  "n_pretow": 7,
+  "skret": 12,
+  "pret_z": 16,
+  "pierscien_szer": 52,
+  "sruby_typ": 1,
+  "sruby_liczba": 35,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 125,
+  "grad_s1": 104,
+  "piasta_stozek": 14,
+  "wa_on": true,
+  "wa_ksztalt": 3,
+  "wa_a": 80,
+  "wa_b": 14,
+  "wa_zaokr": 7,
+  "wa_wiaz": 1,
+  "wa_r": 145
+ }
+}

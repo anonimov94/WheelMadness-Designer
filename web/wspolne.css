@@ -89,3 +89,16 @@ code{font:600 .9em var(--mono);overflow-wrap:anywhere}
 .row .dk-auto { font-size: 11px; line-height: 1.4; padding: 0 8px; margin-left: 8px; height: auto; min-height: 0; vertical-align: 1px; }
 .row.auto .dk-auto { opacity: .35; pointer-events: none; }
 .row.auto input[type=number] { color: #6b7080; font-style: italic; }
+
+/* Baza felg: okno z galeria. */
+dialog.baza { width: min(1100px, 94vw); height: min(760px, 90vh); padding: 16px; border: 0; border-radius: 16px; background: #fff; color: #17181c; }
+dialog.baza[open] { display: flex; flex-direction: column; }
+dialog.baza::backdrop { background: rgba(10, 11, 14, .6); }
+.baza-gora { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.baza-gora h2 { margin: 0 auto 0 0; font-size: 22px; }
+.baza-szukaj { min-width: 260px; }
+.baza-stan { margin: 8px 0; font-size: 13px; color: #6b7080; }
+.baza-siatka { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); grid-auto-rows: max-content; gap: 8px; }
+.baza-siatka button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 12px; height: auto; font-size: 12px; line-height: 1.25; }
+.baza-siatka img { width: 110px; height: 110px; }
+.baza-siatka small { color: #6b7080; }

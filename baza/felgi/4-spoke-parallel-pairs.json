@@ -1,0 +1,34 @@
+{
+ "nazwa": {
+  "en": "4-spoke: parallel pairs",
+  "pl": "4 ramiona: pary równoległe"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 30,
+  "pret_gleb": 30,
+  "n_pretow": 4,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien_szer": 30,
+  "pierscien_grub": 16,
+  "pret_szer2": 28,
+  "pret_gleb2": 22,
+  "pret_faza": 5,
+  "piasta_stozek": 14,
+  "srodek_wsun": 35,
+  "pret_grupa": 2,
+  "pret_grupa_kat": 15,
+  "pret_grupa_typ": 1,
+  "dekielek": 6,
+  "dekielek_wys": 16
+ }
+}

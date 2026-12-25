@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "90s: double mesh, two-piece",
+  "pl": "Lata 90: podwójna siatka, dwuczęściowa"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 11,
+  "pret_gleb": 24,
+  "n_pretow": 10,
+  "skret": 54,
+  "pret_z": 12,
+  "pret_wypuk": 0,
+  "pierscien_szer": 28,
+  "pierscien_grub": 14,
+  "sruby_typ": 1,
+  "sruby_liczba": 35,
+  "sruby_m": 6,
+  "pret_szer2": 9,
+  "pret_gleb2": 16,
+  "pret_concave": 8,
+  "pret_faza": 3,
+  "piasta_stozek": 14,
+  "srodek_wsun": 20,
+  "pret_grupa": 2,
+  "pret_grupa_kat": 7,
+  "dekielek": 2,
+  "dekielek_wys": 16
+ }
+}

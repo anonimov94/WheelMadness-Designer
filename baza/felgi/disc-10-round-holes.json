@@ -1,0 +1,18 @@
+{
+ "nazwa": {
+  "en": "Disc: 10 round holes",
+  "pl": "Tarcza: 10 okrągłych otworów"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "piasta_wkles": 8,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true
+ }
+}

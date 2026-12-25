@@ -1,0 +1,35 @@
+{
+ "nazwa": {
+  "en": "Bolted lattice, three-piece",
+  "pl": "Krata skręcana, trzyczęściowa"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 42,
+  "srub_gleb": 18,
+  "pret_szer": 13,
+  "pret_gleb": 22,
+  "n_pretow": 16,
+  "skret": 34,
+  "pret_z": 12,
+  "pierscien_szer": 44,
+  "pierscien_grub": 20,
+  "sruby_typ": 2,
+  "sruby_liczba": 32,
+  "sruby_m": 7,
+  "pret_szer2": 10,
+  "pret_gleb2": 16,
+  "pret_concave": 6,
+  "pret_faza": 3,
+  "grad_g0": 160,
+  "grad_g1": 125,
+  "grad_s0": 140,
+  "grad_s1": 108,
+  "piasta_stozek": 14,
+  "stopnie": 1,
+  "stopien_wys": 5,
+  "dekielek": 2,
+  "dekielek_wys": 18
+ }
+}

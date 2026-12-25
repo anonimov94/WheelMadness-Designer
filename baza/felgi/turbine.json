@@ -1,0 +1,25 @@
+{
+ "nazwa": {
+  "en": "Turbine",
+  "pl": "Turbina"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 38,
+  "piasta_wkles": 10,
+  "srub_gleb": 18,
+  "pret_szer": 26,
+  "pret_gleb": 14,
+  "n_pretow": 9,
+  "skret": 60,
+  "pret_z": 18,
+  "pierscien_szer": 48,
+  "grad_g0": 180,
+  "grad_g1": 130,
+  "grad_s0": 112,
+  "grad_s1": 103,
+  "piasta_stozek": 14
+ }
+}

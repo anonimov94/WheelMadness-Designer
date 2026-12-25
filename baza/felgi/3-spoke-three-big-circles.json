@@ -1,0 +1,35 @@
+{
+ "nazwa": {
+  "en": "3-spoke: three big circles",
+  "pl": "3 ramiona: trzy duże koła"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 10,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 22,
+  "tarcza_z": 26,
+  "wa_on": true,
+  "wa_a": 112,
+  "wa_liczba": 3,
+  "wa_r": 138,
+  "wa_kat0": 60,
+  "wa_ramka": 5,
+  "wb_on": true,
+  "wb_a": 26,
+  "wb_liczba": 3,
+  "wb_r": 178
+ }
+}

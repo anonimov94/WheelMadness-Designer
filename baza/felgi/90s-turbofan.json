@@ -1,0 +1,44 @@
+{
+ "nazwa": {
+  "en": "90s: turbofan",
+  "pl": "Lata 90: turbowentylator"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 0,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 26,
+  "zeb_skret": 26,
+  "zeb_liczba": 30,
+  "zeb_kat0": 0,
+  "zeb_od": 45,
+  "zeb_do": 98,
+  "zeb_szer": 4,
+  "zeb_szer2": 7,
+  "zeb_wys": 5,
+  "zeb_wys2": 12,
+  "dekielek": 2,
+  "dekielek_wys": 22,
+  "tarcza": true,
+  "tarcza_z": 34,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 20,
+  "wa_b": 34,
+  "wa_zaokr": 5,
+  "wa_liczba": 30,
+  "wa_r": 178,
+  "wa_skos": 10
+ }
+}

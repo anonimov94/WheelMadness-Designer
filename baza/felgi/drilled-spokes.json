@@ -1,0 +1,29 @@
+{
+ "nazwa": {
+  "en": "Drilled spokes",
+  "pl": "Nawiercane ramiona"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "srub_gleb": 18,
+  "pret_szer": 42,
+  "n_pretow": 6,
+  "skret": 0,
+  "pret_z": 16,
+  "pierscien_szer": 52,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 125,
+  "grad_s1": 104,
+  "piasta_stozek": 14,
+  "wa_on": true,
+  "wa_a": 22,
+  "wa_wiaz": 1,
+  "wa_r": 112,
+  "wa_rzedy": 3,
+  "wa_odstep": 32
+ }
+}

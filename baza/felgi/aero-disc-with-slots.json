@@ -1,0 +1,29 @@
+{
+ "nazwa": {
+  "en": "Aero disc with slots",
+  "pl": "Aero, tarcza ze szczelinami"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pierscien_szer": 30,
+  "pierscien_grub": 12,
+  "prety": false,
+  "piasta_stozek": 14,
+  "stopnie": 1,
+  "dekielek": 1,
+  "dekielek_wys": 5,
+  "tarcza": true,
+  "tarcza_grub": 10,
+  "tarcza_z": 24,
+  "wa_on": true,
+  "wa_ksztalt": 8,
+  "wa_a": 62,
+  "wa_b": 22,
+  "wa_obrot": 35,
+  "wa_liczba": 16,
+  "wa_r": 165
+ }
+}

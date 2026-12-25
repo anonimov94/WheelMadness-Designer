@@ -1,0 +1,35 @@
+{
+ "nazwa": {
+  "en": "90s: sawblade",
+  "pl": "Lata 90: piła"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 30,
+  "dekielek": 1,
+  "dekielek_wys": 8,
+  "tarcza": true,
+  "tarcza_grub": 20,
+  "tarcza_z": 28,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 34,
+  "wa_b": 78,
+  "wa_zaokr": 8,
+  "wa_liczba": 16,
+  "wa_r": 158,
+  "wa_skos": 32
+ }
+}

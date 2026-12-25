@@ -1,0 +1,28 @@
+{
+ "nazwa": {
+  "en": "Disc: curved slots",
+  "pl": "Tarcza: szczeliny po łuku"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true,
+  "wa_ksztalt": 9,
+  "wa_b": 14,
+  "wa_liczba": 12,
+  "wa_r": 125,
+  "wb_on": true,
+  "wb_ksztalt": 9,
+  "wb_a": 50,
+  "wb_b": 14,
+  "wb_liczba": 16,
+  "wb_r": 175,
+  "wb_kat0": 11.25
+ }
+}

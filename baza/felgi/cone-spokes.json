@@ -1,0 +1,36 @@
+{
+ "nazwa": {
+  "en": "Cone spokes",
+  "pl": "Stożkowe ramiona"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 22,
+  "szerokosc_j": 12.5,
+  "et": 65,
+  "studnia_gleb": 13,
+  "rant_wys": 12,
+  "piasta_grub": 34,
+  "piasta_wkles": -10,
+  "srub_gleb": 10,
+  "pret_szer": 24,
+  "pret_gleb": 28,
+  "pret_boki": 24,
+  "pret_r0": 60,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 8,
+  "pret_wypuk": 0,
+  "pierscien_szer": 44,
+  "pierscien_grub": 42,
+  "pret_szer2": 88,
+  "pret_gleb2": 56,
+  "pret_concave": 10,
+  "srodek_wsun": 75,
+  "nakretki": 2,
+  "nakretki_wys": 18,
+  "srub_kat0": 36
+ }
+}

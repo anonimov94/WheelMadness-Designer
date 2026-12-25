@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "4-spoke: slot mag",
+  "pl": "4 ramiona: slot mag"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 16,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 22,
+  "tarcza_z": 26,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 96,
+  "wa_b": 70,
+  "wa_zaokr": 30,
+  "wa_liczba": 4,
+  "wa_r": 146,
+  "wa_kat0": 45,
+  "wa_ramka": 5,
+  "wb_on": true,
+  "wb_a": 24,
+  "wb_liczba": 4,
+  "wb_r": 166
+ }
+}

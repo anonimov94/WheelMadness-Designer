@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "RC 52 mm: 5 round holes",
+  "pl": "RC 52 mm: 5 okrągłych otworów"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "typ": 1,
+  "pret_szer": 5,
+  "pret_gleb": 3,
+  "pret_r0": 8,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": -1.5,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "segmenty": 96,
+  "np": 16,
+  "prety": false,
+  "tarcza": true,
+  "wa_on": true,
+  "wa_a": 6,
+  "wa_b": 4,
+  "wa_zaokr": 1,
+  "wa_gladkosc": 24,
+  "wa_liczba": 5,
+  "wa_r": 16.5,
+  "wb_a": 3,
+  "wb_b": 3,
+  "wb_zaokr": 0.5,
+  "wb_gladkosc": 16,
+  "wb_liczba": 10,
+  "wb_r": 19
+ }
+}

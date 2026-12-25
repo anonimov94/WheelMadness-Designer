@@ -1,0 +1,23 @@
+{
+ "nazwa": {
+  "en": "Disc: grid of holes",
+  "pl": "Tarcza: siatka otworów"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true,
+  "wa_a": 16,
+  "wa_szyk": 1,
+  "wa_liczba": 9,
+  "wa_rzedy": 9,
+  "wa_odstep": 26,
+  "wa_odstep2": 26
+ }
+}

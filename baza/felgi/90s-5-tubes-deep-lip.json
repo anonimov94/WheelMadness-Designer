@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "90s: 5 tubes, deep lip",
+  "pl": "Lata 90: 5 rur, głęboki rant"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_z": 18,
+  "pierscien_szer": 22,
+  "pierscien_grub": 14,
+  "sruby_typ": 1,
+  "sruby_liczba": 40,
+  "sruby_m": 6,
+  "prety": false,
+  "piasta_stozek": 14,
+  "srodek_wsun": 45,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 12,
+  "tarcza_z": 28,
+  "wa_on": true,
+  "wa_a": 82,
+  "wa_gladkosc": 64,
+  "wa_liczba": 5,
+  "wa_r": 145,
+  "wa_kat0": 36,
+  "wa_ramka": 9,
+  "wa_ramka_wys": 18
+ }
+}

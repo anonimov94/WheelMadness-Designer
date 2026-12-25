@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "90s: big and small circles",
+  "pl": "Lata 90: duże i małe koła"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "tarcza_concave": 20,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 18,
+  "tarcza_z": 30,
+  "wa_on": true,
+  "wa_a": 84,
+  "wa_gladkosc": 64,
+  "wa_liczba": 5,
+  "wa_r": 152,
+  "wa_kat0": 36,
+  "wa_ramka": 6,
+  "wa_ramka_wys": 4,
+  "wb_on": true,
+  "wb_a": 38,
+  "wb_liczba": 5,
+  "wb_r": 178,
+  "wb_ramka": 4
+ }
+}

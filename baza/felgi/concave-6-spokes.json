@@ -1,0 +1,25 @@
+{
+ "nazwa": {
+  "en": "Concave 6 spokes",
+  "pl": "Wklęsła, 6 ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 46,
+  "piasta_wkles": 20,
+  "srub_gleb": 18,
+  "pret_szer": 30,
+  "pret_gleb": 26,
+  "n_pretow": 6,
+  "skret": 0,
+  "pret_z": 14,
+  "pierscien_szer": 56,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 130,
+  "grad_s1": 105,
+  "piasta_stozek": 14
+ }
+}

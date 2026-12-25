@@ -1,0 +1,32 @@
+{
+ "nazwa": {
+  "en": "3-spoke: wide Y",
+  "pl": "3 ramiona: szerokie Y"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 3,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 56,
+  "pret_gleb": 30,
+  "n_pretow": 3,
+  "skret": 0,
+  "pret_rozstaw": 42,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien_szer": 30,
+  "pierscien_grub": 10,
+  "pret_szer2": 30,
+  "pret_gleb2": 20,
+  "pret_concave": 16,
+  "pret_faza": 6,
+  "pret_podzial": 45,
+  "piasta_stozek": 14,
+  "dekielek": 1
+ }
+}

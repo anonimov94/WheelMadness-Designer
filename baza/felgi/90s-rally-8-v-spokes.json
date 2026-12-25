@@ -1,0 +1,34 @@
+{
+ "nazwa": {
+  "en": "90s: rally, 8 V spokes",
+  "pl": "Lata 90: rajdowa, 8 ramion V"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 3,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 30,
+  "pret_gleb": 28,
+  "n_pretow": 8,
+  "skret": 0,
+  "pret_rozstaw": 22,
+  "pret_z": 12,
+  "pret_wypuk": 0,
+  "pierscien_szer": 26,
+  "pierscien_grub": 8,
+  "pret_szer2": 14,
+  "pret_gleb2": 20,
+  "pret_concave": 14,
+  "pret_faza": 3,
+  "pret_podzial": 0,
+  "piasta_stozek": 14,
+  "dekielek": 1
+ }
+}

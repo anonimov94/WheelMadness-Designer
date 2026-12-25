@@ -1,0 +1,24 @@
+{
+ "nazwa": {
+  "en": "10 thin spokes",
+  "pl": "10 cienkich ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 16,
+  "pret_gleb": 18,
+  "n_pretow": 10,
+  "skret": 8,
+  "pret_z": 17,
+  "pierscien_szer": 50,
+  "grad_g0": 160,
+  "grad_g1": 125,
+  "grad_s0": 140,
+  "grad_s1": 108,
+  "piasta_stozek": 14
+ }
+}

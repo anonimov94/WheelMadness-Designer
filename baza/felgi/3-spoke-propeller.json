@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "3-spoke: propeller",
+  "pl": "3 ramiona: śmigło"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 84,
+  "pret_gleb": 26,
+  "n_pretow": 3,
+  "skret": 48,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien": false,
+  "pret_szer2": 48,
+  "pret_gleb2": 18,
+  "pret_concave": 22,
+  "pret_faza": 8,
+  "piasta_stozek": 14,
+  "dekielek": 2,
+  "dekielek_wys": 14
+ }
+}

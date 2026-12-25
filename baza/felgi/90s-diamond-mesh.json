@@ -1,0 +1,25 @@
+{
+ "nazwa": {
+  "en": "90s diamond mesh",
+  "pl": "Diamenty lata 90"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pret_szer": 14,
+  "n_pretow": 18,
+  "skret": 40,
+  "pret_z": 16,
+  "pierscien_szer": 52,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 130,
+  "grad_s1": 105,
+  "piasta_stozek": 14
+ }
+}

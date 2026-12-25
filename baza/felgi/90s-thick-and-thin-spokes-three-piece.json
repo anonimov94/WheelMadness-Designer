@@ -1,0 +1,45 @@
+{
+ "nazwa": {
+  "en": "90s: thick and thin spokes, three-piece",
+  "pl": "Lata 90: grube i cienkie ramiona, trzyczęściowa"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 46,
+  "pret_gleb": 28,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 12,
+  "pret_wypuk": 0,
+  "pierscien_szer": 26,
+  "pierscien_grub": 16,
+  "sruby_typ": 2,
+  "sruby_liczba": 40,
+  "sruby_m": 6,
+  "pret_szer2": 36,
+  "pret_gleb2": 22,
+  "pret_faza": 5,
+  "pret_rowek": 40,
+  "pret_rowek_gl": 6,
+  "piasta_stozek": 14,
+  "srodek_wsun": 35,
+  "zeb_liczba": 5,
+  "zeb_od": 26,
+  "zeb_do": 100,
+  "zeb_szer": 26,
+  "zeb_szer2": 10,
+  "zeb_wys": -8,
+  "zeb_wys2": -4,
+  "zeb_gleb": 18,
+  "dekielek": 1
+ }
+}

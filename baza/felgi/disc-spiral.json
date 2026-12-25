@@ -1,0 +1,26 @@
+{
+ "nazwa": {
+  "en": "Disc: spiral",
+  "pl": "Tarcza: spirala"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true,
+  "wa_ksztalt": 3,
+  "wa_a": 26,
+  "wa_b": 14,
+  "wa_obrot": 30,
+  "wa_szyk": 2,
+  "wa_liczba": 14,
+  "wa_r": 110,
+  "wa_rzedy": 2,
+  "wa_odstep": 66
+ }
+}

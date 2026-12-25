@@ -1,0 +1,34 @@
+{
+ "nazwa": {
+  "en": "90s: 16 razor blades",
+  "pl": "Lata 90: 16 żyletek"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 9,
+  "pret_gleb": 56,
+  "n_pretow": 16,
+  "skret": 26,
+  "pret_z": -8,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 14,
+  "pret_gleb2": 30,
+  "pret_concave": 40,
+  "pret_faza": 3,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "dekielek": 1,
+  "dekielek_sr": 80,
+  "dekielek_wys": 8
+ }
+}

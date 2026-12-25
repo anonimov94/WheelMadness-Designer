@@ -1,0 +1,22 @@
+{
+ "nazwa": {
+  "en": "Disc: two rows of holes",
+  "pl": "Tarcza: dwa rzędy otworów"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "prety": false,
+  "piasta_stozek": 12,
+  "tarcza": true,
+  "tarcza_z": 20,
+  "wa_on": true,
+  "wa_a": 34,
+  "wa_r": 118,
+  "wb_on": true,
+  "wb_a": 34,
+  "wb_r": 182
+ }
+}

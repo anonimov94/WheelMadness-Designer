@@ -1,0 +1,26 @@
+{
+ "nazwa": {
+  "en": "Two-piece: 5 spokes, 30 bolts",
+  "pl": "Dwuczęściowa: 5 ramion, 30 śrub"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "piasta_wkles": 8,
+  "srub_gleb": 18,
+  "pret_szer": 40,
+  "pret_gleb": 24,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 14,
+  "pierscien_szer": 56,
+  "sruby_typ": 1,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 130,
+  "grad_s1": 105,
+  "piasta_stozek": 14
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "nazwa": {
+  "en": "Off-road with beadlock",
+  "pl": "Terenowa z beadlockiem"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 46,
+  "srub_gleb": 18,
+  "pret_szer": 42,
+  "pret_gleb": 28,
+  "n_pretow": 8,
+  "skret": 0,
+  "pret_z": 14,
+  "pret_wypuk": 0,
+  "pierscien_szer": 26,
+  "pierscien_grub": 14,
+  "pret_szer2": 36,
+  "pret_gleb2": 24,
+  "pret_faza": 6,
+  "grad_g0": 150,
+  "grad_g1": 118,
+  "grad_s0": 125,
+  "grad_s1": 104,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "dekielek_sr": 84,
+  "dekielek_wys": 14,
+  "beadlock": true,
+  "beadlock_szer": 30,
+  "wa_on": true,
+  "wa_ksztalt": 3,
+  "wa_a": 34,
+  "wa_b": 14,
+  "wa_zaokr": 7,
+  "wa_wiaz": 1,
+  "wa_r": 172
+ }
+}

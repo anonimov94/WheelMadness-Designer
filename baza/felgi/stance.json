@@ -1,0 +1,16 @@
+{
+ "nazwa": {
+  "en": "Stance",
+  "pl": "Stance"
+ },
+ "autor": "anonimov94",
+ "tagi": [],
+ "p": {
+  "n_pretow": 5,
+  "srednica_cale": 22,
+  "szerokosc_j": 12.5,
+  "et": 65,
+  "studnia_gleb": 13,
+  "rant_wys": 12
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "nazwa": {
+  "en": "Light pairs, 6 x 2",
+  "pl": "Lekkie pary, 6 x 2"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 3,
+  "piasta_grub": 44,
+  "piasta_wkles": 8,
+  "srub_gleb": 18,
+  "pret_szer": 40,
+  "pret_gleb": 26,
+  "n_pretow": 6,
+  "skret": 0,
+  "pret_rozstaw": 27,
+  "pret_z": 14,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 16,
+  "pret_gleb2": 18,
+  "pret_concave": 14,
+  "pret_faza": 3,
+  "pret_podzial": 0,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 112,
+  "grad_s1": 104,
+  "piasta_stozek": 14
+ }
+}

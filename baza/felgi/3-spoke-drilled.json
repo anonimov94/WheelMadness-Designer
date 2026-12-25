@@ -1,0 +1,34 @@
+{
+ "nazwa": {
+  "en": "3-spoke: drilled",
+  "pl": "3 ramiona: nawiercane"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 86,
+  "pret_gleb": 24,
+  "n_pretow": 3,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien_szer": 40,
+  "pierscien_grub": 14,
+  "pret_szer2": 78,
+  "pret_faza": 6,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "wa_on": true,
+  "wa_a": 30,
+  "wa_wiaz": 1,
+  "wa_r": 112,
+  "wa_rzedy": 3,
+  "wa_odstep": 40
+ }
+}

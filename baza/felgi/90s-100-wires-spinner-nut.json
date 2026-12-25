@@ -1,0 +1,32 @@
+{
+ "nazwa": {
+  "en": "90s: 100 wires, spinner nut",
+  "pl": "Lata 90: 100 drutów, nakrętka motylkowa"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 5,
+  "pret_gleb": 5,
+  "pret_boki": 8,
+  "pret_r0": 50,
+  "n_pretow": 50,
+  "skret": 38,
+  "pret_z": 24,
+  "pret_wypuk": 0,
+  "pierscien_szer": 16,
+  "pierscien_grub": 5,
+  "piasta_stozek": 14,
+  "srodek_wsun": 20,
+  "dekielek": 3,
+  "dekielek_sr": 128,
+  "dekielek_wys": 34
+ }
+}

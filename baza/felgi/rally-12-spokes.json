@@ -1,0 +1,28 @@
+{
+ "nazwa": {
+  "en": "Rally, 12 spokes",
+  "pl": "Rajdowa, 12 ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "srub_gleb": 18,
+  "pret_szer": 18,
+  "skret": 0,
+  "pret_z": 16,
+  "pret_wypuk": 0,
+  "pierscien_szer": 34,
+  "pierscien_grub": 12,
+  "pret_szer2": 28,
+  "pret_faza": 3,
+  "grad_g0": 160,
+  "grad_g1": 125,
+  "grad_s0": 140,
+  "grad_s1": 108,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "dekielek_wys": 5
+ }
+}

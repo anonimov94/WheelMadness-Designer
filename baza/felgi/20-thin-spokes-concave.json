@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "20 thin spokes, concave",
+  "pl": "20 cienkich ramion, wklęsła"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 44,
+  "srub_gleb": 18,
+  "pret_szer": 13,
+  "pret_gleb": 26,
+  "n_pretow": 20,
+  "skret": 0,
+  "pret_z": 14,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 10,
+  "pret_gleb2": 14,
+  "pret_concave": 24,
+  "pret_faza": 3,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 140,
+  "grad_s1": 106,
+  "piasta_stozek": 14,
+  "dekielek": 1
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "4-spoke: slotted spokes",
+  "pl": "4 ramiona: ze szczelinami"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 72,
+  "pret_gleb": 24,
+  "n_pretow": 4,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien_szer": 44,
+  "pierscien_grub": 16,
+  "sruby_typ": 1,
+  "sruby_liczba": 32,
+  "pret_szer2": 64,
+  "pret_faza": 6,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "wa_on": true,
+  "wa_ksztalt": 3,
+  "wa_a": 86,
+  "wa_b": 18,
+  "wa_zaokr": 9,
+  "wa_wiaz": 1,
+  "wa_r": 136
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "3-spoke: tri-blade sports",
+  "pl": "3 ramiona: sportowe łopaty"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 92,
+  "pret_gleb": 34,
+  "n_pretow": 3,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 4,
+  "pierscien": false,
+  "pret_szer2": 66,
+  "pret_gleb2": 26,
+  "pret_concave": 18,
+  "pret_faza": 12,
+  "piasta_stozek": 14,
+  "dekielek": 6,
+  "dekielek_wys": 16
+ }
+}

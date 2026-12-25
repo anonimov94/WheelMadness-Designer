@@ -1,0 +1,32 @@
+{
+ "nazwa": {
+  "en": "Disc: teardrops between spokes",
+  "pl": "Tarcza: łzy między ramionami"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "piasta_wkles": 8,
+  "srub_gleb": 18,
+  "pret_szer": 30,
+  "pret_gleb": 26,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 12,
+  "pierscien_szer": 60,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 130,
+  "grad_s1": 105,
+  "piasta_stozek": 14,
+  "tarcza": true,
+  "tarcza_z": 10,
+  "wa_on": true,
+  "wa_ksztalt": 8,
+  "wa_a": 84,
+  "wa_b": 56,
+  "wa_wiaz": 2
+ }
+}

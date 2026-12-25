@@ -1,0 +1,36 @@
+{
+ "nazwa": {
+  "en": "90s: off-road, 8 windows",
+  "pl": "Lata 90: terenowa, 8 okien"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "srodek_wsun": 40,
+  "dekielek": 1,
+  "dekielek_sr": 88,
+  "dekielek_wys": 40,
+  "tarcza": true,
+  "tarcza_grub": 16,
+  "tarcza_z": 32,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 78,
+  "wa_b": 62,
+  "wa_zaokr": 22,
+  "wa_liczba": 8,
+  "wa_r": 156,
+  "wa_ramka": 6,
+  "wa_ramka_wys": 5
+ }
+}

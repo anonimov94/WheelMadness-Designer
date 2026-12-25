@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "90s: monoblock, 5 small windows",
+  "pl": "Lata 90: monoblok, 5 małych okien"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 0,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2.5,
+  "tarcza_concave": -14,
+  "dekielek": 1,
+  "dekielek_sr": 78,
+  "dekielek_wys": 3,
+  "tarcza": true,
+  "tarcza_grub": 18,
+  "tarcza_z": 32,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 84,
+  "wa_b": 40,
+  "wa_zaokr": 15,
+  "wa_liczba": 5,
+  "wa_r": 170,
+  "wa_kat0": 36
+ }
+}

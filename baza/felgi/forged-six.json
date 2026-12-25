@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "Forged six",
+  "pl": "Kuta szóstka"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 46,
+  "piasta_wkles": 8,
+  "srub_gleb": 20,
+  "pret_szer": 46,
+  "pret_gleb": 28,
+  "n_pretow": 6,
+  "skret": 0,
+  "pret_z": 14,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 40,
+  "pret_gleb2": 20,
+  "pret_concave": 16,
+  "pret_faza": 5,
+  "grad_g0": 150,
+  "grad_g1": 115,
+  "grad_s0": 135,
+  "grad_s1": 108,
+  "piasta_stozek": 14
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "Turbine, wide blades",
+  "pl": "Turbina, szerokie łopaty"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 42,
+  "srub_gleb": 18,
+  "pret_szer": 20,
+  "pret_gleb": 22,
+  "n_pretow": 10,
+  "skret": 38,
+  "pret_z": 16,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 40,
+  "pret_gleb2": 14,
+  "pret_concave": 16,
+  "pret_faza": 3,
+  "grad_g0": 170,
+  "grad_g1": 125,
+  "grad_s0": 130,
+  "grad_s1": 105,
+  "piasta_stozek": 14,
+  "dekielek": 1
+ }
+}

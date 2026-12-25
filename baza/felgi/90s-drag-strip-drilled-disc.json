@@ -1,0 +1,39 @@
+{
+ "nazwa": {
+  "en": "90s: drag strip, drilled disc",
+  "pl": "Lata 90: drag, nawiercana tarcza"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pierscien_szer": 14,
+  "pierscien_grub": 22,
+  "sruby_typ": 1,
+  "sruby_liczba": 45,
+  "sruby_m": 5,
+  "prety": false,
+  "piasta_stozek": 14,
+  "srodek_wsun": 40,
+  "tarcza_concave": -8,
+  "dekielek": 1,
+  "dekielek_wys": 12,
+  "tarcza": true,
+  "tarcza_z": 34,
+  "wa_on": true,
+  "wa_a": 28,
+  "wa_liczba": 15,
+  "wa_r": 148,
+  "wb_on": true,
+  "wb_a": 12,
+  "wb_liczba": 15,
+  "wb_r": 112,
+  "wb_kat0": 12
+ }
+}

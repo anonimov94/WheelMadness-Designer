@@ -1,0 +1,31 @@
+{
+ "nazwa": {
+  "en": "4-spoke: clover disc",
+  "pl": "4 ramiona: koniczyna"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 14,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 22,
+  "tarcza_z": 26,
+  "wa_on": true,
+  "wa_a": 98,
+  "wa_liczba": 4,
+  "wa_r": 142,
+  "wa_kat0": 45,
+  "wa_ramka": 5
+ }
+}

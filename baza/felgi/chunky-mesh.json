@@ -1,0 +1,19 @@
+{
+ "nazwa": {
+  "en": "Chunky mesh",
+  "pl": "Gruba siatka"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_z": 16,
+  "pierscien_szer": 52,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 112,
+  "grad_s1": 103,
+  "piasta_stozek": 14
+ }
+}

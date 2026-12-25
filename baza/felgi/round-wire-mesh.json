@@ -1,0 +1,24 @@
+{
+ "nazwa": {
+  "en": "Round wire mesh",
+  "pl": "Siatka z okrągłych prętów"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "pret_szer": 10,
+  "pret_gleb": 10,
+  "pret_boki": 24,
+  "n_pretow": 14,
+  "skret": 50,
+  "pret_z": 20,
+  "pierscien_szer": 44,
+  "grad_g0": 160,
+  "grad_g1": 120,
+  "grad_s0": 150,
+  "grad_s1": 115,
+  "piasta_stozek": 14
+ }
+}

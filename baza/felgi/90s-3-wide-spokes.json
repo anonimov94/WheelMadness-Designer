@@ -1,0 +1,36 @@
+{
+ "nazwa": {
+  "en": "90s: 3 wide spokes",
+  "pl": "Lata 90: 3 szerokie ramiona"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "piasta_wkles": 4,
+  "srub_gleb": 18,
+  "pierscien": false,
+  "prety": false,
+  "piasta_stozek": 14,
+  "concave_ksz": 2,
+  "tarcza_concave": 28,
+  "dekielek": 1,
+  "tarcza": true,
+  "tarcza_grub": 26,
+  "tarcza_z": 27,
+  "wa_on": true,
+  "wa_ksztalt": 10,
+  "wa_a": 212,
+  "wa_b": 104,
+  "wa_zaokr": 34,
+  "wa_liczba": 3,
+  "wa_r": 146,
+  "wa_kat0": 60,
+  "wa_ramka": 6
+ }
+}

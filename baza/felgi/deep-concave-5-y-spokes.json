@@ -1,0 +1,36 @@
+{
+ "nazwa": {
+  "en": "Deep concave, 5 Y spokes",
+  "pl": "Głęboki concave, 5 ramion Y"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 3,
+  "piasta_grub": 38,
+  "piasta_wkles": 8,
+  "srub_gleb": 18,
+  "pret_szer": 44,
+  "pret_gleb": 30,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_rozstaw": 42,
+  "pret_z": 4,
+  "pret_wypuk": 0,
+  "pierscien": false,
+  "pret_szer2": 22,
+  "pret_gleb2": 16,
+  "pret_concave": 60,
+  "pret_faza": 3,
+  "pret_rowek": 45,
+  "pret_rowek_gl": 5,
+  "pret_podzial": 35,
+  "grad_g0": 150,
+  "grad_g1": 120,
+  "grad_s0": 135,
+  "grad_s1": 108,
+  "piasta_stozek": 14,
+  "dekielek": 1,
+  "dekielek_wys": 4
+ }
+}

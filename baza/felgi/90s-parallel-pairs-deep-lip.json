@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "90s: parallel pairs, deep lip",
+  "pl": "Lata 90: równoległe pary, głęboki rant"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 32,
+  "pret_gleb": 28,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 10,
+  "pret_wypuk": 0,
+  "pierscien_szer": 30,
+  "pierscien_grub": 16,
+  "sruby_typ": 1,
+  "sruby_m": 7,
+  "pret_szer2": 28,
+  "pret_gleb2": 22,
+  "pret_faza": 4,
+  "piasta_stozek": 14,
+  "srodek_wsun": 32,
+  "pret_grupa": 2,
+  "pret_grupa_kat": 13,
+  "pret_grupa_typ": 1,
+  "dekielek": 1,
+  "dekielek_wys": 4
+ }
+}

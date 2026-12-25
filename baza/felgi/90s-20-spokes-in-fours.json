@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "90s: 20 spokes in fours",
+  "pl": "Lata 90: 20 ramion po cztery"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "90s"
+ ],
+ "p": {
+  "wzor": 1,
+  "srednica_cale": 18,
+  "szerokosc_j": 9,
+  "et": 30,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 13,
+  "pret_gleb": 26,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 14,
+  "pret_wypuk": 0,
+  "pierscien_szer": 32,
+  "pierscien_grub": 12,
+  "pret_szer2": 14,
+  "pret_gleb2": 20,
+  "pret_concave": 6,
+  "pret_faza": 4,
+  "piasta_stozek": 14,
+  "srodek_wsun": 20,
+  "pret_grupa": 4,
+  "pret_grupa_kat": 14,
+  "dekielek": 1,
+  "dekielek_sr": 80,
+  "dekielek_wys": 7
+ }
+}

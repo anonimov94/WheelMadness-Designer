@@ -1,0 +1,33 @@
+{
+ "nazwa": {
+  "en": "Muscle, 5 spokes",
+  "pl": "Muscle, 5 ramion"
+ },
+ "autor": "WheelMadness",
+ "tagi": [],
+ "p": {
+  "wzor": 1,
+  "piasta_grub": 38,
+  "srub_gleb": 18,
+  "pret_szer": 62,
+  "pret_gleb": 32,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_z": 0,
+  "pret_wypuk": 12,
+  "pierscien": false,
+  "pret_szer2": 34,
+  "pret_gleb2": 24,
+  "pret_faza": 9,
+  "grad_g0": 140,
+  "grad_g1": 115,
+  "grad_s0": 118,
+  "grad_s1": 104,
+  "piasta_stozek": 14,
+  "stopnie": 1,
+  "stopien_wys": 12,
+  "dekielek": 1,
+  "dekielek_sr": 86,
+  "dekielek_wys": 16
+ }
+}
