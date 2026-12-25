@@ -110,19 +110,6 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Obrót śrub koła | `srub_kat0` | -180 – 180 ° | 0 | Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami. |
 | Nakrętki koła | `nakretki` | Brak<br>Sześciokątne<br>Zaokrąglone | Brak | Wkłada nakrętki w gniazda śrub koła. |
 | Wysokość nakrętek | `nakretki_wys` | 0 – 60 mm | 6 | O ile wystają ponad piastę. |
-| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką<br>Motylkowa, 3 skrzydełka<br>Motylkowa, 2 skrzydełka<br>Sześciokąt RS<br>Centerlock<br>Wysoki JDM<br>Płaski na śruby<br>Turbofan | Brak | Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła. |
-| Średnica dekielka (0 = auto) | `dekielek_sr` | 0 – 250 mm | 0 |  |
-| Wysokość dekielka | `dekielek_wys` | 1 – 60 mm | 6 |  |
-| Wielkość nakrętki | `dekielek_nakr` | 30 – 100 % | 62 | Część średnicy dekielka. |
-| Promień zaokrąglenia naroży | `dekielek_zaokr` | 0 – 30 mm | 4 |  |
-| Wyoblenie czoła | `dekielek_wypuk` | -15 – 30 mm | 2 | Plus: wypukłe. Minus: wklęsłe. |
-| Faza na krawędzi | `dekielek_faza` | 0 – 15 mm | 3 |  |
-| Zbieżność (stożek) | `dekielek_zbiez` | 0 – 40 % | 8 | O ile węższy jest przód. |
-| Średnica gniazda na logo (0 = brak) | `dekielek_logo` | 0 – 150 mm | 40 |  |
-| Głębokość gniazda na logo | `dekielek_logo_gl` | 0.5 – 12 mm | 5 |  |
-| Komórki / wycięcia / śruby / łopatki (0 = auto) | `dekielek_ile` | 0 – 40 | 0 |  |
-| Ozdoby: plaster / zawleczka / żebra / obwódka | `dekielek_ozdoba` | tak / nie | tak |  |
-| Skręt łopatek | `dekielek_skret` | -90 – 90 ° | 35 | Znak ustawia kierunek. |
 
 ## Pierścień przy obręczy
 
@@ -144,6 +131,97 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Obrót okręgu śrub | `sruby_kat0` | -180 – 180 ° | 0 |  |
 | Śruby w grupie | `sruby_grupa` | 1 – 6 | 1 | 2 = pary, 3 = trójki, 1 = równo rozłożone. |
 | Odstęp w grupie | `sruby_grupa_kat` | 1 – 30 ° | 5 |  |
+
+## Dekielek (kołpak środkowy)
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Wielkość nakrętki w starszych wzorach | `dekielek_nakr` | 30 – 100 % | 62 |  |
+| Liczba elementów w starszych wzorach | `dekielek_ile` | 0 – 40 | 0 |  |
+| Dekielek | `dekielek` | Brak<br>Okrągły<br>Z nakrętką<br>Motylkowa, 3 skrzydełka<br>Motylkowa, 2 skrzydełka<br>Sześciokąt RS<br>Centerlock<br>Wysoki JDM<br>Płaski na śruby<br>Turbofan | Brak | Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła. |
+| Średnica dekielka | `dekielek_sr` | 20 – 260 mm | 0 |  |
+| Wysokość dekielka (nakrętki) | `dekielek_wys` | 1 – 60 mm | 6 |  |
+| Średnica wewnętrzna obwódki | `dk1_obw_sr` | 5 – 240 mm | 0 |  |
+| Głębokość wgłębienia | `dk1_wgl` | 0.5 – 30 mm | 0 |  |
+| Średnica środkowego guzika | `dk1_guz_sr` | 2 – 230 mm | 0 |  |
+| Wybrzuszenie guzika | `dk1_guz_wys` | -10 – 30 mm | 0 |  |
+| Faza na krawędzi | `dk1_faza` | 0.2 – 12 mm | 2.5 |  |
+| Liczba boków nakrętki | `dk2_boki` | 3 – 16 | 6 |  |
+| Średnica nakrętki | `dk2_sr` | 10 – 240 mm | 0 | Mierzona po rogach. |
+| Wysokość kołnierza | `dk2_kryza` | 0.5 – 15 mm | 3 |  |
+| Faza nakrętki | `dk2_faza` | 0.2 – 10 mm | 2.5 |  |
+| Średnica otworu | `dk2_otw_sr` | 2 – 200 mm | 0 |  |
+| Głębokość otworu | `dk2_wgl` | 0.5 – 30 mm | 0 |  |
+| Liczba skrzydełek | `dk3_ile` | 2 – 8 | 0 |  |
+| Rozpiętość skrzydełek (średnica) | `dk3_rozp` | 20 – 420 mm | 0 |  |
+| Szerokość skrzydełka u nasady | `dk3_szer` | 4 – 160 mm | 0 |  |
+| Szerokość skrzydełka na końcu | `dk3_koniec` | 3 – 140 mm | 0 |  |
+| Średnica, od której rosną skrzydełka | `dk3_nasada_sr` | 2 – 150 mm | 0 |  |
+| Średnica szyjki korpusu | `dk3_korpus_sr` | 8 – 240 mm | 0 |  |
+| Średnica czubka | `dk3_czub_sr` | 6 – 220 mm | 0 |  |
+| Kształt komórek | `dk5_ksztalt` | Pięciokąt (klasyk)<br>Sześciokąt<br>Koło<br>Romb<br>Czworokąt<br>Łza<br>Szczelina | Pięciokąt (klasyk) |  |
+| Liczba komórek dookoła | `dk5_ile` | 3 – 72 | 0 |  |
+| Liczba rzędów komórek | `dk5_rzedy` | 1 – 4 | 1 |  |
+| Co drugi rząd przesunięty | `dk5_przes` | tak / nie | tak |  |
+| Obrót każdej komórki | `dk5_obrot_kom` | -180 – 180 ° | 0 |  |
+| Średnica początku komórek | `dk5_od_sr` | 20 – 240 mm | 0 |  |
+| Średnica końca komórek | `dk5_do_sr` | 25 – 250 mm | 0 |  |
+| Grubość żebra między komórkami | `dk5_zebro` | 0.2 – 12 mm | 0 |  |
+| Szerokość skosu ścianki | `dk5_sciana` | 0.3 – 15 mm | 0 |  |
+| Promień narożników komórek | `dk5_zaokr_kom` | 0.05 – 8 mm | 0 |  |
+| Głębokość komórek | `dk5_gleb` | 0.4 – 18 mm | 0 |  |
+| Rowek między ściankami | `dk5_rowek` | 0.05 – 10 mm | 0 |  |
+| Ucięte komórki przy brzegu | `dk5_rzad` | tak / nie | tak |  |
+| Falowany brzeg | `dk5_fala` | tak / nie | tak |  |
+| Głębokość fali | `dk5_fala_gl` | 0.2 – 18 mm | 0 |  |
+| Liczba fal | `dk5_fala_ile` | 3 – 72 | 0 |  |
+| Średnica kołnierza w środku | `dk5_kol_sr` | 20 – 220 mm | 0 |  |
+| Wysokość wałka kołnierza | `dk5_walek` | 0.1 – 15 mm | 0 |  |
+| Śrubki na kołnierzu | `dk5_sruby` | 0 – 72 | 0 |  |
+| Średnica okręgu śrubek | `dk5_sruby_sr` | 15 – 240 mm | 0 |  |
+| Rozmiar śrubek M | `dk5_sruby_m` | 1.5 – 12 mm | 0 |  |
+| Średnica nakrętki | `dk5_nakr_sr` | 10 – 240 mm | 0 | Mierzona po rogach. |
+| Liczba boków nakrętki | `dk5_boki` | 3 – 16 | 6 |  |
+| Obrót nakrętki | `dk5_nakr_obrot` | -180 – 180 ° | 0 |  |
+| Szerokość płaskiego pierścienia na czole | `dk5_pier` | 0.4 – 40 mm | 0 |  |
+| Wysokość kołnierzyka wokół środka | `dk5_kryzka` | 0.2 – 8 mm | 0 |  |
+| Środek nakrętki | `dk5_srodek` | Gniazdo na logo<br>Otwór z gwintem<br>Wypukła plakietka | Gniazdo na logo |  |
+| Liczba zwojów gwintu | `dk5_gwint` | 0 – 8 | 3 |  |
+| Wypukłość plakietki | `dk5_plak_wys` | 0.2 – 25 mm | 0 |  |
+| Dokładność siatki dekielka | `dk5_jakosc` | Lekka<br>Normalna<br>Gęsta (do druku) | Normalna |  |
+| Liczba wycięć | `dk6_ile` | 3 – 36 | 0 |  |
+| Średnica nakrętki | `dk6_sr` | 10 – 240 mm | 0 |  |
+| Głębokość wycięć | `dk6_gleb` | 0.5 – 40 mm | 0 |  |
+| Szerokość wycięć | `dk6_szer` | 1 – 120 mm | 0 |  |
+| Grubość zawleczki | `dk6_pin` | 1 – 18 mm | 0 |  |
+| Kąt zawleczki | `dk6_pin_kat` | -180 – 180 ° | 0 |  |
+| Średnica walca | `dk7_sr` | 10 – 240 mm | 0 |  |
+| Liczba pierścieni na walcu | `dk7_pasy` | 0 – 6 | 0 |  |
+| Grubość pierścieni | `dk7_pas_grub` | 0.5 – 8 mm | 2 |  |
+| Wystawanie pierścieni | `dk7_pas_wyst` | 0.3 – 6 mm | 1 |  |
+| Liczba śrub | `dk8_ile` | 3 – 48 | 0 |  |
+| Średnica okręgu śrub | `dk8_rs_sr` | 15 – 240 mm | 0 |  |
+| Rozmiar śrub M | `dk8_m` | 2 – 12 mm | 0 |  |
+| Szerokość żeber | `dk8_zeb_szer` | 0.5 – 30 mm | 0 |  |
+| Wysokość żeber | `dk8_zeb_wys` | 0.3 – 10 mm | 2 |  |
+| Średnica końca żeber | `dk8_zeb_do_sr` | 20 – 250 mm | 0 |  |
+| Liczba łopatek | `dk9_ile` | 3 – 60 | 0 |  |
+| Średnica początku łopatek | `dk9_od_sr` | 5 – 220 mm | 0 |  |
+| Średnica końca łopatek | `dk9_do_sr` | 20 – 250 mm | 0 |  |
+| Szerokość łopatki przy brzegu | `dk9_szer` | 0.5 – 60 mm | 0 |  |
+| Wysokość łopatek przy brzegu | `dk9_wys_konc` | 0.5 – 60 mm | 0 |  |
+| Szerokość obwódki | `dk9_obw` | 0.5 – 40 mm | 0 |  |
+| Wysokość obwódki | `dk9_obw_wys` | 0.5 – 40 mm | 0 |  |
+| Średnica środkowej kopułki | `dk9_kop_sr` | 8 – 220 mm | 0 |  |
+| Promień narożników nakrętki | `dekielek_zaokr` | 0 – 30 mm | 4 |  |
+| Faza na krawędzi | `dekielek_faza` | 0 – 15 mm | 3 |  |
+| Wyoblenie czoła | `dekielek_wypuk` | -15 – 30 mm | 2 | Plus: wypukłe. Minus: wklęsłe. |
+| Zbieżność (stożek) | `dekielek_zbiez` | 0 – 40 % | 8 |  |
+| Skręt łopatek | `dekielek_skret` | -90 – 90 ° | 35 |  |
+| Średnica logo (0 = brak) | `dekielek_logo` | 0 – 150 mm | 40 |  |
+| Głębokość gniazda na logo | `dekielek_logo_gl` | 0.5 – 12 mm | 5 |  |
+| Ozdoby: plaster / zawleczka / żebra / obwódka | `dekielek_ozdoba` | tak / nie | tak |  |
+| Obrót całego dekielka | `dekielek_obrot` | -180 – 180 ° | 0 |  |
 
 ## Tarcza (pełny front)
 

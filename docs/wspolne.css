@@ -77,3 +77,15 @@ code{font:600 .9em var(--mono);overflow-wrap:anywhere}
 .tytul{background:var(--koral);padding:clamp(28px,4vw,54px) max(20px,env(safe-area-inset-left)) clamp(34px,4.6vw,64px)}.tytul>div{max-width:1240px;margin:auto}.tytul h1{font-size:clamp(42px,6.4vw,84px)}.tytul p{margin-top:16px;font-size:19px;max-width:60ch}
 @media(max-width:860px){.uklad{grid-template-columns:minmax(0,1fr)}#spis{position:static;max-height:none;padding:22px 0 0}#spis a{min-height:44px;display:flex;align-items:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Dekielek w kreatorze: style z miniaturami, przyciski, kolory, wartosci automatyczne. */
+.dk-przyciski { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.dk-przyciski button[aria-pressed="true"] { background: #17181c; color: #fff; }
+.dk-style { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.dk-style button { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 10px; font-size: 11px; line-height: 1.2; height: auto; }
+.dk-style img { width: 64px; height: 64px; min-height: 64px; }
+.dk-kolory { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; font-size: 12px; }
+.dk-kolory select { width: 100%; }
+.row .dk-auto { font-size: 11px; line-height: 1.4; padding: 0 8px; margin-left: 8px; height: auto; min-height: 0; vertical-align: 1px; }
+.row.auto .dk-auto { opacity: .35; pointer-events: none; }
+.row.auto input[type=number] { color: #6b7080; font-style: italic; }

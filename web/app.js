@@ -50,7 +50,7 @@
       if (!isFinite(v)) return;
       v = Math.max(mn, Math.min(mx, v));
       P[key] = v; r.value = v; n.value = fmt(v, dec);
-      if (/^(sruby_grupa|pret_boki|pret_obrot|pret_rowek|stopnie|faldy|zeb_liczba)$|_(rzedy|ramka)$/.test(key)) updateVis();
+      if (/^(sruby_grupa|pret_boki|pret_obrot|pret_rowek|stopnie|faldy|zeb_liczba|dekielek_logo|dk5_rzedy|dk5_sruby|dk7_pasy)$|_(rzedy|ramka)$/.test(key)) updateVis();
       schedule();
     };
     r.addEventListener('input', () => apply(parseFloat(r.value)));
@@ -62,6 +62,111 @@
       row.appendChild(b);
     }
     return row;
+  }
+
+  // ---- dekielek: style, widok z bliska, kolory podgladu i eksport do druku ---------------------------------
+  // Wartosci "auto": suwak i liczba pokazuja to, czego uzyje generator.
+  function pokazAuto() {
+    if (!(P.dekielek > 0)) return;
+    const e = W.wymiaryDekielka(P).e;
+    for (const { it, row } of rows) {
+      if (!it.autoMm) continue;
+      const jest = !(P[it.k] > 0);
+      row.classList.toggle('auto', jest);
+      if (jest && e[it.k] !== undefined) { const [r, n] = row.querySelectorAll('input'); r.value = e[it.k]; n.value = (+e[it.k]).toFixed(it.r[3]); }
+    }
+  }
+  const START5 = { dekielek: 5, dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 };
+  const STYLE = [
+    ['RS classic', 'RS klasyk', START5],
+    ['Fine honeycomb', 'Drobny plaster', { ...START5, dk5_ile: 34, dk5_rzedy: 2 }],
+    ['Hex mesh', 'Siatka sześciokątów', { ...START5, dk5_ksztalt: 1, dk5_ile: 36, dk5_rzedy: 2, dk5_zebro: 1.2, dk5_zaokr_kom: 0.3, dk5_sciana: 1.8, dk5_od_sr: 109, dk5_do_sr: 146, dk5_fala: false, dk5_rzad: false }],
+    ['Race slots', 'Wyścigowe szczeliny', { ...START5, dk5_ksztalt: 6, dk5_ile: 40, dk5_rzad: false, dk5_fala: false, dk5_boki: 12, dk5_sruby: 20 }],
+    ['Circles', 'Koła', { ...START5, dk5_ksztalt: 2, dk5_ile: 18, dk5_rzad: false, dk5_fala_ile: 18, dk5_boki: 8, dk5_srodek: 2 }],
+    ['Diamonds', 'Diamenty', { ...START5, dk5_ksztalt: 3, dk5_ile: 30, dk5_rzedy: 2, dk5_zebro: 1.2, dk5_zaokr_kom: 0.2 }],
+    ['Petals', 'Płatki', { ...START5, dk5_ksztalt: 5, dk5_ile: 10, dk5_zebro: 4, dk5_zaokr_kom: 3.5, dk5_sciana: 3, dk5_od_sr: 112, dk5_do_sr: 144, dk5_rzad: false, dk5_fala_gl: 8, dk5_srodek: 2, dekielek_wys: 18 }],
+    ['Three-piece, threaded', 'Trzyczęściowy z gwintem', { ...START5, dk5_sruby: 30, dk5_srodek: 1, dk5_gwint: 5, dk5_ile: 24, dekielek_logo: 56, dekielek_wys: 26 }],
+    ['Centerlock', 'Centerlock', { dekielek: 6, dekielek_wys: 30, dk6_ile: 10, dk6_sr: 106, dk6_gleb: 9, dk6_pin: 7, dk6_pin_kat: 35, dekielek_faza: 6, dekielek_wypuk: 5, dekielek_logo: 46, dekielek_logo_gl: 7 }],
+    ['Spinner, 3 wings', 'Motylkowa, 3 skrzydełka', { dekielek: 3, dekielek_wys: 30 }],
+    ['JDM with bands', 'JDM z pierścieniami', { dekielek: 7, dekielek_wys: 34, dk7_pasy: 3, dekielek_zbiez: 12, dekielek_wypuk: 6, dekielek_logo: 40 }],
+    ['Turbofan', 'Turbofan', { dekielek: 9, dekielek_wys: 18, dk9_ile: 24, dekielek_skret: -55, dekielek_logo: 30 }],
+    ['Five screws', 'Pięć śrub', { dekielek: 8, dekielek_wys: 10, dk8_ile: 5, dk8_m: 11, dk8_zeb_szer: 18, dk8_zeb_wys: 4.5, dekielek_logo: 52, dekielek_faza: 4, dekielek_wypuk: 3 }],
+    ['Smooth octagon', 'Gładki ośmiokąt', { ...START5, dekielek_ozdoba: false, dk5_boki: 8, dk5_rzad: false, dk5_fala: false, dk5_sruby: 8, dk5_sruby_m: 8 }],
+  ];
+  const KLUCZE_DEKIELKA = Object.keys(W.defaults()).filter((k) => /^(dk\d_|dekielek)/.test(k));
+  function nalozStyl(patch) {
+    const D = W.defaults();
+    for (const k of KLUCZE_DEKIELKA) if (controls[k]) controls[k].set(k in patch ? patch[k] : D[k]); else P[k] = k in patch ? patch[k] : D[k];
+    updateVis(); schedule();
+  }
+  // Miniatury stylow rysowane na miejscu z tego samego generatora (bez plikow z obrazkami).
+  let rdMini = null;
+  function miniatura(patch) {
+    const Q = Object.assign(W.defaults(), patch), K = W.build(Q), a = [];
+    for (let i = K.dk.od; i < K.dk.koniec; ++i) { const q = K.extra.p[K.extra.f[i]]; a.push(q[0], q[2], -q[1]); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.computeVertexNormals(); g.computeBoundingSphere();
+    if (!rdMini) { rdMini = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); rdMini.setSize(160, 160); }
+    const sc = new THREE.Scene(), m = new THREE.MeshStandardMaterial({ color: 0xd9dce1, metalness: 0.55, roughness: 0.35, side: THREE.DoubleSide });
+    sc.add(new THREE.Mesh(g, m), new THREE.HemisphereLight(0xffffff, 0x3a3d44, 0.75));
+    const l = new THREE.DirectionalLight(0xffffff, 0.95); l.position.set(-200, 300, 250); sc.add(l);
+    const c = g.boundingSphere.center, R = g.boundingSphere.radius, cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 4000);
+    cam.position.set(c.x - 260, c.y + 180, c.z + 900); cam.lookAt(c); rdMini.render(sc, cam);
+    const url = rdMini.domElement.toDataURL(); g.dispose(); m.dispose();
+    return url;
+  }
+  // Kolory dekielka w podgladzie (nie trafiaja do gry ani do plikow).
+  const koloryDk = { wieniec: WM.pamiec('wm-dk-w') || '', nakr: WM.pamiec('wm-dk-n') || '' };
+  const matDk = { wieniec: new THREE.MeshStandardMaterial(), nakr: new THREE.MeshStandardMaterial() };
+  function malujDekielek() {
+    for (const k of ['wieniec', 'nakr']) {
+      const f = FINISH[koloryDk[k]] || FINISH[$('finish').value] || FINISH.silver;
+      matDk[k].color.setHex(f.c); matDk[k].metalness = f.m; matDk[k].roughness = f.r; matDk[k].envMapIntensity = 0.55; matDk[k].wireframe = $('wire').checked; matDk[k].needsUpdate = true;
+    }
+  }
+  let zBliska = false;
+  function widokDekielka(on) {
+    zBliska = !!on && P.dekielek > 0;
+    for (const k of Object.keys(meshes)) meshes[k].visible = !zBliska || k === 'dkW' || k === 'dkN';
+    grid.visible = !zBliska;
+    const b = $('dk-zoom'); if (b) b.setAttribute('aria-pressed', String(zBliska));
+    if (!zBliska) { resetView(); return; }
+    group.updateMatrixWorld(true);   // inaczej przed pierwsza klatka srodek wychodzi bez przesuniecia kola
+    const box = new THREE.Box3();
+    for (const k of ['dkW', 'dkN']) if (meshes[k]) box.expandByObject(meshes[k]);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2, d = r * 3.4;
+    camera.position.set(c.x + d * 0.3, c.y + d * 0.22, c.z + d * 0.93); controlsO.target.copy(c); controlsO.update(); needsRender = true;
+  }
+  function sekcjaDekielka(body, sec) {
+    const rzad = document.createElement('div'); rzad.className = 'dk-przyciski';
+    const guzik = (id, tekst, fn) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = tekst; b.onclick = fn; rzad.appendChild(b); return b; };
+    guzik('dk-zoom', T('Close-up view', 'Dekielek z bliska'), () => widokDekielka(!zBliska)).setAttribute('aria-pressed', String(zBliska));
+    guzik('dk-reset', T('Reset the cap', 'Przywróć ustawienia'), () => { startDekielka(true); updateVis(); schedule(); });
+    guzik('dk-stl', T('Cap only, STL', 'Sam dekielek, STL'), () => {
+      const K = W.build(Object.assign({}, P)), stl = W.exportStlDekielek(K, 1);
+      if (stl) saveBlob(new Blob([stl], { type: 'application/sla' }), 'cap.stl'); else note(T('Choose a cap first.', 'Najpierw wybierz dekielek.'));
+    });
+    const style = document.createElement('div'); style.className = 'dk-style';
+    const kolory = document.createElement('div'); kolory.className = 'dk-kolory';
+    for (const [k, en, pl] of [['wieniec', 'Ring colour', 'Kolor wieńca'], ['nakr', 'Nut colour', 'Kolor nakrętki']]) {
+      const l = document.createElement('label'); l.textContent = T(en, pl); const se = document.createElement('select'); se.id = 'dk-kolor-' + k;
+      se.add(new Option(T('Same as the wheel', 'Jak felga'), ''));
+      for (const n of Object.keys(FINISH)) se.add(new Option(TT(FINISH[n].n), n));
+      se.value = koloryDk[k]; se.onchange = () => { koloryDk[k] = se.value; WM.zapamietaj(k === 'nakr' ? 'wm-dk-n' : 'wm-dk-w', se.value); malujDekielek(); needsRender = true; };
+      l.appendChild(se); kolory.appendChild(l);
+    }
+    body.prepend(rzad, style, kolory);
+    const rysuj = () => {
+      if (!sec.open || style.childElementCount) return;
+      STYLE.forEach(([en, pl, patch]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.title = T(en, pl); b.innerHTML = '<img alt=""><span>' + esc(T(en, pl)) + '</span>'; b.onclick = () => { nalozStyl(patch); if (zBliska) setTimeout(() => widokDekielka(true), 400); };
+        style.appendChild(b);
+      });
+      let i = 0;
+      const nastepna = () => { if (i >= STYLE.length || !style.isConnected) return; try { style.children[i].querySelector('img').src = miniatura(STYLE[i][2]); } catch (e) { /* bez WebGL zostaja same nazwy */ } ++i; setTimeout(nastepna, 30); };
+      setTimeout(nastepna, 30);
+    };
+    sec.addEventListener('toggle', rysuj); setTimeout(rysuj, 400);
   }
 
   const rows = [];  // {it, row} - do ukrywania suwakow, ktore przy obecnych ustawieniach nic nie robia
@@ -103,14 +208,21 @@
         const h = T(it.he, it.hp);
         if (h) { const e = document.createElement('div'); e.className = 'hint'; e.textContent = h; row.appendChild(e); }
         rows.push({ it, row });
+        if (it.autoMm) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'dk-auto'; b.textContent = 'auto'; b.title = T('Back to the automatic value', 'Wróć do wartości automatycznej');
+          b.onclick = () => { P[it.k] = 0; updateVis(); schedule(); };
+          row.querySelector('label').appendChild(b);
+        }
       }
+      if (g.id === 'dekielek') sekcjaDekielka(body, sec);
     }
   }
-  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu, dalej mozna je dowolnie zmieniac.
-  function startDekielka() {
+  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu; "Przywroc ustawienia" (wszystko) zeruje tez jego suwaki.
+  function startDekielka(wszystko) {
     const D = W.defaults(), wsp = {}; for (const k of ['nakr', 'zaokr', 'wypuk', 'faza', 'zbiez', 'logo', 'logo_gl']) wsp['dekielek_' + k] = D['dekielek_' + k];
-    const s = { 5: { dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 }, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
-    if (s) for (const [k, v] of Object.entries(Object.assign(wsp, s))) controls[k].set(v);
+    const s = { 5: START5, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
+    if (wszystko) { wsp.dekielek_wys = D.dekielek_wys; for (const k of KLUCZE_DEKIELKA) if (k !== 'dekielek') wsp[k] = D[k]; }
+    if (s || wszystko) for (const [k, v] of Object.entries(Object.assign(wsp, s))) if (controls[k]) controls[k].set(v);
   }
   // Wlaczenie otworow bez tarczy: od razu ustaw je na ramionach w rozmiarze, ktory sie na nich miesci.
   function podpowiedzWyciecia(k) {
@@ -202,7 +314,7 @@
   const CUT_KEYS = [];
   for (const pre of ['wa', 'wb']) for (const k of Object.keys(W.defaults())) if (k.indexOf(pre + '_') === 0) CUT_KEYS.push(k);
   const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'pret_grupa', 'pret_grupa_kat', 'pret_grupa_typ', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
-    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'dekielek_nakr', 'dekielek_zaokr', 'dekielek_wypuk', 'dekielek_faza', 'dekielek_zbiez', 'dekielek_logo', 'dekielek_logo_gl', 'dekielek_ile', 'dekielek_ozdoba', 'dekielek_skret', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
+    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'dekielek_nakr', 'dekielek_zaokr', 'dekielek_wypuk', 'dekielek_faza', 'dekielek_zbiez', 'dekielek_logo', 'dekielek_logo_gl', 'dekielek_ile', 'dekielek_ozdoba', 'dekielek_skret', 'dekielek_obrot', 'dk1_obw_sr', 'dk1_wgl', 'dk1_guz_sr', 'dk1_guz_wys', 'dk1_faza', 'dk2_boki', 'dk2_sr', 'dk2_kryza', 'dk2_faza', 'dk2_otw_sr', 'dk2_wgl', 'dk3_ile', 'dk3_rozp', 'dk3_szer', 'dk3_koniec', 'dk3_nasada_sr', 'dk3_korpus_sr', 'dk3_czub_sr', 'dk5_ksztalt', 'dk5_ile', 'dk5_rzedy', 'dk5_przes', 'dk5_obrot_kom', 'dk5_od_sr', 'dk5_do_sr', 'dk5_zebro', 'dk5_sciana', 'dk5_zaokr_kom', 'dk5_gleb', 'dk5_rowek', 'dk5_rzad', 'dk5_fala', 'dk5_fala_gl', 'dk5_fala_ile', 'dk5_kol_sr', 'dk5_walek', 'dk5_sruby', 'dk5_sruby_sr', 'dk5_sruby_m', 'dk5_nakr_sr', 'dk5_boki', 'dk5_nakr_obrot', 'dk5_pier', 'dk5_kryzka', 'dk5_srodek', 'dk5_gwint', 'dk5_plak_wys', 'dk5_jakosc', 'dk6_ile', 'dk6_sr', 'dk6_gleb', 'dk6_szer', 'dk6_pin', 'dk6_pin_kat', 'dk7_sr', 'dk7_pasy', 'dk7_pas_grub', 'dk7_pas_wyst', 'dk8_ile', 'dk8_rs_sr', 'dk8_m', 'dk8_zeb_szer', 'dk8_zeb_wys', 'dk8_zeb_do_sr', 'dk9_ile', 'dk9_od_sr', 'dk9_do_sr', 'dk9_szer', 'dk9_wys_konc', 'dk9_obw', 'dk9_obw_wys', 'dk9_kop_sr', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
     'pierscien', 'pierscien_szer', 'pierscien_grub', 'sruby_typ', 'sruby_liczba', 'sruby_m', 'sruby_poz', 'sruby_wyst', 'sruby_kat0', 'sruby_grupa', 'sruby_grupa_kat', 'piasta_grub', 'piasta_wkles', 'srub_gleb',
     'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'zeb_skret', 'nakretki', 'nakretki_wys', 'srub_kat0']);
   sel.addEventListener('change', () => {
@@ -367,8 +479,8 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   }
   // Odbicia (mapa otoczenia) domyslnie wylaczone: na czesci kart graficznych daja czarny obraz.
   $('refl').addEventListener('change', () => { scene.environment = $('refl').checked ? envTex : null; mat.needsUpdate = true; });
-  $('finish').addEventListener('change', applyFinish);
-  $('wire').addEventListener('change', applyFinish);
+  $('finish').addEventListener('change', () => { applyFinish(); malujDekielek(); });
+  $('wire').addEventListener('change', () => { applyFinish(); malujDekielek(); });
   function fillFinish() {
     const v = $('finish').value || 'silver'; $('finish').textContent = '';
     for (const n of Object.keys(FINISH)) { const o = document.createElement('option'); o.value = n; o.textContent = TT(FINISH[n].n); $('finish').appendChild(o); }
@@ -380,7 +492,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   let timer = 0, lastP = null, lastWheel = null;
   // Przebudowa podgladu 0,14 s po ostatniej zmianie.
   function schedule(now) {
-    zaznaczMiniature(); prawdziweMm();
+    zaznaczMiniature(); prawdziweMm(); pokazAuto();
     if (!$('auto').checked && !now) return;
     clearTimeout(timer);
     timer = setTimeout(regenerate, now ? 0 : 140);
@@ -434,6 +546,33 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
       const m = new THREE.Mesh(g, k === 'bolts' ? matSrub : mat);
       meshes[k] = m; group.add(m);
     }
+    // Dekielek jako osobne siatki (wieniec i nakretka): wlasne kolory i widok z bliska.
+    for (const k of ['dkW', 'dkN']) if (meshes[k]) { group.remove(meshes[k]); meshes[k].geometry.dispose(); delete meshes[k]; }
+    const dk = wheel.dk, ex = bufs.extra;
+    if (dk && ex && dk.koniec > dk.od) {
+      const czesc = (od, doo, m, k) => {
+        if (doo <= od) return;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(ex.pos.slice(od * 3, doo * 3), 3));
+        g.setAttribute('normal', new THREE.BufferAttribute(ex.nrm.slice(od * 3, doo * 3), 3));
+        meshes[k] = new THREE.Mesh(g, m); group.add(meshes[k]);
+      };
+      czesc(dk.od, dk.nakr, matDk.wieniec, 'dkW'); czesc(dk.nakr, dk.koniec, matDk.nakr, 'dkN');
+      const reszta = [];   // rant schodkowy i beadlock zostaja w "extra" bez trojkatow dekielka
+      const n = ex.pos.length / 3;
+      for (const [od, doo] of [[0, dk.od], [dk.koniec, n]]) if (doo > od) reszta.push([od, doo]);
+      if (meshes.extra) { group.remove(meshes.extra); meshes.extra.geometry.dispose(); delete meshes.extra; }
+      if (reszta.length) {
+        const dl3 = reszta.reduce((a, [od, doo]) => a + (doo - od) * 3, 0), pos = new Float32Array(dl3), nrm = new Float32Array(dl3);
+        let o = 0;
+        for (const [od, doo] of reszta) { pos.set(ex.pos.subarray(od * 3, doo * 3), o); nrm.set(ex.nrm.subarray(od * 3, doo * 3), o); o += (doo - od) * 3; }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+        meshes.extra = new THREE.Mesh(g, mat); group.add(meshes.extra);
+      }
+    }
+    malujDekielek();
+    if (zBliska && !meshes.dkW) widokDekielka(false);   // dekielek wylaczony: wroc do calej felgi
+    else if (zBliska) for (const k of Object.keys(meshes)) meshes[k].visible = k === 'dkW' || k === 'dkN';
     lastWheel = wheel; lastP = p;
     if (pendingView) { pendingView = false; resetView(); }
     controlsO.target.y = wheel.RF;

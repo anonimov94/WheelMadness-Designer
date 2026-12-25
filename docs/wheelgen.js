@@ -26,7 +26,7 @@
       srodek_wsun: 0, concave_ksz: 1.5, tarcza_concave: 0, faldy: 0, faldy_wys: 8, faldy_szer: 12, faldy_szer2: 50, faldy_kat0: 0,
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
-      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
+      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
       tarcza: false, tarcza_grub: 8, tarcza_z: 8, tarcza_r0: 75, tarcza_d1: 0,
       ...cutDefaults('wa', { on: false, ksztalt: 0, a: 50, b: 30, liczba: 10, r: 150 }),
       ...cutDefaults('wb', { on: false, ksztalt: 0, a: 16, b: 16, liczba: 20, r: 190 }),
@@ -1144,7 +1144,53 @@
     revolve(m, zew.concat(wew.reverse()), segm);
     return true;
   }
-  // ---- dekielki 5-9: 5 szesciokat RS, 6 centerlock, 7 wysoki JDM, 8 plaski na sruby, 9 turbofan --------------------
+  // ---- dekielki: wymiary ------------------------------------------------------------------------------------
+  // Wszystkie wymiary w mm (srednice jako srednice). 0 w ustawieniach = "auto": wartosc z proporcji dekielka.
+  // Zwraca wartosci, ktorych uzyje generator; kreator pokazuje je przy suwakach ustawionych na auto.
+  function wymiaryDekielka(p) {
+    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0;
+    const max = typ > 2 ? Rin - 1 : rb - cr - 1, dom = typ <= 4 ? rb0 + 4 : typ === 7 ? Math.max(rb0 + 8, rb - cr * 0.5) : max;
+    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : dom)), wys = Math.max(1, p.dekielek_wys);
+    const e = { dekielek_sr: 2 * R };
+    const a = (k, v) => { e[k] = p[k] > 0 ? p[k] : v; return e[k]; };
+    const nakr = 2 * R * Math.max(30, Math.min(100, p.dekielek_nakr)) / 100;
+    if (typ === 1) {
+      const g = a('dk1_wgl', Math.min(2.5, wys * 0.4));
+      a('dk1_obw_sr', 1.68 * R); a('dk1_guz_sr', R); a('dk1_guz_wys', 0.15 * g);
+    } else if (typ === 2) {
+      const sr = a('dk2_sr', 1.56 * R), k = Math.min(p.dk2_kryza, wys * 0.4), c = Math.max(0.2, Math.min(p.dk2_faza, (Math.max(1, wys - k)) * 0.4, sr * 0.15));
+      a('dk2_otw_sr', 0.55 * sr); a('dk2_wgl', c);
+    } else if (typ === 3 || typ === 4) {
+      a('dk3_ile', typ === 3 ? 3 : 2); a('dk3_rozp', 2.64 * R); a('dk3_szer', 0.8 * R); a('dk3_koniec', 0.5 * R);
+      a('dk3_nasada_sr', 0.4 * R); a('dk3_korpus_sr', 1.24 * R); a('dk3_czub_sr', R);
+    } else if (typ === 5) {
+      const n = Math.max(3, Math.min(72, a('dk5_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 20) | 0));
+      e.dk5_ile = n;
+      const D = a('dk5_gleb', Math.max(1.2, R * 0.055)), kol = a('dk5_kol_sr', 1.43 * R);
+      const od = a('dk5_od_sr', kol + 0.034 * R), ddo = a('dk5_do_sr', 1.9 * R), pitch = (od + ddo) / 2 * PI / n;
+      a('dk5_zebro', Math.max(0.4, Math.min(0.03 * R, pitch * 0.2))); a('dk5_sciana', 0.05 * R); a('dk5_zaokr_kom', 0.013 * R);
+      a('dk5_rowek', 0.4 * D); a('dk5_walek', 1.05 * D); a('dk5_fala_gl', 0.038 * R); a('dk5_fala_ile', n);
+      const nsr = a('dk5_nakr_sr', nakr);
+      a('dk5_pier', 0.09 * nsr); a('dk5_kryzka', 1.2); a('dk5_plak_wys', Math.max(1, p.dekielek_logo * 0.08));
+      a('dk5_sruby_sr', kol - 0.14 * R); a('dk5_sruby_m', Math.max(2.5, 0.07 * R));
+    } else if (typ === 6) {
+      const n = Math.max(3, a('dk6_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 8) | 0), sr = a('dk6_sr', nakr);
+      e.dk6_ile = n;
+      a('dk6_gleb', 0.065 * sr); a('dk6_szer', 0.36 * PI * sr / n); a('dk6_pin', 2 * Math.max(1.5, 0.035 * sr));
+    } else if (typ === 7) {
+      a('dk7_sr', 1.72 * R);
+    } else if (typ === 8) {
+      a('dk8_ile', p.dekielek_ile > 0 ? Math.max(3, p.dekielek_ile) : 8); a('dk8_rs_sr', 1.52 * R);
+      const M = a('dk8_m', Math.max(3, Math.min(8, R * 0.09)));
+      a('dk8_zeb_szer', 0.9 * M); a('dk8_zeb_do_sr', 1.8 * R);
+    } else if (typ === 9) {
+      const n = Math.max(3, a('dk9_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 14) | 0), r1 = a('dk9_do_sr', 1.92 * R) / 2;
+      e.dk9_ile = n;
+      a('dk9_od_sr', 0.84 * R); a('dk9_szer', PI * r1 / n); a('dk9_wys_konc', 0.35 * wys); a('dk9_obw', 0.07 * R); a('dk9_obw_wys', Math.max(2, 0.3 * wys)); a('dk9_kop_sr', 0.92 * R);
+    }
+    return { typ, R, rb0, wys, zfront, e };
+  }
+  // ---- dekielki: narzedzia ----------------------------------------------------------------------------------
   // Promien wielokata foremnego o zaokraglonych rogach w kierunku th (rog na kacie 0, R = promien ostrego rogu, rc = promien rogu).
   function rogi(R, n, rc) {
     const h = PI / n, ap = R * Math.cos(h), c = Math.max(0, Math.min(rc, ap * 0.9)), d = (ap - c) / Math.cos(h), ft = Math.atan2(c * Math.sin(h), d + c * Math.cos(h));
@@ -1191,156 +1237,244 @@
     for (let j = 0; j < k; ++j) sciana(m, ring[j], ring[j + 1]);
     wachlarz(m, ring[0].slice().reverse()); wachlarz(m, ring[k]);
   }
-  // Dekielek 5 w proporcjach klasycznego wienca z nakretka (promien R = 1):
-  // Glebokosc wielokata wypuklego w punkcie (u, v): > 0 w srodku. Wierzcholki przeciwnie do ruchu wskazowek.
-  function wewnatrz(w, u, v) {
-    let suma = 0;
+  // Maly walec poza srodkiem kola (leb zawleczki).
+  function bryla2(m, x, y, r, z0, z1, ns) {
+    const q = kolo(x, y, r, 0, ns), a = naZ(m, q, z0), b = naZ(m, q, z1);
+    wachlarz(m, a.slice().reverse()); sciana(m, a, b); wachlarz(m, b);
+  }
+  // ---- dekielek 5: wieniec z komorek i nakretka --------------------------------------------------------------
+  // Glebokosc wielokata wypuklego (wierzcholki przeciwnie do ruchu wskazowek) w punkcie (u, v): > 0 w srodku.
+  // Miekkie minimum o promieniu k zaokragla narozniki.
+  function wewnatrz(w, u, v, k) {
+    const d = []; let mn = 1e9;
     for (let i = 0; i < w.length; ++i) {
       const a = w[i], b = w[(i + 1) % w.length], x = b[0] - a[0], y = b[1] - a[1];
-      suma += Math.exp(-(x * (v - a[1]) - y * (u - a[0])) / Math.sqrt(x * x + y * y) / 0.013);   // miekkie minimum: zaokraglone narozniki
+      const q = (x * (v - a[1]) - y * (u - a[0])) / Math.max(Math.sqrt(x * x + y * y), 1e-6);
+      d.push(q); mn = Math.min(mn, q);
     }
-    return -0.013 * Math.log(suma);
+    let suma = 0;
+    for (const q of d) suma += Math.exp(-(q - mn) / k);
+    return mn - k * Math.log(suma);
   }
   const gladko = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  // Wieniec: jedna rzezbiona powierzchnia. n pieciokatnych komorek szpicem na zewnatrz, miedzy nimi przy brzegu drugi, uciety rzad,
-  // falowana krawedz, a w srodku gladki kolnierz z walkiem, w ktorym siedzi nakretka. z0 = spod, top = grzbiety zeber, D = glebokosc rzezby.
-  function wieniecRS(m, R, z0, top, D, n, wzor) {
-    const S = 2 * PI / n, k = 20 / n, NA = n * 40, NR = 72, r0 = 0.56;
-    const piec = [[0, 0.95], [-0.125 * k, 0.882], [-0.09 * k, 0.732], [0.09 * k, 0.732], [0.125 * k, 0.882]];
-    const brzeg = [[0, 0.907], [0.056 * k, 0.95], [0.09 * k, 1.06], [-0.09 * k, 1.06], [-0.056 * k, 0.95]];
-    const wys = (r, th) => {   // r w jednostkach promienia
-      if (r < 0.715) {   // kolnierz: dno, walek, przejscie do zeber
-        const walek = gladko(0.64, 0.675, r) * (1 - gladko(0.695, 0.715, r));
-        return top - D * 0.8 + D * 0.8 * gladko(0.7, 0.715, r) + D * 1.05 * walek;
+  // Obrys komorki: rzad od promienia a do b, polowa szerokosci na promieniu x to hw(x). Ksztalty: 0 pieciokat, 1 szesciokat,
+  // 3 romb, 4 czworokat, 5 lza, 6 szczelina (2 = kolo, liczone osobno).
+  function komorka(ksztalt, a, b, hw) {
+    const h = b - a, c = (a + b) / 2;
+    if (ksztalt === 1) { const g = b - 0.25 * h, d = a + 0.25 * h; return [[0, b], [-hw(g), g], [-hw(d), d], [0, a], [hw(d), d], [hw(g), g]]; }
+    if (ksztalt === 3) return [[0, b], [-hw(c), c], [0, a], [hw(c), c]];
+    if (ksztalt === 4) return [[hw(b), b], [-hw(b), b], [-hw(a), a], [hw(a), a]];
+    if (ksztalt === 5) { const g = b - 0.3 * h; return [[0, a], [hw(g), g], [0.6 * hw(b), b], [-0.6 * hw(b), b], [-hw(g), g]]; }
+    if (ksztalt === 6) { const w = 0.35 * hw(a); return [[w, b], [-w, b], [-w, a], [w, a]]; }
+    const g = b - 0.31 * h;
+    return [[0, b], [-hw(g), g], [-hw(a), a], [hw(a), a], [hw(g), g]];
+  }
+  // Wieniec: jedna rzezbiona powierzchnia. z0 = spod, top = grzbiety zeber.
+  function wieniecKomorki(m, p, R, z0, top, e) {
+    const n = e.dk5_ile, S = 2 * PI / n, tg = Math.tan(S / 2), D = Math.min(e.dk5_gleb, R * 0.25), rows = Math.max(1, Math.min(4, p.dk5_rzedy | 0));
+    const rk = Math.max(0.3 * R, Math.min(0.85 * R, e.dk5_kol_sr / 2));
+    const fala = p.dk5_fala ? Math.min(e.dk5_fala_gl, 0.15 * R) : 0, fn = Math.max(3, e.dk5_fala_ile | 0);
+    const rdo = Math.max(rk + 2.5, Math.min(R - 0.5, e.dk5_do_sr / 2)), rod = Math.max(rk + 0.3, Math.min(rdo - 2, e.dk5_od_sr / 2));
+    const zebro = e.dk5_zebro, sc = Math.max(0.3, e.dk5_sciana), k = Math.max(0.05, e.dk5_zaokr_kom), rowek = Math.min(e.dk5_rowek, D);
+    const h = (rdo - rod) / rows, obr = p.dk5_obrot_kom * PI / 180, ksztalt = p.dk5_ksztalt | 0;
+    const rzedy = [];
+    for (let j = 0; j < rows; ++j) {
+      const a = rod + j * h + (j ? zebro / 2 : 0), b = rod + (j + 1) * h - (j < rows - 1 ? zebro / 2 : 0), c = (a + b) / 2;
+      const hw = (x) => x * tg - zebro / 2;
+      if (hw(a) < 0.15 || b - a < 0.4) continue;
+      rzedy.push({ c, off: p.dk5_przes && j % 2 ? S / 2 : 0, w: ksztalt === 2 ? null : komorka(ksztalt, a, b, hw), r: Math.min((b - a) / 2, hw(c)) });
+    }
+    const P = (x) => x * tg;
+    const brzeg = [[0, rdo - 0.043 * R], [0.4 * P(rdo), rdo], [0.62 * P(rdo + 0.11 * R), rdo + 0.11 * R], [-0.62 * P(rdo + 0.11 * R), rdo + 0.11 * R], [-0.4 * P(rdo), rdo]];
+    const wys = (r, th) => {
+      if (r < rk) {   // kolnierz: dno, walek, przejscie do zeber
+        const walek = gladko(rk - 0.075 * R, rk - 0.04 * R, r) * (1 - gladko(rk - 0.02 * R, rk, r));
+        return top - 0.8 * D + 0.8 * D * gladko(rk - 0.015 * R, rk, r) + e.dk5_walek * walek;
       }
-      if (!wzor) return top;
-      let f = th - S * Math.floor(th / S + 0.5);
-      let d = wewnatrz(piec, r * Math.sin(f), r * Math.cos(f));
-      f = th - S * (Math.floor(th / S) + 0.5);
-      d = Math.max(d, wewnatrz(brzeg, r * Math.sin(f), r * Math.cos(f)));
-      if (d >= 0) return top - D * gladko(-0.012, 0.038, d);
-      return top - D * 0.4 * gladko(0.008, 0.02, -d);
+      if (!p.dekielek_ozdoba) return top;
+      let d = -1e9;
+      for (const q of rzedy) {
+        const f = th - q.off - S * Math.floor((th - q.off) / S + 0.5);
+        let u = r * Math.sin(f), v = r * Math.cos(f);
+        if (obr !== 0) { const C = Math.cos(obr), Sn = Math.sin(obr), x = u, y = v - q.c; u = x * C + y * Sn; v = q.c - x * Sn + y * C; }
+        d = Math.max(d, q.w ? wewnatrz(q.w, u, v, k) : q.r - Math.sqrt(u * u + (v - q.c) * (v - q.c)));
+      }
+      if (p.dk5_rzad) {
+        const f = th - S * (Math.floor(th / S) + 0.5);
+        d = Math.max(d, wewnatrz(brzeg, r * Math.sin(f), r * Math.cos(f), k));
+      }
+      if (d >= 0) return top - D * gladko(-0.24 * sc, 0.76 * sc, d);
+      return top - rowek * gladko(0.16 * sc, 0.4 * sc, -d);
     };
+    const gest = p.dk5_jakosc === 0 ? 0.65 : p.dk5_jakosc === 2 ? 1.3 : 1;
+    const NA = n * Math.max(6, Math.ceil(Math.max(480, Math.min(1200, n * 40)) * gest / n)), NR = Math.round(Math.max(60, Math.min(130, 46 + 26 * rows)) * gest);
+    const r0 = Math.max(0.15 * R, rk - 0.155 * R), rmax = (th) => R - fala * (1 - Math.abs(Math.cos(th * fn / 2 + PI / 4)));
     const ring = [], zs = [];
     for (let j = 0; j <= NR; ++j) {
       const q = [], qz = [];
       for (let i = 0; i < NA; ++i) {
-        const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)), r = r0 + (rmax - r0) * j / NR;
+        const th = 2 * PI * i / NA, r = r0 + (rmax(th) - r0) * j / NR;
         const z = j === NR ? top - D * 0.9 : wys(r, th);
-        q.push(m.v(R * r * Math.cos(th), R * r * Math.sin(th), z)); qz.push(z);
+        q.push(m.v(r * Math.cos(th), r * Math.sin(th), z)); qz.push(z);
       }
       ring.push(q); zs.push(qz);
     }
     const c = m.v(0, 0, top - D * 0.8);
     for (let i = 0; i < NA; ++i) m.tri(c, ring[0][i], ring[0][(i + 1) % NA]);
     for (let j = 0; j < NR; ++j) for (let i = 0; i < NA; ++i) {   // przekatna wzdluz zebra, bez schodkow
-      const k = (i + 1) % NA, a = ring[j][i], b = ring[j + 1][i], c2 = ring[j + 1][k], d = ring[j][k];
-      if (Math.abs(zs[j][i] - zs[j + 1][k]) <= Math.abs(zs[j + 1][i] - zs[j][k]) + 1e-9) { m.tri(a, b, c2); m.tri(a, c2, d); }
+      const l = (i + 1) % NA, a = ring[j][i], b = ring[j + 1][i], c2 = ring[j + 1][l], d = ring[j][l];
+      if (Math.abs(zs[j][i] - zs[j + 1][l]) <= Math.abs(zs[j + 1][i] - zs[j][l]) + 1e-9) { m.tri(a, b, c2); m.tri(a, c2, d); }
       else { m.tri(a, b, d); m.tri(b, c2, d); }
     }
     const spod = [];
-    for (let i = 0; i < NA; ++i) { const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)); spod.push(m.v(R * rmax * Math.cos(th), R * rmax * Math.sin(th), z0)); }
+    for (let i = 0; i < NA; ++i) { const th = 2 * PI * i / NA, r = rmax(th); spod.push(m.v(r * Math.cos(th), r * Math.sin(th), z0)); }
     sciana(m, ring[NR], spod);
     const o = m.v(0, 0, z0);
     for (let i = 0; i < NA; ++i) m.tri(o, spod[(i + 1) % NA], spod[i]);
+    // wysokosc powierzchni (dla srub)
+    return (r, th) => wys(r, th);
   }
-  // Nakretka szesciokatna: rogi na boki, faza mocniejsza na rogach, czolo, kolnierzyk i gniazdo na logo.
-  function nakretkaRS(m, Rn, z0, h0, o) {
-    const N = 96, f = rogi(Rn, 6, o.zaokr), th = [], r = [];
+  // Nakretka: obrys wielokata, faza mocniejsza na rogach, czolo z kolnierzykiem, srodek: 0 gniazdo na logo, 1 otwor z gwintem, 2 plakietka.
+  function nakretkaKomorki(m, p, z0, h0, e) {
+    const boki = Math.max(3, Math.min(16, p.dk5_boki | 0)), N = boki * Math.max(8, Math.ceil(96 / boki)), Rn = e.dk5_nakr_sr / 2;
+    const f = rogi(Rn, boki, p.dekielek_zaokr), th = [], r = [], kat = p.dk5_nakr_obrot * PI / 180;
     let ap = 1e9;
-    for (let i = 0; i < N; ++i) { th.push(2 * PI * i / N); r.push(f(th[i])); ap = Math.min(ap, r[i]); }
-    const s = 1 - o.zbiez / 100, h = Math.max(h0, z0 + 3), faza = Math.max(0.4, Math.min(o.faza, ap * s * 0.25, (h - z0 - 1) * 0.8));
-    const rc = ap * s - faza * 0.4, wyp = Math.max(o.wyp, -(h - z0 - 2)), zt = h + wyp;
-    const ri = Math.max(0.5, Math.min(Math.max(o.logo / 2, ap * 0.2), rc * 0.82)), rk = ri + (rc - ri) * 0.3, lip = Math.min(1.2, (rk - ri) * 0.5);
+    for (let i = 0; i < N; ++i) { const a = 2 * PI * i / N; th.push(a + kat); r.push(f(a)); ap = Math.min(ap, r[i]); }
+    const s = 1 - p.dekielek_zbiez / 100, h = Math.max(h0, z0 + 3), faza = Math.max(0.4, Math.min(p.dekielek_faza, ap * s * 0.25, (h - z0 - 1) * 0.8));
+    const rc = ap * s - faza * 0.4, wyp = Math.max(p.dekielek_wypuk, -(h - z0 - 2)), zt = h + wyp;
+    const srodek = p.dk5_srodek | 0;
+    const ri = Math.max(0.5, Math.min(Math.max(p.dekielek_logo / 2, ap * 0.2), rc * 0.82));
+    const rk = ri + Math.max(0.4, Math.min(e.dk5_pier, (rc - ri) * 0.9)), lip = Math.max(0.2, Math.min(e.dk5_kryzka, (rk - ri) * 0.5));
     const pierscien = (rr, z) => { const q = []; for (let i = 0; i < N; ++i) q.push(m.v(rr(i) * Math.cos(th[i]), rr(i) * Math.sin(th[i]), z(i))); return q; };
     let prev = pierscien((i) => r[i], () => z0); wachlarz(m, prev);
     const dalej = (q) => { sciana(m, prev, q); prev = q; };
+    const kolem = (rr, z) => dalej(pierscien(() => rr, () => z));
     const bok = (i) => Math.max(z0 + 0.5, h - Math.max(faza * 0.3, (r[i] * s - rc) * 0.75));
     dalej(pierscien((i) => r[i] * s, bok));
-    dalej(pierscien(() => rc, () => h));
-    for (let k = 1; k <= 5; ++k) { const u = k / 5, v = 1 - (1 - u) * (1 - u); dalej(pierscien(() => (1 - u) * rc + u * rk, () => h + wyp * v)); }
-    dalej(pierscien(() => rk - lip * 0.5, () => zt + lip));
-    dalej(pierscien(() => ri + lip * 0.3, () => zt + lip));
-    let dno = zt;
-    if (o.logo > 0) { dno = Math.max(z0 + 1, zt - o.logoGl); dalej(pierscien(() => ri, () => zt)); dalej(pierscien(() => ri, () => dno)); }
-    else dalej(pierscien(() => ri, () => zt));
-    const c = m.v(0, 0, dno);
+    kolem(rc, h);
+    for (let j = 1; j <= 5; ++j) { const u = j / 5, v = 1 - (1 - u) * (1 - u); kolem((1 - u) * rc + u * rk, h + wyp * v); }
+    kolem(rk - lip * 0.5, zt + lip);
+    kolem(ri + lip * 0.3, zt + lip);
+    let dno = zt, zc = zt;
+    if (srodek === 1) {   // otwor do samego spodu, na scianie zwoje gwintu
+      dno = z0 + 1; zc = dno;
+      kolem(ri, zt);
+      const zwoje = Math.max(0, Math.min(8, p.dk5_gwint | 0)), gl = zt - dno, rw = ri * 0.9;
+      for (let j = 0; j < zwoje; ++j) { const za = zt - gl * (j + 0.35) / (zwoje + 0.5), skok = gl / (zwoje + 0.5) * 0.3; kolem(ri, za + skok); kolem(rw, za); kolem(ri, za - skok); }
+      kolem(ri * 0.82, dno);
+    } else if (srodek === 2 && p.dekielek_logo > 0) {   // wypukla plakietka w plytkim rowku
+      const zp = Math.max(z0 + 1, zt - Math.min(p.dekielek_logo_gl, 1.5));
+      kolem(ri, zt); kolem(ri, zp); kolem(ri * 0.93, zp);
+      for (let j = 1; j <= 6; ++j) { const u = j / 6; kolem(ri * 0.93 * Math.cos(u * PI / 2 * 0.94), zp + e.dk5_plak_wys * Math.sin(u * PI / 2)); }
+      zc = zp + e.dk5_plak_wys * 1.02;
+    } else if (p.dekielek_logo > 0) { dno = Math.max(z0 + 1, zt - p.dekielek_logo_gl); zc = dno; kolem(ri, zt); kolem(ri, dno); }
+    else kolem(ri, zt);
+    const c = m.v(0, 0, zc);
     for (let i = 0; i < N; ++i) m.tri(c, prev[i], prev[(i + 1) % N]);
   }
-  function dekielekNowy(m, p, segm) {
-    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = Rin - 1;
-    const auto = typ === 7 ? Math.max(rb0 + 8, rb - cr * 0.5) : max;
-    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : auto)), wys = Math.max(1, p.dekielek_wys);
-    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3, zp = Math.max(zr, zfront(rb0)) + 2, ns = Math.max(48, Math.min(96, segm));
-    const ile = p.dekielek_ile | 0, ozd = !!p.dekielek_ozdoba;
-    const o = (z, h, zbiez) => ({ z0: z, h, zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: p.dekielek_logo, logoGl: p.dekielek_logo_gl });
+  // ---- dekielki: wszystkie typy ------------------------------------------------------------------------------
+  // Obrot calego dekielka i zapamietanie, ktore trojkaty do niego naleza (podglad w dwoch kolorach, eksport samego dekielka).
+  function buildDekielek(m, p, segm) {
+    const od = m.p.length, f0 = m.f.length, nakr = ksztaltDekielka(m, p, segm);
+    if (p.dekielek_obrot) {
+      const a = p.dekielek_obrot * PI / 180, c = Math.cos(a), s = Math.sin(a);
+      for (let i = od; i < m.p.length; ++i) { const q = m.p[i], x = q[0], y = q[1]; q[0] = x * c - y * s; q[1] = x * s + y * c; }
+    }
+    return { od: f0, nakr: nakr === undefined ? m.f.length : nakr, koniec: m.f.length };
+  }
+  // 1 okragly, 2 kolnierz z nakretka (nigdy nie wchodza na gniazda srub), 3 / 4 nakretka motylkowa, 5 komorki z nakretka,
+  // 6 centerlock, 7 wysoki walec, 8 plaski na sruby, 9 turbofan. Zwraca miejsce w m.f, od ktorego zaczyna sie nakretka / srodek.
+  function ksztaltDekielka(m, p, segm) {
+    const { typ, R, rb0, wys, zfront, e } = wymiaryDekielka(p);
+    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3;
+    if (typ <= 4) {
+      const ns = Math.max(24, Math.min(96, segm));
+      if (typ > 2) {
+        const z1 = zr + wys * 0.25, z2 = zr + Math.max(3, wys), c = Math.min(3, (z2 - z1) * 0.3);
+        const szyja = Math.min(e.dk3_korpus_sr / 2, R - 1.5), czub = Math.max(c + 0.5, Math.min(e.dk3_czub_sr / 2, szyja - 0.5));
+        bryla(m, [[R, z0], [R, z1 - 1], [R - 1, z1], [szyja, z1 + (z2 - z1) * 0.35], [czub, z2 - c], [czub - c, z2]], z2 - c * 0.5, ns, 0);
+        const skrz = m.f.length, r0 = e.dk3_nasada_sr / 2;
+        skrzydelka(m, Math.max(2, Math.min(8, e.dk3_ile | 0)), r0, Math.max(r0 + 2, e.dk3_rozp / 2), z1 + (z2 - z1) * 0.1, z2 - c * 0.6, e.dk3_szer, e.dk3_koniec);
+        return skrz;
+      }
+      if (typ === 2) {
+        const k = Math.min(p.dk2_kryza, wys * 0.4), z1 = zr + k, z2 = Math.max(z1 + 1, zr + wys), boki = Math.max(3, Math.min(16, p.dk2_boki | 0));
+        const rn = Math.min(e.dk2_sr / 2, R - 0.5), c = Math.max(0.2, Math.min(p.dk2_faza, (z2 - z1) * 0.4, rn * 0.3));
+        const ri = Math.max(1, Math.min(e.dk2_otw_sr / 2, rn - c - 0.5)), g = Math.min(e.dk2_wgl, z2 - z0 - 1);
+        bryla(m, [[R, z0], [R, z1 - k * 0.4], [R - k * 0.4, z1]], z1, ns, 0);
+        const nakretka = m.f.length;
+        bryla(m, [[rn, z1 - 0.5], [rn, z2 - c], [rn - c, z2], [ri, z2], [ri * (10 / 11), z2 - g]], z2 - g, boki, PI / boki);
+        return nakretka;
+      }
+      const z1 = zr + wys, c = Math.max(0.2, Math.min(p.dk1_faza, wys * 0.4)), g = Math.min(e.dk1_wgl, wys + 1.5);
+      const ro = Math.min(e.dk1_obw_sr / 2, R - c - 0.01 * R), rs = Math.max(0.5, Math.min(e.dk1_guz_sr / 2, ro - 0.06 * R));
+      bryla(m, [[R, z0], [R, z1 - c], [R - c, z1], [ro, z1], [ro - 0.04 * R, z1 - g], [rs, z1 - g * 0.55]], z1 - g * 0.55 + e.dk1_guz_wys, ns, 0);
+      return undefined;
+    }
+    const zp = Math.max(zr, zfront(rb0)) + 2, ns = Math.max(48, Math.min(96, segm)), ozd = !!p.dekielek_ozdoba;
+    const o = (z, h, zbiez, logo) => ({ z0: z, h, zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: logo === undefined ? p.dekielek_logo : logo, logoGl: p.dekielek_logo_gl });
     const plyta = () => bryla(m, [[R, z0], [R, zp - 1], [R - Math.min(1, R * 0.2), zp]], zp, ns, 0);
-    const Rn = R * Math.max(30, Math.min(100, p.dekielek_nakr)) / 100;
-    if (typ === 5) {   // wieniec z komorek i duza szesciokatna nakretka
-      const n = Math.max(8, Math.min(40, ile || 20)), D = Math.max(1.2, R * 0.055), top = zp + D;
-      wieniecRS(m, R, z0, top, D, n, ozd);
-      nakretkaRS(m, Rn, top - D * 1.6, top - D * 0.8 + wys, { zaokr: p.dekielek_zaokr, zbiez: p.dekielek_zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: p.dekielek_logo, logoGl: p.dekielek_logo_gl });
-    } else if (typ === 6) {   // jedna centralna nakretka z wycieciami
+    if (typ === 5) {
+      const D = Math.min(e.dk5_gleb, R * 0.25), top = zp + D, pow = wieniecKomorki(m, p, R, z0, top, e);
+      const sruby = Math.max(0, Math.min(72, p.dk5_sruby | 0)), nakretka = [];
+      if (sruby > 0) {
+        const M = e.dk5_sruby_m, rh = 0.75 * M, rs = Math.max(rh + 1, Math.min(R - rh - 0.5, e.dk5_sruby_sr / 2));
+        const ile = Math.min(sruby, Math.floor(PI / Math.asin(Math.min(1, (rh + 0.3) / rs))));
+        for (let i = 0; i < ile; ++i) {
+          const a = 2 * PI * (i + 0.5) / ile, z = Math.max(pow(rs, a), top - D);
+          imbus(m, rs * Math.cos(a), rs * Math.sin(a), a, M, 1, rh, z - 2, z + 0.55 * M, z + 0.16 * M, 16);
+        }
+      }
+      nakretka.push(m.f.length);
+      nakretkaKomorki(m, p, top - D * 1.6, top - D * 0.8 + wys, e);
+      return nakretka[0];
+    }
+    if (typ === 6) {
       plyta();
-      const n = Math.max(3, ile || 8), gl = Rn * 0.13, mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
+      const nakretka = m.f.length, n = e.dk6_ile, Rn = Math.min(e.dk6_sr / 2, R), gl = Math.min(e.dk6_gleb, Rn * 0.45);
+      const pol = Math.max(0.04, Math.min(0.45, e.dk6_szer / (2 * PI * Rn / n) / 2)), mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
       const k = korpus(m, n * 24, 0, (a) => {
         let x = a * n / (2 * PI); x -= Math.floor(x);
-        const w = Math.max(0, Math.min(1, (0.18 + mieka - Math.abs(x - 0.5)) / (2 * mieka)));
-        return Rn - gl * w;
+        return Rn - gl * Math.max(0, Math.min(1, (pol + mieka - Math.abs(x - 0.5)) / (2 * mieka)));
       }, o(zp - 0.5, zp + wys, 0));
       if (ozd) {   // zawleczka: leb i pret lezacy na czole
-        const rz = Math.max(1.5, Rn * 0.07), x0 = Math.max(k.ri + rz + 0.5, (k.ri + Rn - gl) / 2), z = k.czolo(x0);
-        bryla2(m, 0, x0, rz, z - 1, z + rz * 1.2, 16);
-        listwa(m, PI / 2, x0, Rn + rz, 8, 0, () => rz * 0.9, (s) => k.czolo(x0 + (Rn - x0) * s) - 1, (s) => k.czolo(x0 + (Rn - x0) * s) + rz * 0.8);
+        const rz = Math.max(0.8, e.dk6_pin / 2), kat = PI / 2 + p.dk6_pin_kat * PI / 180, x0 = Math.max(k.ri + rz + 0.5, (k.ri + Rn - gl) / 2), z = k.czolo(x0);
+        bryla2(m, x0 * Math.cos(kat), x0 * Math.sin(kat), rz, z - 1, z + rz * 1.2, 16);
+        listwa(m, kat, x0, Rn + rz, 8, 0, () => rz * 0.9, (s) => k.czolo(x0 + (Rn - x0) * s) - 1, (s) => k.czolo(x0 + (Rn - x0) * s) + rz * 0.8);
       }
-    } else if (typ === 7) {   // wysoki walec / stozek
+      return nakretka;
+    }
+    if (typ === 7) {
       plyta();
-      korpus(m, ns, 0, () => R * 0.86, o(zp - 0.5, zp + wys, p.dekielek_zbiez));
-    } else if (typ === 8) {   // plaski dekiel na sruby imbusowe
+      const nakretka = m.f.length, rw = Math.min(e.dk7_sr / 2, R), k = korpus(m, ns, 0, () => rw, o(zp - 0.5, zp + wys, p.dekielek_zbiez)), pion = wys - k.faza;
+      const pas = p.dk7_pas_grub, ile = Math.max(0, Math.min(p.dk7_pasy | 0, Math.floor(pion / (pas + 0.5))));
+      for (let i = 0; i < ile; ++i) {
+        const zz = zp + pion * (i + 1) / (ile + 1) - pas / 2;
+        wieniec(m, kolo(0, 0, rw + p.dk7_pas_wyst, 0, ns), kolo(0, 0, rw - 0.5, 0, ns), zz, zz + pas);
+      }
+      return nakretka;
+    }
+    if (typ === 8) {
       const k = korpus(m, ns, 0, () => R, o(z0, Math.max(z0 + 2, zr + wys), 0));
-      const n = Math.max(3, ile || 8), rs = R * 0.76, M = Math.max(3, Math.min(8, R * 0.09)), rh = 0.75 * M;
+      const nakretka = m.f.length, n = Math.max(3, Math.min(48, e.dk8_ile | 0)), M = e.dk8_m, rh = 0.75 * M, rs = Math.max(rh + 1, Math.min(R - rh - 0.5, e.dk8_rs_sr / 2));
       const ileSrub = Math.min(n, Math.floor(PI / Math.asin(Math.min(1, (rh + 0.5) / rs))));
       for (let i = 0; i < ileSrub; ++i) {
         const a = 2 * PI * i / ileSrub, z = k.czolo(rs);
         imbus(m, rs * Math.cos(a), rs * Math.sin(a), a, M, 1, rh, z - 2, z + 0.55 * M, z + 0.16 * M, 16);
-        const od = k.ri + 2, doR = R * 0.9;
-        if (ozd && doR - od > 4) listwa(m, a + PI / ileSrub, od, doR, 8, 0, () => M * 0.9, (s) => k.czolo(od + (doR - od) * s) - 2, (s) => k.czolo(od + (doR - od) * s) + 2);
+        const od = k.ri + 2, doR = Math.min(e.dk8_zeb_do_sr / 2, R - 0.5);
+        if (ozd && doR - od > 4) listwa(m, a + PI / ileSrub, od, doR, 8, 0, () => e.dk8_zeb_szer, (s) => k.czolo(od + (doR - od) * s) - 2, (s) => k.czolo(od + (doR - od) * s) + p.dk8_zeb_wys);
       }
-    } else {   // turbofan: tarcza, lopatki i srodkowa kopulka
-      plyta();
-      const n = Math.max(3, ile || 14), r0 = R * 0.42, r1 = R * 0.96, skret = p.dekielek_skret * PI / 180;
-      for (let i = 0; i < n; ++i) listwa(m, 2 * PI * i / n, r0, r1, 12, skret,
-        (s) => 2 * PI * (r0 + (r1 - r0) * s) / n * 0.5, () => zp - 0.5, (s) => zp + wys * (1 - 0.65 * s));
-      if (ozd) wieniec(m, kolo(0, 0, R, 0, ns), kolo(0, 0, R * 0.93, 0, ns), zp - 0.5, zp + Math.max(2, wys * 0.3));
-      korpus(m, ns, 0, () => R * 0.46, o(zp - 0.5, zp + wys, p.dekielek_zbiez));
+      return nakretka;
     }
-  }
-  // Maly walec poza srodkiem kola (leb zawleczki).
-  function bryla2(m, x, y, r, z0, z1, ns) {
-    const q = kolo(x, y, r, 0, ns), a = naZ(m, q, z0), b = naZ(m, q, z1);
-    wachlarz(m, a.slice().reverse()); sciana(m, a, b); wachlarz(m, b);
-  }
-  // Dekielek na otworze srodkowym: 1 = okragly z wglebieniem, 2 = kolnierz z szesciokatna nakretka; te dwa nigdy nie wchodza na gniazda srub.
-  // 3 / 4 = centralna nakretka motylkowa z 3 albo 2 skrzydelkami; moze zaslonic cala piaste razem ze srubami.
-  function buildDekielek(m, p, segm) {
-    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = typ > 2 ? Rin - 1 : rb - cr - 1;
-    if (typ > 4) { dekielekNowy(m, p, segm); return; }
-    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : rb0 + 4)), wys = Math.max(1, p.dekielek_wys);
-    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3, ns = Math.max(24, Math.min(96, segm));
-    if (typ > 2) {
-      const z1 = zr + wys * 0.25, z2 = zr + Math.max(3, wys), c = Math.min(3, (z2 - z1) * 0.3);
-      bryla(m, [[R, z0], [R, z1 - 1], [R - 1, z1], [R * 0.62, z1 + (z2 - z1) * 0.35], [R * 0.5, z2 - c], [R * 0.5 - c, z2]], z2 - c * 0.5, ns, 0);
-      skrzydelka(m, typ === 3 ? 3 : 2, R * 0.2, R * 1.32, z1 + (z2 - z1) * 0.1, z2 - c * 0.6, R * 0.8, R * 0.5);
-      return;
-    }
-    if (typ === 2) {
-      const k = Math.min(3, wys * 0.4), z1 = zr + k, z2 = Math.max(z1 + 1, zr + wys), rn = R * 0.78, c = Math.min(2.5, (z2 - z1) * 0.4);
-      bryla(m, [[R, z0], [R, z1 - k * 0.4], [R - k * 0.4, z1]], z1, ns, 0);
-      bryla(m, [[rn, z1 - 0.5], [rn, z2 - c], [rn - c, z2], [rn * 0.55, z2], [rn * 0.5, z2 - c]], z2 - c, 6, PI / 6);
-      return;
-    }
-    const z1 = zr + wys, c = Math.min(2.5, wys * 0.4);
-    bryla(m, [[R, z0], [R, z1 - c], [R - c, z1], [R * 0.84, z1], [R * 0.8, z1 - c], [R * 0.5, z1 - c * 0.55]], z1 - c * 0.4, ns, 0);
+    plyta();   // turbofan: tarcza, lopatki i srodkowa kopulka
+    const n = Math.max(3, Math.min(60, e.dk9_ile)), r1 = Math.min(e.dk9_do_sr / 2, R), r0 = Math.max(1, Math.min(e.dk9_od_sr / 2, r1 - 3)), skret = p.dekielek_skret * PI / 180;
+    const konc = Math.min(e.dk9_wys_konc, wys * 2);
+    for (let i = 0; i < n; ++i) listwa(m, 2 * PI * i / n, r0, r1, 12, skret,
+      (s) => Math.max(0.4, e.dk9_szer * (r0 + (r1 - r0) * s) / r1), () => zp - 0.5, (s) => zp + wys + (konc - wys) * s);
+    if (ozd) wieniec(m, kolo(0, 0, R, 0, ns), kolo(0, 0, R - Math.min(e.dk9_obw, R * 0.4), 0, ns), zp - 0.5, zp + e.dk9_obw_wys);
+    const nakretka = m.f.length;
+    korpus(m, ns, 0, () => Math.min(e.dk9_kop_sr / 2, R), o(zp - 0.5, zp + wys, p.dekielek_zbiez));
+    return nakretka;
   }
   // Skrzydelka nakretki motylkowej: n lap od promienia r0 do r1, zwezanych od w0 do w1, z zaokraglonym koncem lekko podniesionym do przodu.
   function skrzydelka(m, n, r0, r1, z0, z1, w0, w1) {
@@ -1706,7 +1840,7 @@
     if (!p._rc) {
       const front = jestPierscien ? zb : p.prety ? Z1 + (nowe ? g.h1 : p.pret_gleb) / 2 : ET + p.tarcza_z + p.tarcza_grub / 2 + wt.C;
       if (p.stopnie > 0) buildRant(P.extra, p, H, GR, front - 1, hw, segm);
-      if (p.dekielek > 0) buildDekielek(P.extra, p, segm);
+      if (p.dekielek > 0) P.dk = buildDekielek(P.extra, p, segm);
       if (p.beadlock) P.srubyBead = buildBeadlock(P.extra, P.bolts, p, H, GR, p._hex ? hw - 7.4 : hw, P.RF, segm);   // rant auta wystaje 7,4 mm za hw, rant RC konczy sie na hw
     }
 
@@ -1905,5 +2039,14 @@
     return buf;
   }
 
-  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl };
+  // Binarny STL samego dekielka (do druku 3D), w mm. null, gdy felga nie ma dekielka.
+  function exportStlDekielek(P, scale) {
+    if (!P.dk) return null;
+    const pusta = new Mesh(false), czesci = {};
+    for (const [k] of PART_NAMES) czesci[k] = pusta;
+    czesci.extra = { p: P.extra.p, f: P.extra.f.slice(P.dk.od, P.dk.koniec) };
+    return exportStl(czesci, scale === undefined ? 1 : scale);
+  }
+
+  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl, exportStlDekielek, wymiaryDekielka };
 })(typeof window !== 'undefined' ? window : globalThis);

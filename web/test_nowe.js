@@ -135,6 +135,25 @@ for (let k = 0; k < 10; ++k) t('Y skrecone, ksztalt otworu ' + k, { ...Y, skret:
   t('szesciokat: rozmiar nakretki dziala', DK(5), () => obj(DK(5, { dekielek_nakr: 90 })) > obj(DK(5, { dekielek_nakr: 40 })) + 1000);
   t('turbofan: skret zmienia ksztalt', DK(9), () => Math.abs(rmax(W.build(Object.assign(W.defaults(), DK(9)))) - rmax(W.build(Object.assign(W.defaults(), DK(9))))) === 0 && JSON.stringify(W.build(Object.assign(W.defaults(), DK(9, { dekielek_skret: 60 }))).extra.p) !== JSON.stringify(W.build(Object.assign(W.defaults(), DK(9, { dekielek_skret: -60 }))).extra.p));
 }
+// ---- suwaki dekielkow: kazdy zmienia ksztalt i na obu koncach zakresu nie psuje siatki; liczba elementow dziala od 3 ----
+{
+  if (!globalThis.FELGI_PARAMS) require(__dirname + '/params.js');
+  const grupa = globalThis.FELGI_PARAMS.GROUPS.find((g) => g.id === 'dekielek').items;
+  const ksztalt = (o) => JSON.stringify(W.build(Object.assign(W.defaults(), o)).extra.p);
+  const dodatki = (k) => (k.startsWith('dk7_pas_') ? { dk7_pasy: 3 } : k.startsWith('dk5_sruby_') ? { dk5_sruby: 12 } : k === 'dk5_gwint' ? { dk5_srodek: 1 } : k === 'dk5_plak_wys' ? { dk5_srodek: 2 } : {});
+  for (const it of grupa.filter((i) => /^dk\d_/.test(i.k))) {
+    const typy = it.k.startsWith('dk3') ? [3, 4] : [+it.k[2]];
+    const [mn, mx] = it.t === 'bool' ? [false, true] : it.t === 'sel' ? [0, it.o.length - 1] : it.r;
+    for (const d of typy) {
+      const o = { dekielek: d, dekielek_wys: 18, ...dodatki(it.k), ...(it.k === 'dk5_przes' ? { dk5_rzedy: 2 } : {}) };
+      t('suwak ' + it.k + ' zmienia dekielek ' + d, o, () => ksztalt({ ...o, [it.k]: mx }) !== ksztalt({ ...o, [it.k]: mn }));
+      for (const skraj of [mn, mx]) t('suwak ' + it.k + ' = ' + skraj + ', dekielek ' + d, { ...o, [it.k]: skraj }, (P) => vol(P.extra) > 0);
+    }
+  }
+  for (const n of [3, 5, 8, 13, 48, 72]) t('plaster: ' + n + ' komorek to inny ksztalt niz ' + (n + 1), { dekielek: 5, dekielek_wys: 18, dk5_ile: n }, () => ksztalt({ dekielek: 5, dk5_ile: n }) !== ksztalt({ dekielek: 5, dk5_ile: n === 72 ? 71 : n + 1 }));
+  t('auto pokazuje srednice nakretki w mm', { dekielek: 5 }, () => { const e = W.wymiaryDekielka(Object.assign(W.defaults(), { dekielek: 5 })).e; return e.dk5_nakr_sr > 40 && e.dk5_nakr_sr < e.dekielek_sr && e.dk5_ile === 20; });
+  t('eksport samego dekielka', { dekielek: 5 }, (P) => { const b = W.exportStlDekielek(P, 1); return b && b.byteLength === 84 + 50 * (P.dk.koniec - P.dk.od) / 3; });
+}
 // ---- rant, dekielek, beadlock ----
 const B = { ...S, pret_d1: 0, szerokosc_j: 11 };
 t('bez dodatkow czesc extra jest pusta', B, (P) => P.extra.f.length === 0);

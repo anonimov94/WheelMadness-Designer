@@ -86,6 +86,18 @@ code{font:600 .9em var(--mono);overflow-wrap:anywhere}
 @media(max-width:860px){.uklad{grid-template-columns:minmax(0,1fr)}#spis{position:static;max-height:none;padding:22px 0 0}#spis a{min-height:44px;display:flex;align-items:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* Dekielek w kreatorze: style z miniaturami, przyciski, kolory, wartosci automatyczne. */
+.dk-przyciski { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.dk-przyciski button[aria-pressed="true"] { background: #17181c; color: #fff; }
+.dk-style { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.dk-style button { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 10px; font-size: 11px; line-height: 1.2; height: auto; }
+.dk-style img { width: 64px; height: 64px; min-height: 64px; }
+.dk-kolory { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; font-size: 12px; }
+.dk-kolory select { width: 100%; }
+.row .dk-auto { font-size: 11px; line-height: 1.4; padding: 0 8px; margin-left: 8px; height: auto; min-height: 0; vertical-align: 1px; }
+.row.auto .dk-auto { opacity: .35; pointer-events: none; }
+.row.auto input[type=number] { color: #6b7080; font-style: italic; }
+
 </style>
 <style>
 html,body{height:100%}
@@ -1323,7 +1335,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       srodek_wsun: 0, concave_ksz: 1.5, tarcza_concave: 0, faldy: 0, faldy_wys: 8, faldy_szer: 12, faldy_szer2: 50, faldy_kat0: 0,
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
-      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
+      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
       tarcza: false, tarcza_grub: 8, tarcza_z: 8, tarcza_r0: 75, tarcza_d1: 0,
       ...cutDefaults('wa', { on: false, ksztalt: 0, a: 50, b: 30, liczba: 10, r: 150 }),
       ...cutDefaults('wb', { on: false, ksztalt: 0, a: 16, b: 16, liczba: 20, r: 190 }),
@@ -2441,7 +2453,53 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     revolve(m, zew.concat(wew.reverse()), segm);
     return true;
   }
-  // ---- dekielki 5-9: 5 szesciokat RS, 6 centerlock, 7 wysoki JDM, 8 plaski na sruby, 9 turbofan --------------------
+  // ---- dekielki: wymiary ------------------------------------------------------------------------------------
+  // Wszystkie wymiary w mm (srednice jako srednice). 0 w ustawieniach = "auto": wartosc z proporcji dekielka.
+  // Zwraca wartosci, ktorych uzyje generator; kreator pokazuje je przy suwakach ustawionych na auto.
+  function wymiaryDekielka(p) {
+    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0;
+    const max = typ > 2 ? Rin - 1 : rb - cr - 1, dom = typ <= 4 ? rb0 + 4 : typ === 7 ? Math.max(rb0 + 8, rb - cr * 0.5) : max;
+    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : dom)), wys = Math.max(1, p.dekielek_wys);
+    const e = { dekielek_sr: 2 * R };
+    const a = (k, v) => { e[k] = p[k] > 0 ? p[k] : v; return e[k]; };
+    const nakr = 2 * R * Math.max(30, Math.min(100, p.dekielek_nakr)) / 100;
+    if (typ === 1) {
+      const g = a('dk1_wgl', Math.min(2.5, wys * 0.4));
+      a('dk1_obw_sr', 1.68 * R); a('dk1_guz_sr', R); a('dk1_guz_wys', 0.15 * g);
+    } else if (typ === 2) {
+      const sr = a('dk2_sr', 1.56 * R), k = Math.min(p.dk2_kryza, wys * 0.4), c = Math.max(0.2, Math.min(p.dk2_faza, (Math.max(1, wys - k)) * 0.4, sr * 0.15));
+      a('dk2_otw_sr', 0.55 * sr); a('dk2_wgl', c);
+    } else if (typ === 3 || typ === 4) {
+      a('dk3_ile', typ === 3 ? 3 : 2); a('dk3_rozp', 2.64 * R); a('dk3_szer', 0.8 * R); a('dk3_koniec', 0.5 * R);
+      a('dk3_nasada_sr', 0.4 * R); a('dk3_korpus_sr', 1.24 * R); a('dk3_czub_sr', R);
+    } else if (typ === 5) {
+      const n = Math.max(3, Math.min(72, a('dk5_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 20) | 0));
+      e.dk5_ile = n;
+      const D = a('dk5_gleb', Math.max(1.2, R * 0.055)), kol = a('dk5_kol_sr', 1.43 * R);
+      const od = a('dk5_od_sr', kol + 0.034 * R), ddo = a('dk5_do_sr', 1.9 * R), pitch = (od + ddo) / 2 * PI / n;
+      a('dk5_zebro', Math.max(0.4, Math.min(0.03 * R, pitch * 0.2))); a('dk5_sciana', 0.05 * R); a('dk5_zaokr_kom', 0.013 * R);
+      a('dk5_rowek', 0.4 * D); a('dk5_walek', 1.05 * D); a('dk5_fala_gl', 0.038 * R); a('dk5_fala_ile', n);
+      const nsr = a('dk5_nakr_sr', nakr);
+      a('dk5_pier', 0.09 * nsr); a('dk5_kryzka', 1.2); a('dk5_plak_wys', Math.max(1, p.dekielek_logo * 0.08));
+      a('dk5_sruby_sr', kol - 0.14 * R); a('dk5_sruby_m', Math.max(2.5, 0.07 * R));
+    } else if (typ === 6) {
+      const n = Math.max(3, a('dk6_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 8) | 0), sr = a('dk6_sr', nakr);
+      e.dk6_ile = n;
+      a('dk6_gleb', 0.065 * sr); a('dk6_szer', 0.36 * PI * sr / n); a('dk6_pin', 2 * Math.max(1.5, 0.035 * sr));
+    } else if (typ === 7) {
+      a('dk7_sr', 1.72 * R);
+    } else if (typ === 8) {
+      a('dk8_ile', p.dekielek_ile > 0 ? Math.max(3, p.dekielek_ile) : 8); a('dk8_rs_sr', 1.52 * R);
+      const M = a('dk8_m', Math.max(3, Math.min(8, R * 0.09)));
+      a('dk8_zeb_szer', 0.9 * M); a('dk8_zeb_do_sr', 1.8 * R);
+    } else if (typ === 9) {
+      const n = Math.max(3, a('dk9_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 14) | 0), r1 = a('dk9_do_sr', 1.92 * R) / 2;
+      e.dk9_ile = n;
+      a('dk9_od_sr', 0.84 * R); a('dk9_szer', PI * r1 / n); a('dk9_wys_konc', 0.35 * wys); a('dk9_obw', 0.07 * R); a('dk9_obw_wys', Math.max(2, 0.3 * wys)); a('dk9_kop_sr', 0.92 * R);
+    }
+    return { typ, R, rb0, wys, zfront, e };
+  }
+  // ---- dekielki: narzedzia ----------------------------------------------------------------------------------
   // Promien wielokata foremnego o zaokraglonych rogach w kierunku th (rog na kacie 0, R = promien ostrego rogu, rc = promien rogu).
   function rogi(R, n, rc) {
     const h = PI / n, ap = R * Math.cos(h), c = Math.max(0, Math.min(rc, ap * 0.9)), d = (ap - c) / Math.cos(h), ft = Math.atan2(c * Math.sin(h), d + c * Math.cos(h));
@@ -2488,156 +2546,244 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     for (let j = 0; j < k; ++j) sciana(m, ring[j], ring[j + 1]);
     wachlarz(m, ring[0].slice().reverse()); wachlarz(m, ring[k]);
   }
-  // Dekielek 5 w proporcjach klasycznego wienca z nakretka (promien R = 1):
-  // Glebokosc wielokata wypuklego w punkcie (u, v): > 0 w srodku. Wierzcholki przeciwnie do ruchu wskazowek.
-  function wewnatrz(w, u, v) {
-    let suma = 0;
+  // Maly walec poza srodkiem kola (leb zawleczki).
+  function bryla2(m, x, y, r, z0, z1, ns) {
+    const q = kolo(x, y, r, 0, ns), a = naZ(m, q, z0), b = naZ(m, q, z1);
+    wachlarz(m, a.slice().reverse()); sciana(m, a, b); wachlarz(m, b);
+  }
+  // ---- dekielek 5: wieniec z komorek i nakretka --------------------------------------------------------------
+  // Glebokosc wielokata wypuklego (wierzcholki przeciwnie do ruchu wskazowek) w punkcie (u, v): > 0 w srodku.
+  // Miekkie minimum o promieniu k zaokragla narozniki.
+  function wewnatrz(w, u, v, k) {
+    const d = []; let mn = 1e9;
     for (let i = 0; i < w.length; ++i) {
       const a = w[i], b = w[(i + 1) % w.length], x = b[0] - a[0], y = b[1] - a[1];
-      suma += Math.exp(-(x * (v - a[1]) - y * (u - a[0])) / Math.sqrt(x * x + y * y) / 0.013);   // miekkie minimum: zaokraglone narozniki
+      const q = (x * (v - a[1]) - y * (u - a[0])) / Math.max(Math.sqrt(x * x + y * y), 1e-6);
+      d.push(q); mn = Math.min(mn, q);
     }
-    return -0.013 * Math.log(suma);
+    let suma = 0;
+    for (const q of d) suma += Math.exp(-(q - mn) / k);
+    return mn - k * Math.log(suma);
   }
   const gladko = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  // Wieniec: jedna rzezbiona powierzchnia. n pieciokatnych komorek szpicem na zewnatrz, miedzy nimi przy brzegu drugi, uciety rzad,
-  // falowana krawedz, a w srodku gladki kolnierz z walkiem, w ktorym siedzi nakretka. z0 = spod, top = grzbiety zeber, D = glebokosc rzezby.
-  function wieniecRS(m, R, z0, top, D, n, wzor) {
-    const S = 2 * PI / n, k = 20 / n, NA = n * 40, NR = 72, r0 = 0.56;
-    const piec = [[0, 0.95], [-0.125 * k, 0.882], [-0.09 * k, 0.732], [0.09 * k, 0.732], [0.125 * k, 0.882]];
-    const brzeg = [[0, 0.907], [0.056 * k, 0.95], [0.09 * k, 1.06], [-0.09 * k, 1.06], [-0.056 * k, 0.95]];
-    const wys = (r, th) => {   // r w jednostkach promienia
-      if (r < 0.715) {   // kolnierz: dno, walek, przejscie do zeber
-        const walek = gladko(0.64, 0.675, r) * (1 - gladko(0.695, 0.715, r));
-        return top - D * 0.8 + D * 0.8 * gladko(0.7, 0.715, r) + D * 1.05 * walek;
+  // Obrys komorki: rzad od promienia a do b, polowa szerokosci na promieniu x to hw(x). Ksztalty: 0 pieciokat, 1 szesciokat,
+  // 3 romb, 4 czworokat, 5 lza, 6 szczelina (2 = kolo, liczone osobno).
+  function komorka(ksztalt, a, b, hw) {
+    const h = b - a, c = (a + b) / 2;
+    if (ksztalt === 1) { const g = b - 0.25 * h, d = a + 0.25 * h; return [[0, b], [-hw(g), g], [-hw(d), d], [0, a], [hw(d), d], [hw(g), g]]; }
+    if (ksztalt === 3) return [[0, b], [-hw(c), c], [0, a], [hw(c), c]];
+    if (ksztalt === 4) return [[hw(b), b], [-hw(b), b], [-hw(a), a], [hw(a), a]];
+    if (ksztalt === 5) { const g = b - 0.3 * h; return [[0, a], [hw(g), g], [0.6 * hw(b), b], [-0.6 * hw(b), b], [-hw(g), g]]; }
+    if (ksztalt === 6) { const w = 0.35 * hw(a); return [[w, b], [-w, b], [-w, a], [w, a]]; }
+    const g = b - 0.31 * h;
+    return [[0, b], [-hw(g), g], [-hw(a), a], [hw(a), a], [hw(g), g]];
+  }
+  // Wieniec: jedna rzezbiona powierzchnia. z0 = spod, top = grzbiety zeber.
+  function wieniecKomorki(m, p, R, z0, top, e) {
+    const n = e.dk5_ile, S = 2 * PI / n, tg = Math.tan(S / 2), D = Math.min(e.dk5_gleb, R * 0.25), rows = Math.max(1, Math.min(4, p.dk5_rzedy | 0));
+    const rk = Math.max(0.3 * R, Math.min(0.85 * R, e.dk5_kol_sr / 2));
+    const fala = p.dk5_fala ? Math.min(e.dk5_fala_gl, 0.15 * R) : 0, fn = Math.max(3, e.dk5_fala_ile | 0);
+    const rdo = Math.max(rk + 2.5, Math.min(R - 0.5, e.dk5_do_sr / 2)), rod = Math.max(rk + 0.3, Math.min(rdo - 2, e.dk5_od_sr / 2));
+    const zebro = e.dk5_zebro, sc = Math.max(0.3, e.dk5_sciana), k = Math.max(0.05, e.dk5_zaokr_kom), rowek = Math.min(e.dk5_rowek, D);
+    const h = (rdo - rod) / rows, obr = p.dk5_obrot_kom * PI / 180, ksztalt = p.dk5_ksztalt | 0;
+    const rzedy = [];
+    for (let j = 0; j < rows; ++j) {
+      const a = rod + j * h + (j ? zebro / 2 : 0), b = rod + (j + 1) * h - (j < rows - 1 ? zebro / 2 : 0), c = (a + b) / 2;
+      const hw = (x) => x * tg - zebro / 2;
+      if (hw(a) < 0.15 || b - a < 0.4) continue;
+      rzedy.push({ c, off: p.dk5_przes && j % 2 ? S / 2 : 0, w: ksztalt === 2 ? null : komorka(ksztalt, a, b, hw), r: Math.min((b - a) / 2, hw(c)) });
+    }
+    const P = (x) => x * tg;
+    const brzeg = [[0, rdo - 0.043 * R], [0.4 * P(rdo), rdo], [0.62 * P(rdo + 0.11 * R), rdo + 0.11 * R], [-0.62 * P(rdo + 0.11 * R), rdo + 0.11 * R], [-0.4 * P(rdo), rdo]];
+    const wys = (r, th) => {
+      if (r < rk) {   // kolnierz: dno, walek, przejscie do zeber
+        const walek = gladko(rk - 0.075 * R, rk - 0.04 * R, r) * (1 - gladko(rk - 0.02 * R, rk, r));
+        return top - 0.8 * D + 0.8 * D * gladko(rk - 0.015 * R, rk, r) + e.dk5_walek * walek;
       }
-      if (!wzor) return top;
-      let f = th - S * Math.floor(th / S + 0.5);
-      let d = wewnatrz(piec, r * Math.sin(f), r * Math.cos(f));
-      f = th - S * (Math.floor(th / S) + 0.5);
-      d = Math.max(d, wewnatrz(brzeg, r * Math.sin(f), r * Math.cos(f)));
-      if (d >= 0) return top - D * gladko(-0.012, 0.038, d);
-      return top - D * 0.4 * gladko(0.008, 0.02, -d);
+      if (!p.dekielek_ozdoba) return top;
+      let d = -1e9;
+      for (const q of rzedy) {
+        const f = th - q.off - S * Math.floor((th - q.off) / S + 0.5);
+        let u = r * Math.sin(f), v = r * Math.cos(f);
+        if (obr !== 0) { const C = Math.cos(obr), Sn = Math.sin(obr), x = u, y = v - q.c; u = x * C + y * Sn; v = q.c - x * Sn + y * C; }
+        d = Math.max(d, q.w ? wewnatrz(q.w, u, v, k) : q.r - Math.sqrt(u * u + (v - q.c) * (v - q.c)));
+      }
+      if (p.dk5_rzad) {
+        const f = th - S * (Math.floor(th / S) + 0.5);
+        d = Math.max(d, wewnatrz(brzeg, r * Math.sin(f), r * Math.cos(f), k));
+      }
+      if (d >= 0) return top - D * gladko(-0.24 * sc, 0.76 * sc, d);
+      return top - rowek * gladko(0.16 * sc, 0.4 * sc, -d);
     };
+    const gest = p.dk5_jakosc === 0 ? 0.65 : p.dk5_jakosc === 2 ? 1.3 : 1;
+    const NA = n * Math.max(6, Math.ceil(Math.max(480, Math.min(1200, n * 40)) * gest / n)), NR = Math.round(Math.max(60, Math.min(130, 46 + 26 * rows)) * gest);
+    const r0 = Math.max(0.15 * R, rk - 0.155 * R), rmax = (th) => R - fala * (1 - Math.abs(Math.cos(th * fn / 2 + PI / 4)));
     const ring = [], zs = [];
     for (let j = 0; j <= NR; ++j) {
       const q = [], qz = [];
       for (let i = 0; i < NA; ++i) {
-        const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)), r = r0 + (rmax - r0) * j / NR;
+        const th = 2 * PI * i / NA, r = r0 + (rmax(th) - r0) * j / NR;
         const z = j === NR ? top - D * 0.9 : wys(r, th);
-        q.push(m.v(R * r * Math.cos(th), R * r * Math.sin(th), z)); qz.push(z);
+        q.push(m.v(r * Math.cos(th), r * Math.sin(th), z)); qz.push(z);
       }
       ring.push(q); zs.push(qz);
     }
     const c = m.v(0, 0, top - D * 0.8);
     for (let i = 0; i < NA; ++i) m.tri(c, ring[0][i], ring[0][(i + 1) % NA]);
     for (let j = 0; j < NR; ++j) for (let i = 0; i < NA; ++i) {   // przekatna wzdluz zebra, bez schodkow
-      const k = (i + 1) % NA, a = ring[j][i], b = ring[j + 1][i], c2 = ring[j + 1][k], d = ring[j][k];
-      if (Math.abs(zs[j][i] - zs[j + 1][k]) <= Math.abs(zs[j + 1][i] - zs[j][k]) + 1e-9) { m.tri(a, b, c2); m.tri(a, c2, d); }
+      const l = (i + 1) % NA, a = ring[j][i], b = ring[j + 1][i], c2 = ring[j + 1][l], d = ring[j][l];
+      if (Math.abs(zs[j][i] - zs[j + 1][l]) <= Math.abs(zs[j + 1][i] - zs[j][l]) + 1e-9) { m.tri(a, b, c2); m.tri(a, c2, d); }
       else { m.tri(a, b, d); m.tri(b, c2, d); }
     }
     const spod = [];
-    for (let i = 0; i < NA; ++i) { const th = 2 * PI * i / NA, rmax = 0.962 + 0.038 * Math.abs(Math.cos(th * n / 2 + PI / 4)); spod.push(m.v(R * rmax * Math.cos(th), R * rmax * Math.sin(th), z0)); }
+    for (let i = 0; i < NA; ++i) { const th = 2 * PI * i / NA, r = rmax(th); spod.push(m.v(r * Math.cos(th), r * Math.sin(th), z0)); }
     sciana(m, ring[NR], spod);
     const o = m.v(0, 0, z0);
     for (let i = 0; i < NA; ++i) m.tri(o, spod[(i + 1) % NA], spod[i]);
+    // wysokosc powierzchni (dla srub)
+    return (r, th) => wys(r, th);
   }
-  // Nakretka szesciokatna: rogi na boki, faza mocniejsza na rogach, czolo, kolnierzyk i gniazdo na logo.
-  function nakretkaRS(m, Rn, z0, h0, o) {
-    const N = 96, f = rogi(Rn, 6, o.zaokr), th = [], r = [];
+  // Nakretka: obrys wielokata, faza mocniejsza na rogach, czolo z kolnierzykiem, srodek: 0 gniazdo na logo, 1 otwor z gwintem, 2 plakietka.
+  function nakretkaKomorki(m, p, z0, h0, e) {
+    const boki = Math.max(3, Math.min(16, p.dk5_boki | 0)), N = boki * Math.max(8, Math.ceil(96 / boki)), Rn = e.dk5_nakr_sr / 2;
+    const f = rogi(Rn, boki, p.dekielek_zaokr), th = [], r = [], kat = p.dk5_nakr_obrot * PI / 180;
     let ap = 1e9;
-    for (let i = 0; i < N; ++i) { th.push(2 * PI * i / N); r.push(f(th[i])); ap = Math.min(ap, r[i]); }
-    const s = 1 - o.zbiez / 100, h = Math.max(h0, z0 + 3), faza = Math.max(0.4, Math.min(o.faza, ap * s * 0.25, (h - z0 - 1) * 0.8));
-    const rc = ap * s - faza * 0.4, wyp = Math.max(o.wyp, -(h - z0 - 2)), zt = h + wyp;
-    const ri = Math.max(0.5, Math.min(Math.max(o.logo / 2, ap * 0.2), rc * 0.82)), rk = ri + (rc - ri) * 0.3, lip = Math.min(1.2, (rk - ri) * 0.5);
+    for (let i = 0; i < N; ++i) { const a = 2 * PI * i / N; th.push(a + kat); r.push(f(a)); ap = Math.min(ap, r[i]); }
+    const s = 1 - p.dekielek_zbiez / 100, h = Math.max(h0, z0 + 3), faza = Math.max(0.4, Math.min(p.dekielek_faza, ap * s * 0.25, (h - z0 - 1) * 0.8));
+    const rc = ap * s - faza * 0.4, wyp = Math.max(p.dekielek_wypuk, -(h - z0 - 2)), zt = h + wyp;
+    const srodek = p.dk5_srodek | 0;
+    const ri = Math.max(0.5, Math.min(Math.max(p.dekielek_logo / 2, ap * 0.2), rc * 0.82));
+    const rk = ri + Math.max(0.4, Math.min(e.dk5_pier, (rc - ri) * 0.9)), lip = Math.max(0.2, Math.min(e.dk5_kryzka, (rk - ri) * 0.5));
     const pierscien = (rr, z) => { const q = []; for (let i = 0; i < N; ++i) q.push(m.v(rr(i) * Math.cos(th[i]), rr(i) * Math.sin(th[i]), z(i))); return q; };
     let prev = pierscien((i) => r[i], () => z0); wachlarz(m, prev);
     const dalej = (q) => { sciana(m, prev, q); prev = q; };
+    const kolem = (rr, z) => dalej(pierscien(() => rr, () => z));
     const bok = (i) => Math.max(z0 + 0.5, h - Math.max(faza * 0.3, (r[i] * s - rc) * 0.75));
     dalej(pierscien((i) => r[i] * s, bok));
-    dalej(pierscien(() => rc, () => h));
-    for (let k = 1; k <= 5; ++k) { const u = k / 5, v = 1 - (1 - u) * (1 - u); dalej(pierscien(() => (1 - u) * rc + u * rk, () => h + wyp * v)); }
-    dalej(pierscien(() => rk - lip * 0.5, () => zt + lip));
-    dalej(pierscien(() => ri + lip * 0.3, () => zt + lip));
-    let dno = zt;
-    if (o.logo > 0) { dno = Math.max(z0 + 1, zt - o.logoGl); dalej(pierscien(() => ri, () => zt)); dalej(pierscien(() => ri, () => dno)); }
-    else dalej(pierscien(() => ri, () => zt));
-    const c = m.v(0, 0, dno);
+    kolem(rc, h);
+    for (let j = 1; j <= 5; ++j) { const u = j / 5, v = 1 - (1 - u) * (1 - u); kolem((1 - u) * rc + u * rk, h + wyp * v); }
+    kolem(rk - lip * 0.5, zt + lip);
+    kolem(ri + lip * 0.3, zt + lip);
+    let dno = zt, zc = zt;
+    if (srodek === 1) {   // otwor do samego spodu, na scianie zwoje gwintu
+      dno = z0 + 1; zc = dno;
+      kolem(ri, zt);
+      const zwoje = Math.max(0, Math.min(8, p.dk5_gwint | 0)), gl = zt - dno, rw = ri * 0.9;
+      for (let j = 0; j < zwoje; ++j) { const za = zt - gl * (j + 0.35) / (zwoje + 0.5), skok = gl / (zwoje + 0.5) * 0.3; kolem(ri, za + skok); kolem(rw, za); kolem(ri, za - skok); }
+      kolem(ri * 0.82, dno);
+    } else if (srodek === 2 && p.dekielek_logo > 0) {   // wypukla plakietka w plytkim rowku
+      const zp = Math.max(z0 + 1, zt - Math.min(p.dekielek_logo_gl, 1.5));
+      kolem(ri, zt); kolem(ri, zp); kolem(ri * 0.93, zp);
+      for (let j = 1; j <= 6; ++j) { const u = j / 6; kolem(ri * 0.93 * Math.cos(u * PI / 2 * 0.94), zp + e.dk5_plak_wys * Math.sin(u * PI / 2)); }
+      zc = zp + e.dk5_plak_wys * 1.02;
+    } else if (p.dekielek_logo > 0) { dno = Math.max(z0 + 1, zt - p.dekielek_logo_gl); zc = dno; kolem(ri, zt); kolem(ri, dno); }
+    else kolem(ri, zt);
+    const c = m.v(0, 0, zc);
     for (let i = 0; i < N; ++i) m.tri(c, prev[i], prev[(i + 1) % N]);
   }
-  function dekielekNowy(m, p, segm) {
-    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = Rin - 1;
-    const auto = typ === 7 ? Math.max(rb0 + 8, rb - cr * 0.5) : max;
-    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : auto)), wys = Math.max(1, p.dekielek_wys);
-    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3, zp = Math.max(zr, zfront(rb0)) + 2, ns = Math.max(48, Math.min(96, segm));
-    const ile = p.dekielek_ile | 0, ozd = !!p.dekielek_ozdoba;
-    const o = (z, h, zbiez) => ({ z0: z, h, zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: p.dekielek_logo, logoGl: p.dekielek_logo_gl });
+  // ---- dekielki: wszystkie typy ------------------------------------------------------------------------------
+  // Obrot calego dekielka i zapamietanie, ktore trojkaty do niego naleza (podglad w dwoch kolorach, eksport samego dekielka).
+  function buildDekielek(m, p, segm) {
+    const od = m.p.length, f0 = m.f.length, nakr = ksztaltDekielka(m, p, segm);
+    if (p.dekielek_obrot) {
+      const a = p.dekielek_obrot * PI / 180, c = Math.cos(a), s = Math.sin(a);
+      for (let i = od; i < m.p.length; ++i) { const q = m.p[i], x = q[0], y = q[1]; q[0] = x * c - y * s; q[1] = x * s + y * c; }
+    }
+    return { od: f0, nakr: nakr === undefined ? m.f.length : nakr, koniec: m.f.length };
+  }
+  // 1 okragly, 2 kolnierz z nakretka (nigdy nie wchodza na gniazda srub), 3 / 4 nakretka motylkowa, 5 komorki z nakretka,
+  // 6 centerlock, 7 wysoki walec, 8 plaski na sruby, 9 turbofan. Zwraca miejsce w m.f, od ktorego zaczyna sie nakretka / srodek.
+  function ksztaltDekielka(m, p, segm) {
+    const { typ, R, rb0, wys, zfront, e } = wymiaryDekielka(p);
+    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3;
+    if (typ <= 4) {
+      const ns = Math.max(24, Math.min(96, segm));
+      if (typ > 2) {
+        const z1 = zr + wys * 0.25, z2 = zr + Math.max(3, wys), c = Math.min(3, (z2 - z1) * 0.3);
+        const szyja = Math.min(e.dk3_korpus_sr / 2, R - 1.5), czub = Math.max(c + 0.5, Math.min(e.dk3_czub_sr / 2, szyja - 0.5));
+        bryla(m, [[R, z0], [R, z1 - 1], [R - 1, z1], [szyja, z1 + (z2 - z1) * 0.35], [czub, z2 - c], [czub - c, z2]], z2 - c * 0.5, ns, 0);
+        const skrz = m.f.length, r0 = e.dk3_nasada_sr / 2;
+        skrzydelka(m, Math.max(2, Math.min(8, e.dk3_ile | 0)), r0, Math.max(r0 + 2, e.dk3_rozp / 2), z1 + (z2 - z1) * 0.1, z2 - c * 0.6, e.dk3_szer, e.dk3_koniec);
+        return skrz;
+      }
+      if (typ === 2) {
+        const k = Math.min(p.dk2_kryza, wys * 0.4), z1 = zr + k, z2 = Math.max(z1 + 1, zr + wys), boki = Math.max(3, Math.min(16, p.dk2_boki | 0));
+        const rn = Math.min(e.dk2_sr / 2, R - 0.5), c = Math.max(0.2, Math.min(p.dk2_faza, (z2 - z1) * 0.4, rn * 0.3));
+        const ri = Math.max(1, Math.min(e.dk2_otw_sr / 2, rn - c - 0.5)), g = Math.min(e.dk2_wgl, z2 - z0 - 1);
+        bryla(m, [[R, z0], [R, z1 - k * 0.4], [R - k * 0.4, z1]], z1, ns, 0);
+        const nakretka = m.f.length;
+        bryla(m, [[rn, z1 - 0.5], [rn, z2 - c], [rn - c, z2], [ri, z2], [ri * (10 / 11), z2 - g]], z2 - g, boki, PI / boki);
+        return nakretka;
+      }
+      const z1 = zr + wys, c = Math.max(0.2, Math.min(p.dk1_faza, wys * 0.4)), g = Math.min(e.dk1_wgl, wys + 1.5);
+      const ro = Math.min(e.dk1_obw_sr / 2, R - c - 0.01 * R), rs = Math.max(0.5, Math.min(e.dk1_guz_sr / 2, ro - 0.06 * R));
+      bryla(m, [[R, z0], [R, z1 - c], [R - c, z1], [ro, z1], [ro - 0.04 * R, z1 - g], [rs, z1 - g * 0.55]], z1 - g * 0.55 + e.dk1_guz_wys, ns, 0);
+      return undefined;
+    }
+    const zp = Math.max(zr, zfront(rb0)) + 2, ns = Math.max(48, Math.min(96, segm)), ozd = !!p.dekielek_ozdoba;
+    const o = (z, h, zbiez, logo) => ({ z0: z, h, zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: logo === undefined ? p.dekielek_logo : logo, logoGl: p.dekielek_logo_gl });
     const plyta = () => bryla(m, [[R, z0], [R, zp - 1], [R - Math.min(1, R * 0.2), zp]], zp, ns, 0);
-    const Rn = R * Math.max(30, Math.min(100, p.dekielek_nakr)) / 100;
-    if (typ === 5) {   // wieniec z komorek i duza szesciokatna nakretka
-      const n = Math.max(8, Math.min(40, ile || 20)), D = Math.max(1.2, R * 0.055), top = zp + D;
-      wieniecRS(m, R, z0, top, D, n, ozd);
-      nakretkaRS(m, Rn, top - D * 1.6, top - D * 0.8 + wys, { zaokr: p.dekielek_zaokr, zbiez: p.dekielek_zbiez, faza: p.dekielek_faza, wyp: p.dekielek_wypuk, logo: p.dekielek_logo, logoGl: p.dekielek_logo_gl });
-    } else if (typ === 6) {   // jedna centralna nakretka z wycieciami
+    if (typ === 5) {
+      const D = Math.min(e.dk5_gleb, R * 0.25), top = zp + D, pow = wieniecKomorki(m, p, R, z0, top, e);
+      const sruby = Math.max(0, Math.min(72, p.dk5_sruby | 0)), nakretka = [];
+      if (sruby > 0) {
+        const M = e.dk5_sruby_m, rh = 0.75 * M, rs = Math.max(rh + 1, Math.min(R - rh - 0.5, e.dk5_sruby_sr / 2));
+        const ile = Math.min(sruby, Math.floor(PI / Math.asin(Math.min(1, (rh + 0.3) / rs))));
+        for (let i = 0; i < ile; ++i) {
+          const a = 2 * PI * (i + 0.5) / ile, z = Math.max(pow(rs, a), top - D);
+          imbus(m, rs * Math.cos(a), rs * Math.sin(a), a, M, 1, rh, z - 2, z + 0.55 * M, z + 0.16 * M, 16);
+        }
+      }
+      nakretka.push(m.f.length);
+      nakretkaKomorki(m, p, top - D * 1.6, top - D * 0.8 + wys, e);
+      return nakretka[0];
+    }
+    if (typ === 6) {
       plyta();
-      const n = Math.max(3, ile || 8), gl = Rn * 0.13, mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
+      const nakretka = m.f.length, n = e.dk6_ile, Rn = Math.min(e.dk6_sr / 2, R), gl = Math.min(e.dk6_gleb, Rn * 0.45);
+      const pol = Math.max(0.04, Math.min(0.45, e.dk6_szer / (2 * PI * Rn / n) / 2)), mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
       const k = korpus(m, n * 24, 0, (a) => {
         let x = a * n / (2 * PI); x -= Math.floor(x);
-        const w = Math.max(0, Math.min(1, (0.18 + mieka - Math.abs(x - 0.5)) / (2 * mieka)));
-        return Rn - gl * w;
+        return Rn - gl * Math.max(0, Math.min(1, (pol + mieka - Math.abs(x - 0.5)) / (2 * mieka)));
       }, o(zp - 0.5, zp + wys, 0));
       if (ozd) {   // zawleczka: leb i pret lezacy na czole
-        const rz = Math.max(1.5, Rn * 0.07), x0 = Math.max(k.ri + rz + 0.5, (k.ri + Rn - gl) / 2), z = k.czolo(x0);
-        bryla2(m, 0, x0, rz, z - 1, z + rz * 1.2, 16);
-        listwa(m, PI / 2, x0, Rn + rz, 8, 0, () => rz * 0.9, (s) => k.czolo(x0 + (Rn - x0) * s) - 1, (s) => k.czolo(x0 + (Rn - x0) * s) + rz * 0.8);
+        const rz = Math.max(0.8, e.dk6_pin / 2), kat = PI / 2 + p.dk6_pin_kat * PI / 180, x0 = Math.max(k.ri + rz + 0.5, (k.ri + Rn - gl) / 2), z = k.czolo(x0);
+        bryla2(m, x0 * Math.cos(kat), x0 * Math.sin(kat), rz, z - 1, z + rz * 1.2, 16);
+        listwa(m, kat, x0, Rn + rz, 8, 0, () => rz * 0.9, (s) => k.czolo(x0 + (Rn - x0) * s) - 1, (s) => k.czolo(x0 + (Rn - x0) * s) + rz * 0.8);
       }
-    } else if (typ === 7) {   // wysoki walec / stozek
+      return nakretka;
+    }
+    if (typ === 7) {
       plyta();
-      korpus(m, ns, 0, () => R * 0.86, o(zp - 0.5, zp + wys, p.dekielek_zbiez));
-    } else if (typ === 8) {   // plaski dekiel na sruby imbusowe
+      const nakretka = m.f.length, rw = Math.min(e.dk7_sr / 2, R), k = korpus(m, ns, 0, () => rw, o(zp - 0.5, zp + wys, p.dekielek_zbiez)), pion = wys - k.faza;
+      const pas = p.dk7_pas_grub, ile = Math.max(0, Math.min(p.dk7_pasy | 0, Math.floor(pion / (pas + 0.5))));
+      for (let i = 0; i < ile; ++i) {
+        const zz = zp + pion * (i + 1) / (ile + 1) - pas / 2;
+        wieniec(m, kolo(0, 0, rw + p.dk7_pas_wyst, 0, ns), kolo(0, 0, rw - 0.5, 0, ns), zz, zz + pas);
+      }
+      return nakretka;
+    }
+    if (typ === 8) {
       const k = korpus(m, ns, 0, () => R, o(z0, Math.max(z0 + 2, zr + wys), 0));
-      const n = Math.max(3, ile || 8), rs = R * 0.76, M = Math.max(3, Math.min(8, R * 0.09)), rh = 0.75 * M;
+      const nakretka = m.f.length, n = Math.max(3, Math.min(48, e.dk8_ile | 0)), M = e.dk8_m, rh = 0.75 * M, rs = Math.max(rh + 1, Math.min(R - rh - 0.5, e.dk8_rs_sr / 2));
       const ileSrub = Math.min(n, Math.floor(PI / Math.asin(Math.min(1, (rh + 0.5) / rs))));
       for (let i = 0; i < ileSrub; ++i) {
         const a = 2 * PI * i / ileSrub, z = k.czolo(rs);
         imbus(m, rs * Math.cos(a), rs * Math.sin(a), a, M, 1, rh, z - 2, z + 0.55 * M, z + 0.16 * M, 16);
-        const od = k.ri + 2, doR = R * 0.9;
-        if (ozd && doR - od > 4) listwa(m, a + PI / ileSrub, od, doR, 8, 0, () => M * 0.9, (s) => k.czolo(od + (doR - od) * s) - 2, (s) => k.czolo(od + (doR - od) * s) + 2);
+        const od = k.ri + 2, doR = Math.min(e.dk8_zeb_do_sr / 2, R - 0.5);
+        if (ozd && doR - od > 4) listwa(m, a + PI / ileSrub, od, doR, 8, 0, () => e.dk8_zeb_szer, (s) => k.czolo(od + (doR - od) * s) - 2, (s) => k.czolo(od + (doR - od) * s) + p.dk8_zeb_wys);
       }
-    } else {   // turbofan: tarcza, lopatki i srodkowa kopulka
-      plyta();
-      const n = Math.max(3, ile || 14), r0 = R * 0.42, r1 = R * 0.96, skret = p.dekielek_skret * PI / 180;
-      for (let i = 0; i < n; ++i) listwa(m, 2 * PI * i / n, r0, r1, 12, skret,
-        (s) => 2 * PI * (r0 + (r1 - r0) * s) / n * 0.5, () => zp - 0.5, (s) => zp + wys * (1 - 0.65 * s));
-      if (ozd) wieniec(m, kolo(0, 0, R, 0, ns), kolo(0, 0, R * 0.93, 0, ns), zp - 0.5, zp + Math.max(2, wys * 0.3));
-      korpus(m, ns, 0, () => R * 0.46, o(zp - 0.5, zp + wys, p.dekielek_zbiez));
+      return nakretka;
     }
-  }
-  // Maly walec poza srodkiem kola (leb zawleczki).
-  function bryla2(m, x, y, r, z0, z1, ns) {
-    const q = kolo(x, y, r, 0, ns), a = naZ(m, q, z0), b = naZ(m, q, z1);
-    wachlarz(m, a.slice().reverse()); sciana(m, a, b); wachlarz(m, b);
-  }
-  // Dekielek na otworze srodkowym: 1 = okragly z wglebieniem, 2 = kolnierz z szesciokatna nakretka; te dwa nigdy nie wchodza na gniazda srub.
-  // 3 / 4 = centralna nakretka motylkowa z 3 albo 2 skrzydelkami; moze zaslonic cala piaste razem ze srubami.
-  function buildDekielek(m, p, segm) {
-    const { cr, rb, rb0, Rin, zfront } = wymiaryPiasty(p), typ = p.dekielek | 0, max = typ > 2 ? Rin - 1 : rb - cr - 1;
-    if (typ > 4) { dekielekNowy(m, p, segm); return; }
-    const R = Math.max(rb0 + 1, Math.min(max, p.dekielek_sr > 0 ? p.dekielek_sr / 2 : rb0 + 4)), wys = Math.max(1, p.dekielek_wys);
-    const zr = zfront(R), z0 = Math.min(zfront(rb0), zr) - 3, ns = Math.max(24, Math.min(96, segm));
-    if (typ > 2) {
-      const z1 = zr + wys * 0.25, z2 = zr + Math.max(3, wys), c = Math.min(3, (z2 - z1) * 0.3);
-      bryla(m, [[R, z0], [R, z1 - 1], [R - 1, z1], [R * 0.62, z1 + (z2 - z1) * 0.35], [R * 0.5, z2 - c], [R * 0.5 - c, z2]], z2 - c * 0.5, ns, 0);
-      skrzydelka(m, typ === 3 ? 3 : 2, R * 0.2, R * 1.32, z1 + (z2 - z1) * 0.1, z2 - c * 0.6, R * 0.8, R * 0.5);
-      return;
-    }
-    if (typ === 2) {
-      const k = Math.min(3, wys * 0.4), z1 = zr + k, z2 = Math.max(z1 + 1, zr + wys), rn = R * 0.78, c = Math.min(2.5, (z2 - z1) * 0.4);
-      bryla(m, [[R, z0], [R, z1 - k * 0.4], [R - k * 0.4, z1]], z1, ns, 0);
-      bryla(m, [[rn, z1 - 0.5], [rn, z2 - c], [rn - c, z2], [rn * 0.55, z2], [rn * 0.5, z2 - c]], z2 - c, 6, PI / 6);
-      return;
-    }
-    const z1 = zr + wys, c = Math.min(2.5, wys * 0.4);
-    bryla(m, [[R, z0], [R, z1 - c], [R - c, z1], [R * 0.84, z1], [R * 0.8, z1 - c], [R * 0.5, z1 - c * 0.55]], z1 - c * 0.4, ns, 0);
+    plyta();   // turbofan: tarcza, lopatki i srodkowa kopulka
+    const n = Math.max(3, Math.min(60, e.dk9_ile)), r1 = Math.min(e.dk9_do_sr / 2, R), r0 = Math.max(1, Math.min(e.dk9_od_sr / 2, r1 - 3)), skret = p.dekielek_skret * PI / 180;
+    const konc = Math.min(e.dk9_wys_konc, wys * 2);
+    for (let i = 0; i < n; ++i) listwa(m, 2 * PI * i / n, r0, r1, 12, skret,
+      (s) => Math.max(0.4, e.dk9_szer * (r0 + (r1 - r0) * s) / r1), () => zp - 0.5, (s) => zp + wys + (konc - wys) * s);
+    if (ozd) wieniec(m, kolo(0, 0, R, 0, ns), kolo(0, 0, R - Math.min(e.dk9_obw, R * 0.4), 0, ns), zp - 0.5, zp + e.dk9_obw_wys);
+    const nakretka = m.f.length;
+    korpus(m, ns, 0, () => Math.min(e.dk9_kop_sr / 2, R), o(zp - 0.5, zp + wys, p.dekielek_zbiez));
+    return nakretka;
   }
   // Skrzydelka nakretki motylkowej: n lap od promienia r0 do r1, zwezanych od w0 do w1, z zaokraglonym koncem lekko podniesionym do przodu.
   function skrzydelka(m, n, r0, r1, z0, z1, w0, w1) {
@@ -3003,7 +3149,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     if (!p._rc) {
       const front = jestPierscien ? zb : p.prety ? Z1 + (nowe ? g.h1 : p.pret_gleb) / 2 : ET + p.tarcza_z + p.tarcza_grub / 2 + wt.C;
       if (p.stopnie > 0) buildRant(P.extra, p, H, GR, front - 1, hw, segm);
-      if (p.dekielek > 0) buildDekielek(P.extra, p, segm);
+      if (p.dekielek > 0) P.dk = buildDekielek(P.extra, p, segm);
       if (p.beadlock) P.srubyBead = buildBeadlock(P.extra, P.bolts, p, H, GR, p._hex ? hw - 7.4 : hw, P.RF, segm);   // rant auta wystaje 7,4 mm za hw, rant RC konczy sie na hw
     }
 
@@ -3202,7 +3348,16 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     return buf;
   }
 
-  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl };
+  // Binarny STL samego dekielka (do druku 3D), w mm. null, gdy felga nie ma dekielka.
+  function exportStlDekielek(P, scale) {
+    if (!P.dk) return null;
+    const pusta = new Mesh(false), czesci = {};
+    for (const [k] of PART_NAMES) czesci[k] = pusta;
+    czesci.extra = { p: P.extra.p, f: P.extra.f.slice(P.dk.od, P.dk.koniec) };
+    return exportStl(czesci, scale === undefined ? 1 : scale);
+  }
+
+  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl, exportStlDekielek, wymiaryDekielka };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -3338,19 +3493,6 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S('srub_kat0', 'Turn the lug nuts', 'Obrót śrub koła', 'Turns the hub with the lug holes, e.g. 36° puts 5 lug nuts between 5 spokes.', 'Obraca piastę z otworami na śruby, np. 36° ustawia 5 śrub między 5 ramionami.', '°', [-180, 180, 1, 0], auto),
       L('nakretki', 'Lug nuts on the wheel', 'Nakrętki koła', 'Puts nuts into the lug seats.', 'Wkłada nakrętki w gniazda śrub koła.', [['None', 'Brak'], ['Hex', 'Sześciokątne'], ['Rounded', 'Zaokrąglone']], auto),
       S('nakretki_wys', 'Lug nut height', 'Wysokość nakrętek', 'How far they stand out from the hub.', 'O ile wystają ponad piastę.', 'mm', [0, 60, 1, 0], (P) => auto(P) && P.nakretki > 0),
-      L('dekielek', 'Centre cap', 'Dekielek', 'Covers the centre hole. A large spinner nut also covers the lug nuts.', 'Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła.', [['None', 'Brak'], ['Round', 'Okrągły'], ['With a hex nut', 'Z nakrętką'], ['Spinner nut, 3 wings', 'Motylkowa, 3 skrzydełka'], ['Spinner nut, 2 wings', 'Motylkowa, 2 skrzydełka'], ['RS hex nut', 'Sześciokąt RS'], ['Centerlock', 'Centerlock'], ['Tall JDM cap', 'Wysoki JDM'], ['Flat bolted cap', 'Płaski na śruby'], ['Turbofan', 'Turbofan']], auto),
-      S('dekielek_sr', 'Cap diameter (0 = auto)', 'Średnica dekielka (0 = auto)', '', '', 'mm', [0, 250, 1, 0], (P) => auto(P) && P.dekielek > 0),
-      S('dekielek_wys', 'Cap height', 'Wysokość dekielka', '', '', 'mm', [1, 60, 1, 0], (P) => auto(P) && P.dekielek > 0),
-      S('dekielek_nakr', 'Nut size', 'Wielkość nakrętki', 'Share of the cap diameter.', 'Część średnicy dekielka.', '%', [30, 100, 1, 0], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6)),
-      S('dekielek_zaokr', 'Corner radius', 'Promień zaokrąglenia naroży', '', '', 'mm', [0, 30, 0.5, 1], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6)),
-      S('dekielek_wypuk', 'Face dome', 'Wyoblenie czoła', 'Positive: domed. Negative: dished.', 'Plus: wypukłe. Minus: wklęsłe.', 'mm', [-15, 30, 0.5, 1], (P) => auto(P) && P.dekielek > 4),
-      S('dekielek_faza', 'Edge chamfer', 'Faza na krawędzi', '', '', 'mm', [0, 15, 0.5, 1], (P) => auto(P) && P.dekielek > 4),
-      S('dekielek_zbiez', 'Taper', 'Zbieżność (stożek)', 'How much narrower the front is.', 'O ile węższy jest przód.', '%', [0, 40, 1, 0], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 7 || P.dekielek === 9)),
-      S('dekielek_logo', 'Logo socket diameter (0 = none)', 'Średnica gniazda na logo (0 = brak)', '', '', 'mm', [0, 150, 1, 0], (P) => auto(P) && P.dekielek > 4),
-      S('dekielek_logo_gl', 'Logo socket depth', 'Głębokość gniazda na logo', '', '', 'mm', [0.5, 12, 0.5, 1], (P) => auto(P) && P.dekielek > 4 && P.dekielek_logo > 0),
-      S('dekielek_ile', 'Cells / notches / bolts / blades (0 = auto)', 'Komórki / wycięcia / śruby / łopatki (0 = auto)', '', '', '', [0, 40, 1, 0], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6 || P.dekielek === 8 || P.dekielek === 9)),
-      B('dekielek_ozdoba', 'Details: lattice / pin / ribs / outer ring', 'Ozdoby: plaster / zawleczka / żebra / obwódka', '', '', (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6 || P.dekielek === 8 || P.dekielek === 9)),
-      S('dekielek_skret', 'Blade twist', 'Skręt łopatek', 'The sign sets the direction.', 'Znak ustawia kierunek.', '°', [-90, 90, 1, 0], (P) => auto(P) && P.dekielek === 9),
     ] },
     { id: 'pierscien', en: 'Ring behind the lip', pl: 'Pierścień przy obręczy', typ: [0, 2], items: [
       B('pierscien', 'Show ring', 'Pokaż pierścień', 'Joins the spoke ends with the rim. The assembly bolts sit on it.', 'Łączy końce ramion z obręczą. Na nim siedzą śruby skręcanej felgi.'),
@@ -3366,6 +3508,95 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S('sruby_kat0', 'Turn the bolts', 'Obrót okręgu śrub', '', '', '°', [-180, 180, 0.5, 1], bolts),
       S('sruby_grupa', 'Bolts in a group', 'Śruby w grupie', '2 = pairs, 3 = triples, 1 = evenly spaced.', '2 = pary, 3 = trójki, 1 = równo rozłożone.', '', [1, 6, 1, 0], bolts),
       S('sruby_grupa_kat', 'Spacing inside a group', 'Odstęp w grupie', '', '', '°', [1, 30, 0.5, 1], (P) => bolts(P) && P.sruby_grupa > 1),
+    ] },
+    { id: 'dekielek', en: 'Centre cap', pl: 'Dekielek (kołpak środkowy)', typ: [0, 2], items: [
+      // starsze ustawienia zapisanych wzorow: dzialaja jako wartosc automatyczna, nie maja suwakow
+      S('dekielek_nakr', 'Nut size in older designs', 'Wielkość nakrętki w starszych wzorach', '', '', '%', [30, 100, 1, 0], () => false),
+      S('dekielek_ile', 'Number of elements in older designs', 'Liczba elementów w starszych wzorach', '', '', '', [0, 40, 1, 0], () => false),
+      L('dekielek', 'Centre cap', 'Dekielek', 'Covers the centre hole. A large spinner nut also covers the lug nuts.', 'Zasłania otwór w środku. Duża nakrętka motylkowa zasłania też śruby koła.', [['None', 'Brak'], ['Round', 'Okrągły'], ['With a hex nut', 'Z nakrętką'], ['Spinner nut, 3 wings', 'Motylkowa, 3 skrzydełka'], ['Spinner nut, 2 wings', 'Motylkowa, 2 skrzydełka'], ['RS hex nut', 'Sześciokąt RS'], ['Centerlock', 'Centerlock'], ['Tall JDM cap', 'Wysoki JDM'], ['Flat bolted cap', 'Płaski na śruby'], ['Turbofan', 'Turbofan']], auto),
+      { ...S('dekielek_sr', 'Cap diameter', 'Średnica dekielka', '', '', 'mm', [20, 260, 1, 0], (P) => auto(P) && P.dekielek > 0), autoMm: true },
+      S('dekielek_wys', 'Cap / nut height', 'Wysokość dekielka (nakrętki)', '', '', 'mm', [1, 60, 0.5, 1], (P) => auto(P) && P.dekielek > 0),
+      { ...S('dk1_obw_sr', 'Flat ring: inner diameter', 'Średnica wewnętrzna obwódki', '', '', 'mm', [5, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 1), autoMm: true },
+      { ...S('dk1_wgl', 'Recess depth', 'Głębokość wgłębienia', '', '', 'mm', [0.5, 30, 0.5, 1], (P) => auto(P) && P.dekielek === 1), autoMm: true },
+      { ...S('dk1_guz_sr', 'Middle button diameter', 'Średnica środkowego guzika', '', '', 'mm', [2, 230, 0.5, 1], (P) => auto(P) && P.dekielek === 1), autoMm: true },
+      { ...S('dk1_guz_wys', 'Middle button bulge', 'Wybrzuszenie guzika', '', '', 'mm', [-10, 30, 0.5, 1], (P) => auto(P) && P.dekielek === 1), autoMm: true },
+      S('dk1_faza', 'Edge chamfer', 'Faza na krawędzi', '', '', 'mm', [0.2, 12, 0.1, 1], (P) => auto(P) && P.dekielek === 1),
+      S('dk2_boki', 'Nut sides', 'Liczba boków nakrętki', '', '', '', [3, 16, 1, 0], (P) => auto(P) && P.dekielek === 2),
+      { ...S('dk2_sr', 'Nut diameter', 'Średnica nakrętki', 'Measured corner to corner.', 'Mierzona po rogach.', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 2), autoMm: true },
+      S('dk2_kryza', 'Base flange height', 'Wysokość kołnierza', '', '', 'mm', [0.5, 15, 0.5, 1], (P) => auto(P) && P.dekielek === 2),
+      S('dk2_faza', 'Nut chamfer', 'Faza nakrętki', '', '', 'mm', [0.2, 10, 0.1, 1], (P) => auto(P) && P.dekielek === 2),
+      { ...S('dk2_otw_sr', 'Hole diameter', 'Średnica otworu', '', '', 'mm', [2, 200, 0.5, 1], (P) => auto(P) && P.dekielek === 2), autoMm: true },
+      { ...S('dk2_wgl', 'Hole depth', 'Głębokość otworu', '', '', 'mm', [0.5, 30, 0.5, 1], (P) => auto(P) && P.dekielek === 2), autoMm: true },
+      { ...S('dk3_ile', 'Number of wings', 'Liczba skrzydełek', '', '', '', [2, 8, 1, 0], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_rozp', 'Wingspan diameter', 'Rozpiętość skrzydełek (średnica)', '', '', 'mm', [20, 420, 1, 0], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_szer', 'Wing width at the root', 'Szerokość skrzydełka u nasady', '', '', 'mm', [4, 160, 0.5, 1], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_koniec', 'Wing width at the tip', 'Szerokość skrzydełka na końcu', '', '', 'mm', [3, 140, 0.5, 1], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_nasada_sr', 'Wings start at diameter', 'Średnica, od której rosną skrzydełka', '', '', 'mm', [2, 150, 0.5, 1], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_korpus_sr', 'Body neck diameter', 'Średnica szyjki korpusu', '', '', 'mm', [8, 240, 0.5, 1], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      { ...S('dk3_czub_sr', 'Tip diameter', 'Średnica czubka', '', '', 'mm', [6, 220, 0.5, 1], (P) => auto(P) && (P.dekielek === 3 || P.dekielek === 4)), autoMm: true },
+      L('dk5_ksztalt', 'Cell shape', 'Kształt komórek', '', '', [['Pentagon (classic)', 'Pięciokąt (klasyk)'], ['Hexagon', 'Sześciokąt'], ['Circle', 'Koło'], ['Diamond', 'Romb'], ['Square', 'Czworokąt'], ['Drop', 'Łza'], ['Slot', 'Szczelina']], (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk5_ile', 'Number of cells around', 'Liczba komórek dookoła', '', '', '', [3, 72, 1, 0], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      S('dk5_rzedy', 'Rows of cells', 'Liczba rzędów komórek', '', '', '', [1, 4, 1, 0], (P) => auto(P) && P.dekielek === 5),
+      B('dk5_przes', 'Stagger every other row', 'Co drugi rząd przesunięty', '', '', (P) => auto(P) && P.dekielek === 5 && P.dk5_rzedy > 1),
+      S('dk5_obrot_kom', 'Turn each cell', 'Obrót każdej komórki', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk5_od_sr', 'Cells start at diameter', 'Średnica początku komórek', '', '', 'mm', [20, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_do_sr', 'Cells end at diameter', 'Średnica końca komórek', '', '', 'mm', [25, 250, 0.5, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_zebro', 'Wall between cells', 'Grubość żebra między komórkami', '', '', 'mm', [0.2, 12, 0.1, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_sciana', 'Width of the sloped wall', 'Szerokość skosu ścianki', '', '', 'mm', [0.3, 15, 0.1, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_zaokr_kom', 'Cell corner radius', 'Promień narożników komórek', '', '', 'mm', [0.05, 8, 0.05, 2], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_gleb', 'Cell depth', 'Głębokość komórek', '', '', 'mm', [0.4, 18, 0.2, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_rowek', 'Groove between walls', 'Rowek między ściankami', '', '', 'mm', [0.05, 10, 0.05, 2], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      B('dk5_rzad', 'Half cells at the edge', 'Ucięte komórki przy brzegu', '', '', (P) => auto(P) && P.dekielek === 5),
+      B('dk5_fala', 'Wavy outer edge', 'Falowany brzeg', '', '', (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk5_fala_gl', 'Wave depth', 'Głębokość fali', '', '', 'mm', [0.2, 18, 0.2, 1], (P) => auto(P) && P.dekielek === 5 && P.dk5_fala), autoMm: true },
+      { ...S('dk5_fala_ile', 'Number of waves', 'Liczba fal', '', '', '', [3, 72, 1, 0], (P) => auto(P) && P.dekielek === 5 && P.dk5_fala), autoMm: true },
+      { ...S('dk5_kol_sr', 'Inner collar diameter', 'Średnica kołnierza w środku', '', '', 'mm', [20, 220, 0.5, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_walek', 'Collar bead height', 'Wysokość wałka kołnierza', '', '', 'mm', [0.1, 15, 0.1, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      S('dk5_sruby', 'Rivet screws on the collar', 'Śrubki na kołnierzu', '', '', '', [0, 72, 1, 0], (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk5_sruby_sr', 'Screw circle diameter', 'Średnica okręgu śrubek', '', '', 'mm', [15, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 5 && P.dk5_sruby > 0), autoMm: true },
+      { ...S('dk5_sruby_m', 'Screw size M', 'Rozmiar śrubek M', '', '', 'mm', [1.5, 12, 0.5, 1], (P) => auto(P) && P.dekielek === 5 && P.dk5_sruby > 0), autoMm: true },
+      { ...S('dk5_nakr_sr', 'Nut diameter', 'Średnica nakrętki', 'Measured corner to corner.', 'Mierzona po rogach.', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      S('dk5_boki', 'Nut sides', 'Liczba boków nakrętki', '', '', '', [3, 16, 1, 0], (P) => auto(P) && P.dekielek === 5),
+      S('dk5_nakr_obrot', 'Turn the nut', 'Obrót nakrętki', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk5_pier', 'Flat ring on the nut face', 'Szerokość płaskiego pierścienia na czole', '', '', 'mm', [0.4, 40, 0.2, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      { ...S('dk5_kryzka', 'Raised lip around the middle', 'Wysokość kołnierzyka wokół środka', '', '', 'mm', [0.2, 8, 0.1, 1], (P) => auto(P) && P.dekielek === 5), autoMm: true },
+      L('dk5_srodek', 'Middle of the nut', 'Środek nakrętki', '', '', [['Logo socket', 'Gniazdo na logo'], ['Open hole with thread', 'Otwór z gwintem'], ['Domed badge', 'Wypukła plakietka']], (P) => auto(P) && P.dekielek === 5),
+      S('dk5_gwint', 'Thread turns', 'Liczba zwojów gwintu', '', '', '', [0, 8, 1, 0], (P) => auto(P) && P.dekielek === 5 && P.dk5_srodek === 1),
+      { ...S('dk5_plak_wys', 'Badge dome height', 'Wypukłość plakietki', '', '', 'mm', [0.2, 25, 0.2, 1], (P) => auto(P) && P.dekielek === 5 && P.dk5_srodek === 2), autoMm: true },
+      L('dk5_jakosc', 'Cap detail level', 'Dokładność siatki dekielka', '', '', [['Light', 'Lekka'], ['Normal', 'Normalna'], ['Fine (for printing)', 'Gęsta (do druku)']], (P) => auto(P) && P.dekielek === 5),
+      { ...S('dk6_ile', 'Number of notches', 'Liczba wycięć', '', '', '', [3, 36, 1, 0], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_sr', 'Nut diameter', 'Średnica nakrętki', '', '', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_gleb', 'Notch depth', 'Głębokość wycięć', '', '', 'mm', [0.5, 40, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_szer', 'Notch width', 'Szerokość wycięć', '', '', 'mm', [1, 120, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_pin', 'Safety pin thickness', 'Grubość zawleczki', '', '', 'mm', [1, 18, 0.5, 1], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba), autoMm: true },
+      S('dk6_pin_kat', 'Safety pin angle', 'Kąt zawleczki', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba),
+      { ...S('dk7_sr', 'Barrel diameter', 'Średnica walca', '', '', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 7), autoMm: true },
+      S('dk7_pasy', 'Number of bands', 'Liczba pierścieni na walcu', '', '', '', [0, 6, 1, 0], (P) => auto(P) && P.dekielek === 7),
+      S('dk7_pas_grub', 'Band thickness', 'Grubość pierścieni', '', '', 'mm', [0.5, 8, 0.5, 1], (P) => auto(P) && P.dekielek === 7 && P.dk7_pasy > 0),
+      S('dk7_pas_wyst', 'Band protrusion', 'Wystawanie pierścieni', '', '', 'mm', [0.3, 6, 0.1, 1], (P) => auto(P) && P.dekielek === 7 && P.dk7_pasy > 0),
+      { ...S('dk8_ile', 'Number of screws', 'Liczba śrub', '', '', '', [3, 48, 1, 0], (P) => auto(P) && P.dekielek === 8), autoMm: true },
+      { ...S('dk8_rs_sr', 'Screw circle diameter', 'Średnica okręgu śrub', '', '', 'mm', [15, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 8), autoMm: true },
+      { ...S('dk8_m', 'Screw size M', 'Rozmiar śrub M', '', '', 'mm', [2, 12, 0.5, 1], (P) => auto(P) && P.dekielek === 8), autoMm: true },
+      { ...S('dk8_zeb_szer', 'Rib width', 'Szerokość żeber', '', '', 'mm', [0.5, 30, 0.5, 1], (P) => auto(P) && P.dekielek === 8 && P.dekielek_ozdoba), autoMm: true },
+      S('dk8_zeb_wys', 'Rib height', 'Wysokość żeber', '', '', 'mm', [0.3, 10, 0.1, 1], (P) => auto(P) && P.dekielek === 8 && P.dekielek_ozdoba),
+      { ...S('dk8_zeb_do_sr', 'Ribs end at diameter', 'Średnica końca żeber', '', '', 'mm', [20, 250, 0.5, 1], (P) => auto(P) && P.dekielek === 8 && P.dekielek_ozdoba), autoMm: true },
+      { ...S('dk9_ile', 'Number of blades', 'Liczba łopatek', '', '', '', [3, 60, 1, 0], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      { ...S('dk9_od_sr', 'Blades start at diameter', 'Średnica początku łopatek', '', '', 'mm', [5, 220, 0.5, 1], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      { ...S('dk9_do_sr', 'Blades end at diameter', 'Średnica końca łopatek', '', '', 'mm', [20, 250, 0.5, 1], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      { ...S('dk9_szer', 'Blade width at the edge', 'Szerokość łopatki przy brzegu', '', '', 'mm', [0.5, 60, 0.5, 1], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      { ...S('dk9_wys_konc', 'Blade height at the edge', 'Wysokość łopatek przy brzegu', '', '', 'mm', [0.5, 60, 0.5, 1], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      { ...S('dk9_obw', 'Outer ring width', 'Szerokość obwódki', '', '', 'mm', [0.5, 40, 0.5, 1], (P) => auto(P) && P.dekielek === 9 && P.dekielek_ozdoba), autoMm: true },
+      { ...S('dk9_obw_wys', 'Outer ring height', 'Wysokość obwódki', '', '', 'mm', [0.5, 40, 0.5, 1], (P) => auto(P) && P.dekielek === 9 && P.dekielek_ozdoba), autoMm: true },
+      { ...S('dk9_kop_sr', 'Centre dome diameter', 'Średnica środkowej kopułki', '', '', 'mm', [8, 220, 0.5, 1], (P) => auto(P) && P.dekielek === 9), autoMm: true },
+      S('dekielek_zaokr', 'Nut corner radius', 'Promień narożników nakrętki', '', '', 'mm', [0, 30, 0.5, 1], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6)),
+      S('dekielek_faza', 'Edge chamfer', 'Faza na krawędzi', '', '', 'mm', [0, 15, 0.5, 1], (P) => auto(P) && P.dekielek > 4),
+      S('dekielek_wypuk', 'Face dome', 'Wyoblenie czoła', 'Positive: domed. Negative: dished.', 'Plus: wypukłe. Minus: wklęsłe.', 'mm', [-15, 30, 0.5, 1], (P) => auto(P) && P.dekielek > 4),
+      S('dekielek_zbiez', 'Taper', 'Zbieżność (stożek)', '', '', '%', [0, 40, 1, 0], (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 7 || P.dekielek === 9)),
+      S('dekielek_skret', 'Blade twist', 'Skręt łopatek', '', '', '°', [-90, 90, 1, 0], (P) => auto(P) && P.dekielek === 9),
+      S('dekielek_logo', 'Logo diameter (0 = none)', 'Średnica logo (0 = brak)', '', '', 'mm', [0, 150, 1, 0], (P) => auto(P) && P.dekielek > 4),
+      S('dekielek_logo_gl', 'Logo socket depth', 'Głębokość gniazda na logo', '', '', 'mm', [0.5, 12, 0.5, 1], (P) => auto(P) && P.dekielek > 4 && P.dekielek_logo > 0 && (P.dekielek !== 5 || P.dk5_srodek !== 1)),
+      B('dekielek_ozdoba', 'Details: lattice / pin / ribs / outer ring', 'Ozdoby: plaster / zawleczka / żebra / obwódka', '', '', (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6 || P.dekielek === 8 || P.dekielek === 9)),
+      S('dekielek_obrot', 'Turn the whole cap', 'Obrót całego dekielka', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek > 0),
     ] },
     { id: 'tarcza', en: 'Disc (solid face)', pl: 'Tarcza (pełny front)', closed: true, items: [
       B('tarcza', 'Show disc', 'Pokaż tarczę', 'A plate between the hub and the rim, flat or curved. Holes can be cut in it.', 'Płyta między piastą a obręczą, płaska albo wygięta. Można w niej wycinać otwory.'),
@@ -3506,7 +3737,7 @@ window.FELGI_PRESETY_REPO = {
       if (!isFinite(v)) return;
       v = Math.max(mn, Math.min(mx, v));
       P[key] = v; r.value = v; n.value = fmt(v, dec);
-      if (/^(sruby_grupa|pret_boki|pret_obrot|pret_rowek|stopnie|faldy|zeb_liczba)$|_(rzedy|ramka)$/.test(key)) updateVis();
+      if (/^(sruby_grupa|pret_boki|pret_obrot|pret_rowek|stopnie|faldy|zeb_liczba|dekielek_logo|dk5_rzedy|dk5_sruby|dk7_pasy)$|_(rzedy|ramka)$/.test(key)) updateVis();
       schedule();
     };
     r.addEventListener('input', () => apply(parseFloat(r.value)));
@@ -3518,6 +3749,111 @@ window.FELGI_PRESETY_REPO = {
       row.appendChild(b);
     }
     return row;
+  }
+
+  // ---- dekielek: style, widok z bliska, kolory podgladu i eksport do druku ---------------------------------
+  // Wartosci "auto": suwak i liczba pokazuja to, czego uzyje generator.
+  function pokazAuto() {
+    if (!(P.dekielek > 0)) return;
+    const e = W.wymiaryDekielka(P).e;
+    for (const { it, row } of rows) {
+      if (!it.autoMm) continue;
+      const jest = !(P[it.k] > 0);
+      row.classList.toggle('auto', jest);
+      if (jest && e[it.k] !== undefined) { const [r, n] = row.querySelectorAll('input'); r.value = e[it.k]; n.value = (+e[it.k]).toFixed(it.r[3]); }
+    }
+  }
+  const START5 = { dekielek: 5, dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 };
+  const STYLE = [
+    ['RS classic', 'RS klasyk', START5],
+    ['Fine honeycomb', 'Drobny plaster', { ...START5, dk5_ile: 34, dk5_rzedy: 2 }],
+    ['Hex mesh', 'Siatka sześciokątów', { ...START5, dk5_ksztalt: 1, dk5_ile: 36, dk5_rzedy: 2, dk5_zebro: 1.2, dk5_zaokr_kom: 0.3, dk5_sciana: 1.8, dk5_od_sr: 109, dk5_do_sr: 146, dk5_fala: false, dk5_rzad: false }],
+    ['Race slots', 'Wyścigowe szczeliny', { ...START5, dk5_ksztalt: 6, dk5_ile: 40, dk5_rzad: false, dk5_fala: false, dk5_boki: 12, dk5_sruby: 20 }],
+    ['Circles', 'Koła', { ...START5, dk5_ksztalt: 2, dk5_ile: 18, dk5_rzad: false, dk5_fala_ile: 18, dk5_boki: 8, dk5_srodek: 2 }],
+    ['Diamonds', 'Diamenty', { ...START5, dk5_ksztalt: 3, dk5_ile: 30, dk5_rzedy: 2, dk5_zebro: 1.2, dk5_zaokr_kom: 0.2 }],
+    ['Petals', 'Płatki', { ...START5, dk5_ksztalt: 5, dk5_ile: 10, dk5_zebro: 4, dk5_zaokr_kom: 3.5, dk5_sciana: 3, dk5_od_sr: 112, dk5_do_sr: 144, dk5_rzad: false, dk5_fala_gl: 8, dk5_srodek: 2, dekielek_wys: 18 }],
+    ['Three-piece, threaded', 'Trzyczęściowy z gwintem', { ...START5, dk5_sruby: 30, dk5_srodek: 1, dk5_gwint: 5, dk5_ile: 24, dekielek_logo: 56, dekielek_wys: 26 }],
+    ['Centerlock', 'Centerlock', { dekielek: 6, dekielek_wys: 30, dk6_ile: 10, dk6_sr: 106, dk6_gleb: 9, dk6_pin: 7, dk6_pin_kat: 35, dekielek_faza: 6, dekielek_wypuk: 5, dekielek_logo: 46, dekielek_logo_gl: 7 }],
+    ['Spinner, 3 wings', 'Motylkowa, 3 skrzydełka', { dekielek: 3, dekielek_wys: 30 }],
+    ['JDM with bands', 'JDM z pierścieniami', { dekielek: 7, dekielek_wys: 34, dk7_pasy: 3, dekielek_zbiez: 12, dekielek_wypuk: 6, dekielek_logo: 40 }],
+    ['Turbofan', 'Turbofan', { dekielek: 9, dekielek_wys: 18, dk9_ile: 24, dekielek_skret: -55, dekielek_logo: 30 }],
+    ['Five screws', 'Pięć śrub', { dekielek: 8, dekielek_wys: 10, dk8_ile: 5, dk8_m: 11, dk8_zeb_szer: 18, dk8_zeb_wys: 4.5, dekielek_logo: 52, dekielek_faza: 4, dekielek_wypuk: 3 }],
+    ['Smooth octagon', 'Gładki ośmiokąt', { ...START5, dekielek_ozdoba: false, dk5_boki: 8, dk5_rzad: false, dk5_fala: false, dk5_sruby: 8, dk5_sruby_m: 8 }],
+  ];
+  const KLUCZE_DEKIELKA = Object.keys(W.defaults()).filter((k) => /^(dk\d_|dekielek)/.test(k));
+  function nalozStyl(patch) {
+    const D = W.defaults();
+    for (const k of KLUCZE_DEKIELKA) if (controls[k]) controls[k].set(k in patch ? patch[k] : D[k]); else P[k] = k in patch ? patch[k] : D[k];
+    updateVis(); schedule();
+  }
+  // Miniatury stylow rysowane na miejscu z tego samego generatora (bez plikow z obrazkami).
+  let rdMini = null;
+  function miniatura(patch) {
+    const Q = Object.assign(W.defaults(), patch), K = W.build(Q), a = [];
+    for (let i = K.dk.od; i < K.dk.koniec; ++i) { const q = K.extra.p[K.extra.f[i]]; a.push(q[0], q[2], -q[1]); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.computeVertexNormals(); g.computeBoundingSphere();
+    if (!rdMini) { rdMini = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); rdMini.setSize(160, 160); }
+    const sc = new THREE.Scene(), m = new THREE.MeshStandardMaterial({ color: 0xd9dce1, metalness: 0.55, roughness: 0.35, side: THREE.DoubleSide });
+    sc.add(new THREE.Mesh(g, m), new THREE.HemisphereLight(0xffffff, 0x3a3d44, 0.75));
+    const l = new THREE.DirectionalLight(0xffffff, 0.95); l.position.set(-200, 300, 250); sc.add(l);
+    const c = g.boundingSphere.center, R = g.boundingSphere.radius, cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 4000);
+    cam.position.set(c.x - 260, c.y + 180, c.z + 900); cam.lookAt(c); rdMini.render(sc, cam);
+    const url = rdMini.domElement.toDataURL(); g.dispose(); m.dispose();
+    return url;
+  }
+  // Kolory dekielka w podgladzie (nie trafiaja do gry ani do plikow).
+  const koloryDk = { wieniec: WM.pamiec('wm-dk-w') || '', nakr: WM.pamiec('wm-dk-n') || '' };
+  const matDk = { wieniec: new THREE.MeshStandardMaterial(), nakr: new THREE.MeshStandardMaterial() };
+  function malujDekielek() {
+    for (const k of ['wieniec', 'nakr']) {
+      const f = FINISH[koloryDk[k]] || FINISH[$('finish').value] || FINISH.silver;
+      matDk[k].color.setHex(f.c); matDk[k].metalness = f.m; matDk[k].roughness = f.r; matDk[k].envMapIntensity = 0.55; matDk[k].wireframe = $('wire').checked; matDk[k].needsUpdate = true;
+    }
+  }
+  let zBliska = false;
+  function widokDekielka(on) {
+    zBliska = !!on && P.dekielek > 0;
+    for (const k of Object.keys(meshes)) meshes[k].visible = !zBliska || k === 'dkW' || k === 'dkN';
+    grid.visible = !zBliska;
+    const b = $('dk-zoom'); if (b) b.setAttribute('aria-pressed', String(zBliska));
+    if (!zBliska) { resetView(); return; }
+    group.updateMatrixWorld(true);   // inaczej przed pierwsza klatka srodek wychodzi bez przesuniecia kola
+    const box = new THREE.Box3();
+    for (const k of ['dkW', 'dkN']) if (meshes[k]) box.expandByObject(meshes[k]);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2, d = r * 3.4;
+    camera.position.set(c.x + d * 0.3, c.y + d * 0.22, c.z + d * 0.93); controlsO.target.copy(c); controlsO.update(); needsRender = true;
+  }
+  function sekcjaDekielka(body, sec) {
+    const rzad = document.createElement('div'); rzad.className = 'dk-przyciski';
+    const guzik = (id, tekst, fn) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.textContent = tekst; b.onclick = fn; rzad.appendChild(b); return b; };
+    guzik('dk-zoom', T('Close-up view', 'Dekielek z bliska'), () => widokDekielka(!zBliska)).setAttribute('aria-pressed', String(zBliska));
+    guzik('dk-reset', T('Reset the cap', 'Przywróć ustawienia'), () => { startDekielka(true); updateVis(); schedule(); });
+    guzik('dk-stl', T('Cap only, STL', 'Sam dekielek, STL'), () => {
+      const K = W.build(Object.assign({}, P)), stl = W.exportStlDekielek(K, 1);
+      if (stl) saveBlob(new Blob([stl], { type: 'application/sla' }), 'cap.stl'); else note(T('Choose a cap first.', 'Najpierw wybierz dekielek.'));
+    });
+    const style = document.createElement('div'); style.className = 'dk-style';
+    const kolory = document.createElement('div'); kolory.className = 'dk-kolory';
+    for (const [k, en, pl] of [['wieniec', 'Ring colour', 'Kolor wieńca'], ['nakr', 'Nut colour', 'Kolor nakrętki']]) {
+      const l = document.createElement('label'); l.textContent = T(en, pl); const se = document.createElement('select'); se.id = 'dk-kolor-' + k;
+      se.add(new Option(T('Same as the wheel', 'Jak felga'), ''));
+      for (const n of Object.keys(FINISH)) se.add(new Option(TT(FINISH[n].n), n));
+      se.value = koloryDk[k]; se.onchange = () => { koloryDk[k] = se.value; WM.zapamietaj(k === 'nakr' ? 'wm-dk-n' : 'wm-dk-w', se.value); malujDekielek(); needsRender = true; };
+      l.appendChild(se); kolory.appendChild(l);
+    }
+    body.prepend(rzad, style, kolory);
+    const rysuj = () => {
+      if (!sec.open || style.childElementCount) return;
+      STYLE.forEach(([en, pl, patch]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.title = T(en, pl); b.innerHTML = '<img alt=""><span>' + esc(T(en, pl)) + '</span>'; b.onclick = () => { nalozStyl(patch); if (zBliska) setTimeout(() => widokDekielka(true), 400); };
+        style.appendChild(b);
+      });
+      let i = 0;
+      const nastepna = () => { if (i >= STYLE.length || !style.isConnected) return; try { style.children[i].querySelector('img').src = miniatura(STYLE[i][2]); } catch (e) { /* bez WebGL zostaja same nazwy */ } ++i; setTimeout(nastepna, 30); };
+      setTimeout(nastepna, 30);
+    };
+    sec.addEventListener('toggle', rysuj); setTimeout(rysuj, 400);
   }
 
   const rows = [];  // {it, row} - do ukrywania suwakow, ktore przy obecnych ustawieniach nic nie robia
@@ -3559,14 +3895,21 @@ window.FELGI_PRESETY_REPO = {
         const h = T(it.he, it.hp);
         if (h) { const e = document.createElement('div'); e.className = 'hint'; e.textContent = h; row.appendChild(e); }
         rows.push({ it, row });
+        if (it.autoMm) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'dk-auto'; b.textContent = 'auto'; b.title = T('Back to the automatic value', 'Wróć do wartości automatycznej');
+          b.onclick = () => { P[it.k] = 0; updateVis(); schedule(); };
+          row.querySelector('label').appendChild(b);
+        }
       }
+      if (g.id === 'dekielek') sekcjaDekielka(body, sec);
     }
   }
-  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu, dalej mozna je dowolnie zmieniac.
-  function startDekielka() {
+  // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu; "Przywroc ustawienia" (wszystko) zeruje tez jego suwaki.
+  function startDekielka(wszystko) {
     const D = W.defaults(), wsp = {}; for (const k of ['nakr', 'zaokr', 'wypuk', 'faza', 'zbiez', 'logo', 'logo_gl']) wsp['dekielek_' + k] = D['dekielek_' + k];
-    const s = { 5: { dekielek_wys: 22, dekielek_nakr: 60, dekielek_zaokr: 2, dekielek_wypuk: 0, dekielek_faza: 5, dekielek_zbiez: 0, dekielek_logo: 62, dekielek_logo_gl: 9 }, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
-    if (s) for (const [k, v] of Object.entries(Object.assign(wsp, s))) controls[k].set(v);
+    const s = { 5: START5, 6: { dekielek_wys: 20 }, 7: { dekielek_wys: 34 }, 8: { dekielek_wys: 10 }, 9: { dekielek_wys: 16 } }[P.dekielek];
+    if (wszystko) { wsp.dekielek_wys = D.dekielek_wys; for (const k of KLUCZE_DEKIELKA) if (k !== 'dekielek') wsp[k] = D[k]; }
+    if (s || wszystko) for (const [k, v] of Object.entries(Object.assign(wsp, s))) if (controls[k]) controls[k].set(v);
   }
   // Wlaczenie otworow bez tarczy: od razu ustaw je na ramionach w rozmiarze, ktory sie na nich miesci.
   function podpowiedzWyciecia(k) {
@@ -3658,7 +4001,7 @@ window.FELGI_PRESETY_REPO = {
   const CUT_KEYS = [];
   for (const pre of ['wa', 'wb']) for (const k of Object.keys(W.defaults())) if (k.indexOf(pre + '_') === 0) CUT_KEYS.push(k);
   const PATTERN_KEYS = ['prety', 'pret_d1', 'tarcza', 'tarcza_grub', 'tarcza_z', 'tarcza_r0', 'tarcza_d1'].concat(CUT_KEYS, ['wzor', 'pret_szer', 'pret_gleb', 'pret_boki', 'pret_obrot', 'pret_r0', 'n_pretow', 'pret_grupa', 'pret_grupa_kat', 'pret_grupa_typ', 'skret', 'pret_rozstaw', 'pret_z', 'pret_wypuk',
-    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'dekielek_nakr', 'dekielek_zaokr', 'dekielek_wypuk', 'dekielek_faza', 'dekielek_zbiez', 'dekielek_logo', 'dekielek_logo_gl', 'dekielek_ile', 'dekielek_ozdoba', 'dekielek_skret', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
+    'pret_szer2', 'pret_gleb2', 'pret_concave', 'pret_faza', 'pret_rowek', 'pret_rowek_gl', 'pret_podzial', 'grad_g0', 'grad_g1', 'grad_g2', 'grad_g3', 'grad_g4', 'grad_s0', 'grad_s1', 'grad_s2', 'grad_s3', 'grad_s4', 'piasta_stozek', 'stopnie', 'stopien_wys', 'dekielek', 'dekielek_sr', 'dekielek_wys', 'dekielek_nakr', 'dekielek_zaokr', 'dekielek_wypuk', 'dekielek_faza', 'dekielek_zbiez', 'dekielek_logo', 'dekielek_logo_gl', 'dekielek_ile', 'dekielek_ozdoba', 'dekielek_skret', 'dekielek_obrot', 'dk1_obw_sr', 'dk1_wgl', 'dk1_guz_sr', 'dk1_guz_wys', 'dk1_faza', 'dk2_boki', 'dk2_sr', 'dk2_kryza', 'dk2_faza', 'dk2_otw_sr', 'dk2_wgl', 'dk3_ile', 'dk3_rozp', 'dk3_szer', 'dk3_koniec', 'dk3_nasada_sr', 'dk3_korpus_sr', 'dk3_czub_sr', 'dk5_ksztalt', 'dk5_ile', 'dk5_rzedy', 'dk5_przes', 'dk5_obrot_kom', 'dk5_od_sr', 'dk5_do_sr', 'dk5_zebro', 'dk5_sciana', 'dk5_zaokr_kom', 'dk5_gleb', 'dk5_rowek', 'dk5_rzad', 'dk5_fala', 'dk5_fala_gl', 'dk5_fala_ile', 'dk5_kol_sr', 'dk5_walek', 'dk5_sruby', 'dk5_sruby_sr', 'dk5_sruby_m', 'dk5_nakr_sr', 'dk5_boki', 'dk5_nakr_obrot', 'dk5_pier', 'dk5_kryzka', 'dk5_srodek', 'dk5_gwint', 'dk5_plak_wys', 'dk5_jakosc', 'dk6_ile', 'dk6_sr', 'dk6_gleb', 'dk6_szer', 'dk6_pin', 'dk6_pin_kat', 'dk7_sr', 'dk7_pasy', 'dk7_pas_grub', 'dk7_pas_wyst', 'dk8_ile', 'dk8_rs_sr', 'dk8_m', 'dk8_zeb_szer', 'dk8_zeb_wys', 'dk8_zeb_do_sr', 'dk9_ile', 'dk9_od_sr', 'dk9_do_sr', 'dk9_szer', 'dk9_wys_konc', 'dk9_obw', 'dk9_obw_wys', 'dk9_kop_sr', 'beadlock', 'beadlock_szer', 'beadlock_sruby',
     'pierscien', 'pierscien_szer', 'pierscien_grub', 'sruby_typ', 'sruby_liczba', 'sruby_m', 'sruby_poz', 'sruby_wyst', 'sruby_kat0', 'sruby_grupa', 'sruby_grupa_kat', 'piasta_grub', 'piasta_wkles', 'srub_gleb',
     'srodek_wsun', 'concave_ksz', 'tarcza_concave', 'faldy', 'faldy_wys', 'faldy_szer', 'faldy_szer2', 'faldy_kat0', 'zeb_liczba', 'zeb_kat0', 'zeb_od', 'zeb_do', 'zeb_szer', 'zeb_szer2', 'zeb_wys', 'zeb_wys2', 'zeb_gleb', 'zeb_skret', 'nakretki', 'nakretki_wys', 'srub_kat0']);
   sel.addEventListener('change', () => {
@@ -3823,8 +4166,8 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   }
   // Odbicia (mapa otoczenia) domyslnie wylaczone: na czesci kart graficznych daja czarny obraz.
   $('refl').addEventListener('change', () => { scene.environment = $('refl').checked ? envTex : null; mat.needsUpdate = true; });
-  $('finish').addEventListener('change', applyFinish);
-  $('wire').addEventListener('change', applyFinish);
+  $('finish').addEventListener('change', () => { applyFinish(); malujDekielek(); });
+  $('wire').addEventListener('change', () => { applyFinish(); malujDekielek(); });
   function fillFinish() {
     const v = $('finish').value || 'silver'; $('finish').textContent = '';
     for (const n of Object.keys(FINISH)) { const o = document.createElement('option'); o.value = n; o.textContent = TT(FINISH[n].n); $('finish').appendChild(o); }
@@ -3836,7 +4179,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   let timer = 0, lastP = null, lastWheel = null;
   // Przebudowa podgladu 0,14 s po ostatniej zmianie.
   function schedule(now) {
-    zaznaczMiniature(); prawdziweMm();
+    zaznaczMiniature(); prawdziweMm(); pokazAuto();
     if (!$('auto').checked && !now) return;
     clearTimeout(timer);
     timer = setTimeout(regenerate, now ? 0 : 140);
@@ -3890,6 +4233,33 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
       const m = new THREE.Mesh(g, k === 'bolts' ? matSrub : mat);
       meshes[k] = m; group.add(m);
     }
+    // Dekielek jako osobne siatki (wieniec i nakretka): wlasne kolory i widok z bliska.
+    for (const k of ['dkW', 'dkN']) if (meshes[k]) { group.remove(meshes[k]); meshes[k].geometry.dispose(); delete meshes[k]; }
+    const dk = wheel.dk, ex = bufs.extra;
+    if (dk && ex && dk.koniec > dk.od) {
+      const czesc = (od, doo, m, k) => {
+        if (doo <= od) return;
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(ex.pos.slice(od * 3, doo * 3), 3));
+        g.setAttribute('normal', new THREE.BufferAttribute(ex.nrm.slice(od * 3, doo * 3), 3));
+        meshes[k] = new THREE.Mesh(g, m); group.add(meshes[k]);
+      };
+      czesc(dk.od, dk.nakr, matDk.wieniec, 'dkW'); czesc(dk.nakr, dk.koniec, matDk.nakr, 'dkN');
+      const reszta = [];   // rant schodkowy i beadlock zostaja w "extra" bez trojkatow dekielka
+      const n = ex.pos.length / 3;
+      for (const [od, doo] of [[0, dk.od], [dk.koniec, n]]) if (doo > od) reszta.push([od, doo]);
+      if (meshes.extra) { group.remove(meshes.extra); meshes.extra.geometry.dispose(); delete meshes.extra; }
+      if (reszta.length) {
+        const dl3 = reszta.reduce((a, [od, doo]) => a + (doo - od) * 3, 0), pos = new Float32Array(dl3), nrm = new Float32Array(dl3);
+        let o = 0;
+        for (const [od, doo] of reszta) { pos.set(ex.pos.subarray(od * 3, doo * 3), o); nrm.set(ex.nrm.subarray(od * 3, doo * 3), o); o += (doo - od) * 3; }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+        meshes.extra = new THREE.Mesh(g, mat); group.add(meshes.extra);
+      }
+    }
+    malujDekielek();
+    if (zBliska && !meshes.dkW) widokDekielka(false);   // dekielek wylaczony: wroc do calej felgi
+    else if (zBliska) for (const k of Object.keys(meshes)) meshes[k].visible = k === 'dkW' || k === 'dkN';
     lastWheel = wheel; lastP = p;
     if (pendingView) { pendingView = false; resetView(); }
     controlsO.target.y = wheel.RF;
