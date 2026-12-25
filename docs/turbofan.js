@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const PI = Math.PI;
-  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe']];
+  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe'], ['Endurance lattice with panels', 'Kratownica wyścigowa z polami']];
   // [nazwa EN, nazwa PL, rodzina, styl]
   const CZCIONKI = [['Heavy', 'Gruba', "'Arial Black', Arial, sans-serif", ''], ['Impact', 'Impact', "Impact, 'Arial Narrow', sans-serif", ''], ['Race italic', 'Wyścigowa pochyła', "'Arial Black', Arial, sans-serif", 'italic'], ['Technical', 'Techniczna', "Bahnschrift, 'DIN Alternate', sans-serif", ''], ['Monospace', 'Maszynowa', "Consolas, 'Courier New', monospace", ''], ['Serif', 'Szeryfowa', "Georgia, 'Times New Roman', serif", ''], ['Script', 'Odręczna', "'Segoe Script', 'Brush Script MT', cursive", ''], ['My font file', 'Moja czcionka (z pliku)', "wmFont, sans-serif", '']];
   const liczba = (v) => (Math.round(v * 100) / 100).toFixed(2);
@@ -38,7 +38,8 @@
   }
   function wzor(p, geo) {
     const typ = p.tf_gr_wzor | 0; if (!typ) return '';
-    const [ra, rb] = pas(p, geo), rzut = p.tf_gr_rzut | 0, n = Math.max(3, Math.min(96, p.tf_gr_ile | 0)), rz = Math.max(1, Math.min(12, p.tf_gr_rzedy | 0));
+    let [ra, rb] = pas(p, geo); if (geo.rm > 0 && !(p.tf_gr_od_sr > 0)) ra = Math.min(rb - 5, geo.rm + 4);
+    const rzut = p.tf_gr_rzut | 0, n = Math.max(3, Math.min(96, p.tf_gr_ile | 0)), rz = Math.max(1, Math.min(12, p.tf_gr_rzedy | 0));
     const c = kolor(p.tf_kolor_wzor, '#17181c'), ak = kolor(p.tf_kolor_akcent, '#c8102e'), lw = Math.max(0.3, p.tf_gr_linia), o = [];
     const S = 2 * PI / n;
     if (typ === 2) {   // kazda szprycha krzyzuje sie z dwiema sasiednimi; obwodki z akcentem i srubki na wiencu
@@ -50,6 +51,19 @@
       for (let i = 0; i < n; ++i) for (const s of [-1, 1]) {
         const a = i * S + s * d, w0 = lw / ra || 0, w1 = lw * 1.7 / rb, sk = rzut ? S * 0.6 : 0;
         o.push(wielokat([polar(ra, a - Math.min(w0, d * 0.8)), polar(rb, a + sk - w1), polar(rb, a + sk + w1), polar(ra, a + Math.min(w0, d * 0.8))], s < 0 ? c : ak));
+      }
+    } else if (typ === 8) {   // gesta kratownica: szprychy skrecone w obie strony, w K miejscach pelne pola z zebatym brzegiem
+      const d = rb - ra;
+      for (let i = 0; i < n; ++i) for (const s of [-1, 1]) for (const k of [1.6, 3.2]) o.push(linia(ra, i * S, k > 2 ? rb : ra + d * 0.62, i * S + s * S * (k > 2 ? k : k + 0.4), 1, lw, c));
+      for (const [r, gr] of [[ra, 1.8], [ra + d * 0.3, 0.8], [rb, 2.2]]) o.push('<circle r="' + liczba(r) + '" fill="none" stroke="' + c + '" stroke-width="' + liczba(lw * gr) + '"/>');
+      const K = Math.max(0, Math.min(6, p.tf_gr_pola | 0));
+      for (let j = 0; j < K; ++j) {
+        const a = (j + 0.5) * 2 * PI / K, pol = Math.min(0.5, PI / K * 0.55), w = [];
+        for (let i = 0; i <= 6; ++i) w.push(polar(ra + d * (i % 2 ? 0.36 : 0.26), a - pol * 0.6 + pol * 1.2 * i / 6));
+        w.push(polar(ra + d * 0.62, a + pol * 0.75), polar(rb, a + pol));
+        for (let i = 5; i >= 1; --i) w.push(polar(rb, a - pol + 2 * pol * i / 6));
+        w.push(polar(rb, a - pol), polar(ra + d * 0.62, a - pol * 0.75));
+        o.push('<polygon points="' + punkty(w) + '" fill="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke="' + c + '" stroke-width="' + liczba(lw) + '" stroke-linejoin="round"/>');
       }
     } else if (typ === 4) {
       const w = []; for (let i = 0; i < 2 * n; ++i) w.push(polar(i % 2 ? ra + (rb - ra) * 0.3 : rb, i * S / 2 + (rzut && i % 2 ? S / 2 : 0)));
@@ -75,10 +89,14 @@
   // Napis po okregu: srodek napisu pod katem tf_tN_kat (od gory, zgodnie z zegarem); "odwrocony" biegnie przeciwnie, do czytania na dole.
   function napis(p, geo, i) {
     const k = 'tf_t' + i, t = String(p[k] || '').trim(); if (!t) return '';
-    const roz = Math.max(3, p[k + '_roz']), r = Math.max(5, p[k + '_sr'] > 0 ? p[k + '_sr'] / 2 : i === 1 ? wolne(p, geo) - roz * 0.9 : geo.r0 + roz * 0.9);
+    const roz = Math.max(3, p[k + '_roz']), r = Math.max(5, p[k + '_sr'] > 0 ? p[k + '_sr'] / 2 : i === 1 || (p.tf_t1 && p.tf_t1_powt > 1 && p.tf_t2_powt > 1) ? wolne(p, geo) - roz * 0.9 :   // powtarzane napisy 1 i 2 leza na jednym okregu, na przemian
+       (geo.rm > 0 ? geo.rm : geo.r0) + roz * 0.9);
     const f = CZCIONKI[p[k + '_czc'] | 0] || CZCIONKI[0], s = p[k + '_odwr'] ? 0 : 1;
-    return '<path id="luk' + i + '" fill="none" d="M0 ' + liczba(r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(-r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(r) + '" transform="rotate(' + liczba(p[k + '_kat']) + ')"/>' +
-      '<text font-family="' + f[2] + '"' + (f[3] ? ' font-style="' + f[3] + '"' : '') + ' font-size="' + liczba(roz) + '" letter-spacing="' + liczba(p[k + '_odstep']) + '" fill="' + kolor(p[k + '_kolor'], '#17181c') + '" stroke="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke-width="' + liczba(roz * 0.22) + '" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central"><textPath href="#luk' + i + '" startOffset="50%">' + esc(t) + '</textPath></text>';
+    const razy = Math.max(1, Math.min(8, p[k + '_powt'] | 0));
+    const jeden = (id, obrot) => '<path id="' + id + '" fill="none" d="M0 ' + liczba(r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(-r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(r) + '" transform="rotate(' + liczba(obrot) + ')"/>' +
+      '<text font-family="' + f[2] + '"' + (f[3] ? ' font-style="' + f[3] + '"' : '') + ' font-size="' + liczba(roz) + '" letter-spacing="' + liczba(p[k + '_odstep']) + '" fill="' + kolor(p[k + '_kolor'], '#17181c') + '" stroke="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke-width="' + liczba(roz * 0.22) + '" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central"><textPath href="#' + id + '" startOffset="50%">' + esc(t) + '</textPath></text>';
+    let out = ''; for (let j = 0; j < razy; ++j) out += jeden('luk' + i + (j ? '_' + j : ''), p[k + '_kat'] + 360 * j / razy);
+    return out;
   }
   // geo = { R, r0, r1, rs } z WheelGen.build(p).turbo. o.czcionka = data: URL wlasnego pliku czcionki, o.linie = false bez linii ciecia.
   function svg(p, geo, o) {
@@ -88,9 +106,10 @@
     let ciecie = '';
     if (o.linie !== false) {
       const kolko = (x, y, r) => '<circle cx="' + liczba(x) + '" cy="' + liczba(y) + '" r="' + liczba(r) + '" fill="none" stroke="#ff00ff" stroke-width="0.25"/>';
-      ciecie = kolko(0, 0, R - 0.125) + kolko(0, 0, geo.r0);
+      ciecie = kolko(0, 0, R - 0.125) + kolko(0, 0, geo.rm > 0 ? geo.rm : geo.r0);
+      if (geo.wciecie) ciecie += kolko(geo.wciecie[0], -geo.wciecie[1], geo.wciecie[2]);
       for (const q of geo.otwory || []) if (Math.hypot(q[0], q[1]) + q[2] < R) ciecie += kolko(q[0], -q[1], q[2]).replace('<circle', '<circle class="otwor"');
-      if (geo.rs + 5 < R) for (let i = 0; i < (p.tf_sruby | 0); ++i) { const q = polar(geo.rs, PI / 2 - 2 * PI * (i + 0.5) / (p.tf_sruby | 0)); ciecie += kolko(q[0], q[1], 5.2); }
+      if (geo.rs + 5 < R && geo.rs - 5 > (geo.rm || 0)) for (let i = 0; i < (p.tf_sruby | 0); ++i) { const q = polar(geo.rs, PI / 2 - 2 * PI * (i + 0.5) / (p.tf_sruby | 0)); ciecie += kolko(q[0], q[1], 5.2); }
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + D + 'mm" height="' + D + 'mm" viewBox="' + liczba(-R) + ' ' + liczba(-R) + ' ' + D + ' ' + D + '">' + czc +
       '<circle r="' + liczba(R) + '" fill="' + tlo + '"/>' + wzor(p, geo) + napis(p, geo, 1) + napis(p, geo, 2) + ciecie + '</svg>';

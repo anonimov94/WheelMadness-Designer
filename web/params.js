@@ -12,7 +12,7 @@
   const X = (k, en, pl, w) => ({ k, en, pl, he: '', hp: '', t: 'text', w });
   // turbofan: warunki widocznosci, nazwy wzorow i czcionek (te same co w turbofan.js) i suwaki jednego napisu
   const fan = (P) => P.turbo, vanes = (P) => P.turbo && P.tf_ile > 0, art = (P) => P.turbo && P.tf_gr_wzor > 0;
-  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe']];
+  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe'], ['Endurance lattice with panels', 'Kratownica wyścigowa z polami']];
   const CZCIONKI = [['Heavy', 'Gruba'], ['Impact', 'Impact'], ['Race italic', 'Wyścigowa pochyła'], ['Technical', 'Techniczna'], ['Monospace', 'Maszynowa'], ['Serif', 'Szeryfowa'], ['Script', 'Odręczna'], ['My font file', 'Moja czcionka (z pliku)']];
   function napis(i) {
     const k = 'tf_t' + i, en = 'Text ' + i + ': ', pl = 'Napis ' + i + ': ', on = (P) => P.turbo && !!P[k];
@@ -21,6 +21,7 @@
       L(k + '_czc', en + 'font', pl + 'czcionka', '', '', CZCIONKI, on),
       S(k + '_roz', en + 'letter height', pl + 'wysokość liter', '', '', 'mm', [3, 80, 0.5, 1], on),
       S(k + '_sr', en + 'circle diameter (0 = auto)', pl + 'średnica okręgu (0 = auto)', '', '', 'mm', [0, 700, 1, 0], on),
+      S(k + '_powt', en + 'repeats around', pl + 'powtórzenia po okręgu', '', '', '', [1, 8, 1, 0], on),
       S(k + '_kat', en + 'position', pl + 'położenie', '', '', '°', [-180, 180, 1, 0], on),
       S(k + '_odstep', en + 'letter spacing', pl + 'odstęp liter', '', '', 'mm', [-3, 30, 0.5, 1], on),
       B(k + '_odwr', en + 'readable at the bottom', pl + 'do czytania na dole', '', '', on),
@@ -257,15 +258,21 @@
     { id: 'turbofan', en: 'Turbofan (fan cover)', pl: 'Turbofan (tarcza z łopatkami)', typ: [0], closed: true, items: [
       B('turbo', 'Add a turbofan', 'Załóż turbofan', 'A separate disc over the wheel face with bent sheet-metal blades. Works with any wheel and centre cap.', 'Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem.'),
       { ...S('tf_sr', 'Disc diameter', 'Średnica tarczy', '0 = automatic, fits the rim.', '0 = automatycznie, pod obręcz.', 'mm', [0, 700, 1, 0], fan) },
-      B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need to clear the spokes.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, żeby nie zahaczały o ramiona.', fan),
+      B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need, but never past the rim lip; then the blades get shorter.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze.', fan),
       S('tf_grub', 'Sheet thickness', 'Grubość blachy tarczy', '', '', 'mm', [0.5, 6, 0.1, 1], fan),
       S('tf_stozek', 'Cone height (0 = flat)', 'Wysokość stożka (0 = płaska)', 'A sticker can only be downloaded for a flat disc.', 'Naklejkę można pobrać tylko dla płaskiej tarczy.', 'mm', [0, 80, 1, 0], fan),
       S('tf_z', 'Move disc in / out', 'Odsunięcie tarczy od felgi', '', '', 'mm', [-40, 80, 1, 0], fan),
       S('tf_otwor', 'Centre hole (0 = automatic)', 'Otwór w środku (0 = auto)', '', '', 'mm', [0, 500, 1, 0], fan),
+      S('tf_misa_sr', 'Centre dish diameter (0 = none)', 'Misa w środku, średnica (0 = brak)', 'The disc drops into a cup around the centre nut.', 'Tarcza schodzi w głąb wokół nakrętki.', 'mm', [0, 400, 1, 0], fan),
+      S('tf_misa_gl', 'Centre dish depth', 'Głębokość misy', 'It goes only as deep as there is room in front of the wheel face.', 'Schodzi tylko tak głęboko, ile jest miejsca przed frontem felgi.', 'mm', [5, 160, 1, 0], (P) => fan(P) && P.tf_misa_sr > 0),
+      S('tf_pierscien_sr', 'Bolted ring around the nut (0 = none)', 'Pierścień ze śrubami wokół nakrętki (0 = brak)', '', '', 'mm', [0, 400, 1, 0], fan),
+      S('tf_wciecie', 'Valve notch diameter (0 = none)', 'Wcięcie na zawór, średnica (0 = brak)', '', '', 'mm', [0, 120, 1, 0], fan),
+      S('tf_wciecie_kat', 'Valve notch position', 'Położenie wcięcia', '', '', '°', [0, 360, 1, 0], (P) => fan(P) && P.tf_wciecie > 0),
+      S('tf_l_poza', 'Blades stick out past the disc', 'Łopatki wystają za tarczę', 'The disc gets smaller, the blades keep their length.', 'Tarcza się zmniejsza, łopatki zostają.', 'mm', [0, 80, 1, 0], vanes),
       S('tf_ile', 'Number of blades', 'Liczba łopatek', '', '', '', [0, 60, 1, 0], fan),
       S('tf_l_od_sr', 'Blades start at diameter (0 = auto)', 'Początek łopatek, średnica (0 = auto)', '', '', 'mm', [0, 640, 1, 0], vanes),
       S('tf_l_do_sr', 'Blades end at diameter (0 = auto)', 'Koniec łopatek, średnica (0 = auto)', '', '', 'mm', [0, 700, 1, 0], vanes),
-      L('tf_l_ksztalt', 'Blade shape', 'Kształt łopatki', '', '', [['Straight', 'Prosta'], ['Rounded ends', 'Zaokrąglone końce'], ['Rising fin', 'Płetwa rosnąca na zewnątrz']], vanes),
+      L('tf_l_ksztalt', 'Blade shape', 'Kształt łopatki', '', '', [['Straight', 'Prosta'], ['Rounded ends', 'Zaokrąglone końce'], ['Rising fin', 'Płetwa rosnąca na zewnątrz'], ['Deep with cut tip', 'Głęboka ze ściętym końcem']], vanes),
       S('tf_l_wys', 'Blade height inside', 'Wysokość łopatki od środka', '', '', 'mm', [2, 80, 0.5, 1], vanes),
       S('tf_l_wys2', 'Blade height outside', 'Wysokość łopatki na zewnątrz', '', '', 'mm', [2, 80, 0.5, 1], vanes),
       S('tf_l_kat', 'Blade angle', 'Skos łopatek', 'Minus mirrors the fan for the other side of the car.', 'Minus daje lustrzany wentylator na drugą stronę auta.', '°', [-80, 80, 1, 0], vanes),
@@ -291,6 +298,7 @@
       S('tf_gr_x', 'Pattern position X', 'Położenie wzoru X', '', '', 'mm', [-200, 200, 1, 0], art),
       S('tf_gr_y', 'Pattern position Y', 'Położenie wzoru Y', '', '', 'mm', [-200, 200, 1, 0], art),
       S('tf_gr_skala', 'Pattern scale', 'Skala wzoru', '', '', '%', [20, 300, 1, 0], art),
+      S('tf_gr_pola', 'Blank panels in the lattice', 'Pełne pola w kratownicy', '', '', '', [0, 6, 1, 0], (P) => art(P) && P.tf_gr_wzor === 8),
       C('tf_kolor_wzor', 'Pattern colour', 'Kolor wzoru', art),
       C('tf_kolor_akcent', 'Accent colour', 'Kolor akcentu', art),
       ...napis(1), ...napis(2),

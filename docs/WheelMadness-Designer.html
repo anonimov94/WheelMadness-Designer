@@ -1365,7 +1365,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
       stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24, dk6_kolki: true,
-      turbo: false, tf_wewn: false, tf_nak_sr: 0, tf_sr: 0, tf_grub: 1.5, tf_stozek: 0, tf_z: 2, tf_otwor: 0, tf_ile: 20, tf_l_od_sr: 0, tf_l_do_sr: 0, tf_l_wys: 22, tf_l_wys2: 22, tf_l_kat: 18, tf_l_luk: 0, tf_l_ksztalt: 1, tf_stopka: 10, tf_mocow: 0, tf_nity: 3, tf_nit_sr: 5, tf_sruby: 10, tf_sruby_sr: 0,
+      turbo: false, tf_wewn: false, tf_nak_sr: 0, tf_l_poza: 0, tf_misa_sr: 0, tf_misa_gl: 60, tf_wciecie: 0, tf_wciecie_kat: 135, tf_pierscien_sr: 0, tf_gr_pola: 3, tf_t1_powt: 1, tf_t2_powt: 1, tf_sr: 0, tf_grub: 1.5, tf_stozek: 0, tf_z: 2, tf_otwor: 0, tf_ile: 20, tf_l_od_sr: 0, tf_l_do_sr: 0, tf_l_wys: 22, tf_l_wys2: 22, tf_l_kat: 18, tf_l_luk: 0, tf_l_ksztalt: 1, tf_stopka: 10, tf_mocow: 0, tf_nity: 3, tf_nit_sr: 5, tf_sruby: 10, tf_sruby_sr: 0,
       tf_kolor_tarczy: '#e8e9ec', tf_kolor_lop: '#c9ccd2', tf_kolor_nit: '#8d929b',
       tf_gr_wzor: 0, tf_gr_rzut: 0, tf_gr_ile: 24, tf_gr_rzedy: 3, tf_gr_linia: 3, tf_gr_od_sr: 0, tf_gr_do_sr: 0, tf_gr_obrot: 0, tf_gr_x: 0, tf_gr_y: 0, tf_gr_skala: 100, tf_kolor_wzor: '#17181c', tf_kolor_akcent: '#c8102e',
       tf_t1: '', tf_t1_czc: 0, tf_t1_roz: 28, tf_t1_sr: 0, tf_t1_kat: 0, tf_t1_odstep: 2, tf_t1_odwr: false, tf_t1_kolor: '#17181c',
@@ -3114,36 +3114,59 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   // Wymiary tarczy; 0 w ustawieniach = auto. otw = promien elementu, ktory przechodzi przez srodek (dekielek), baza = najdalszy punkt felgi pod tarcza.
   function wymiaryTurbo(p, otw, baza, podLopatkami) {
     const RB = p.srednica_cale * 25.4 / 2, g = Math.max(0.3, p.tf_grub), sk = Math.max(2, p.tf_stopka);
-    const R = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2);
+    const Rz = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2), R = Math.max(60, Rz - Math.max(0, p.tf_l_poza));   // Rz = konce lopatek, R = tarcza
     const r0 = Math.max(10, Math.min(R - 30, p.tf_otwor > 0 ? p.tf_otwor / 2 : otw > 0 ? otw + 3 : 65));
     // lopatki w srodku: tarcza nie moze zejsc nizej niz wysokosc lopatek nad tym, co pod nimi jest
     const wewn = !!p.tf_wewn, zapas = wewn && p.tf_ile > 0 && podLopatkami > -1e8 ? podLopatkami + Math.max(p.tf_l_wys, p.tf_l_wys2, g + 0.5) + 2 : -1e9;
-    const zb = Math.max(baza + p.tf_z, zapas), H = Math.max(0, p.tf_stozek), zf = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
-    const zewn = wewn ? Math.min(R, RB - p.grubosc - 2) : R;   // w srodku lopatki musza zmiescic sie w obreczy
-    const r2 = Math.max(r0 + 10, Math.min(p.tf_l_do_sr > 0 ? p.tf_l_do_sr / 2 : zewn - sk - g - 1, zewn - sk - g));
-    const r1 = Math.max(r0 + 2, Math.min(p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7, r2 - 8));
+    // w srodku tarcza nie wychodzi przed rant: gdy brakuje miejsca, lopatki sa krotsze (hmax)
+    const rant = wewn ? Math.max(p.szerokosc_j * 25.4 / 2 - g - 2, podLopatkami + 7) : 1e9, zb = Math.min(Math.max(baza + p.tf_z, zapas), rant), hmax = wewn && podLopatkami > -1e8 ? Math.max(g + 0.5, zb - podLopatkami - 2) : 1e9, H = Math.max(0, p.tf_stozek), stozek = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
+    // misa w srodku: dno z mocowaniem, prawie pionowa sciana i zaokraglone przejscie w plaskie czolo (proporcje z modelu CAD)
+    const rm = p.tf_misa_sr > 0 ? Math.min(R - 15, p.tf_misa_sr / 2) : 0, gl = rm > r0 * 1.15 + 4 ? Math.max(0, Math.min(p.tf_misa_gl, zb - baza - 1)) : 0, c = Math.min(10, gl / 3);
+    const misa = [];   // [promien, glebokosc] rosnaco po promieniu
+    if (gl > 0.5) { const a = Math.max(r0 + 2, rm * 0.84), b = Math.max(a + 1, rm * 0.91); misa.push([r0, gl], [a, gl], [b, c], [Math.max(b + 0.5, rm * 0.95), c * 0.35], [rm, 0]); }
+    const dno = (r) => { if (!misa.length || r >= rm) return 0; for (let i = 1; i < misa.length; ++i) if (r <= misa[i][0]) { const [r1, d1] = misa[i - 1], [r2, d2] = misa[i]; return d1 + (d2 - d1) * Math.max(0, (r - r1) / (r2 - r1)); } return 0; };
+    const zf = (r) => stozek(r) - dno(r);
+    const zewn = wewn ? Math.min(Rz, RB - p.grubosc - 2) : Rz;   // w srodku lopatki musza zmiescic sie w obreczy
+    const r2 = Math.max(r0 + 10, Math.min(p.tf_l_do_sr > 0 ? p.tf_l_do_sr / 2 : zewn - (p.tf_l_poza > 0 ? 0.7 : sk + g + 1), zewn - (p.tf_l_poza > 0 ? 0.6 : sk + g)));
+    const r1 = Math.max(r0 + 2, misa.length ? rm : 0, Math.min(p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7, r2 - 8));
     const rs = Math.max(r0 + 8, Math.min(R - 8, p.tf_sruby_sr > 0 ? p.tf_sruby_sr / 2 : (r0 + r1) / 2));
-    return { R, r0, r1, r2, rs, g, sk, H, zb, zf, wewn };
+    return { R, r0, r1, r2: Math.max(r2, r1 + 8), rs, g, sk, H, zb, zf, stozek, misa, rm: misa.length ? rm : 0, wewn, hmax };
   }
   function buildTurbo(P, p, otw, baza, podLopatkami) {
     const w = wymiaryTurbo(p, otw, baza, podLopatkami), { R, r0, r1, r2, g, sk, H, zf, wewn } = w, otwory = [], segm = Math.max(48, Math.min(360, p.segmenty | 0));
-    const prof = [], M = 12;
-    for (let i = 0; i <= M; ++i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r) - g]); }
-    for (let i = M; i >= 0; --i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r)]); }
-    revolve(P.fan, prof, segm);
+    // profil: czolo od otworu do brzegu; spod to czolo przesuniete o grubosc (na scianie misy takze w bok, zeby nie zrobila sie cienka)
+    const rr = []; if (w.misa.length) for (const q of w.misa) rr.push(q[0]); else rr.push(r0);
+    const od = rr[rr.length - 1]; for (let i = 1; i <= 12; ++i) rr.push(od + (R - od) * i / 12);
+    const czolo0 = rr.map((r) => [r, zf(r)]), spod = czolo0.map(([r, z], i) => [i && i < w.misa.length ? r + g : r, z - g]);
+    const wc = Math.max(0, Math.min(p.tf_wciecie / 2, (R - Math.max(od, r0) - 6))), wa = p.tf_wciecie_kat * PI / 180;
+    // wciecie na zawor: polkole w brzegu tarczy; bliżej srodka promienie zostaja, zewnetrzne sa sciskane do nowego brzegu
+    const brzeg = (a) => { const d = Math.atan2(Math.sin(a - wa), Math.cos(a - wa)), y = R * Math.sin(d); return Math.cos(d) > 0 && Math.abs(y) < wc ? R * Math.cos(d) - Math.sqrt(wc * wc - y * y) : R; };
+    const katy = []; for (let k = 0; k < segm; ++k) katy.push(2 * PI * k / segm);
+    if (wc > 0) { const pol = Math.asin(Math.min(1, wc / R)); for (let k = -24; k <= 24; ++k) katy.push(((wa + pol * Math.sin(k / 48 * PI)) % (2 * PI) + 2 * PI) % (2 * PI)); katy.sort((a, b) => a - b); }
+    const A = katy.filter((a, i) => !i || a - katy[i - 1] > 1e-4), pr = spod.concat(czolo0.slice().reverse());
+    const pierscien = pr.map(([r, z]) => A.map((a) => { const rb = wc > 0 && r > od ? od + (r - od) * (brzeg(a) - od) / (R - od) : r; return P.fan.v(rb * Math.cos(a), rb * Math.sin(a), z); }));
+    for (let i = 0; i < pr.length; ++i) for (let k = 0; k < A.length; ++k) { const j = (i + 1) % pr.length, k2 = (k + 1) % A.length; P.fan.quad(pierscien[i][k], pierscien[i][k2], pierscien[j][k2], pierscien[j][k]); }
+    // pierscien ze srubami wokol nakretki centralnej
+    const po = Math.min(p.tf_pierscien_sr / 2, w.rm > 0 ? w.misa[1][0] : R - 10), pi = Math.max(r0, po - 24);
+    if (po - pi > 8) {
+      const z = zf((pi + po) / 2), rsr = (pi + po) / 2;
+      revolve(P.rivets, [[pi, z - 0.3], [po, z - 0.3], [po, z + 5], [po - 1, z + 6], [pi + 1, z + 6], [pi, z + 5]], segm);
+      for (let i = 0; i < 6; ++i) { const a = 2 * PI * (i + 0.25) / 6; imbus(P.rivets, rsr * Math.cos(a), rsr * Math.sin(a), a, Math.min(8, (po - pi) * 0.4), 1, Math.min(6, (po - pi) * 0.35), z + 5.6, z + 10, z + 7.5, 24); }
+    }
     const nach = H / (R - r0);   // spadek stozka: normalna tarczy odchyla sie na zewnatrz
     const n = Math.max(0, Math.min(60, p.tf_ile | 0)), K = 16, kat = p.tf_l_kat * PI / 180, luk = p.tf_l_luk * PI / 180, F = g + sk;
     const rn = Math.max(0.6, Math.min(p.tf_nit_sr / 2, sk / 2 - 0.3)), nity = Math.max(1, Math.min(6, p.tf_nity | 0)), mocow = p.tf_mocow | 0;
     const wysokosc = (s) => {
       const h = p.tf_l_wys + (p.tf_l_wys2 - p.tf_l_wys) * s, k = p.tf_l_ksztalt | 0;
-      return Math.max(g + 0.5, k === 1 ? h * Math.min(1, 0.3 + 0.75 * Math.sin(PI * (0.08 + 0.84 * s))) : k === 2 ? h * (0.2 + 0.8 * Math.pow(s, 0.7)) : h);
+      const s1 = 1 - Math.min(0.5, 20 / Math.max(1, r2 - r1));   // ksztalt 3: pelna wysokosc i sciety koniec
+      return Math.min(w.hmax, Math.max(g + 0.5, k === 3 ? (s <= s1 ? p.tf_l_wys : p.tf_l_wys + (p.tf_l_wys2 - p.tf_l_wys) * (s - s1) / (1 - s1)) : k === 1 ? h * Math.min(1, 0.3 + 0.75 * Math.sin(PI * (0.08 + 0.84 * s))) : k === 2 ? h * (0.2 + 0.8 * Math.pow(s, 0.7)) : h));
     };
     for (let i = 0; i < n; ++i) {
       const a0 = 2 * PI * i / n;
       const tor = (s) => { const r = r1 + (r2 - r1) * s, a = a0 + kat * s + luk * Math.sin(PI * s); return [r * Math.cos(a), r * Math.sin(a)]; };
       const punkt = (s, u) => { const q = tor(s), a = tor(s - 0.001), b = tor(s + 0.001), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [q[0] - dy / l * u, q[1] + dx / l * u]; };
       // v liczone od powierzchni, na ktorej lezy stopka: czolo tarczy albo (wewn) jej spod, wtedy w przeciwna strone
-      const naTarczy = (q, v) => { const r = Math.hypot(q[0], q[1]) || 1, d = Math.hypot(nach, 1), s = wewn ? -1 : 1, poza = s * v * nach / d / r; return [q[0] * (1 + poza), q[1] * (1 + poza), zf(r) - (wewn ? g : 0) + s * v / d]; };
+      const naTarczy = (q, v) => { const r = Math.hypot(q[0], q[1]) || 1, d = Math.hypot(nach, 1), s = wewn ? -1 : 1, poza = s * v * nach / d / r; return [q[0] * (1 + poza), q[1] * (1 + poza), w.stozek(r) - (wewn ? g : 0) + s * v / d]; };
       const pierscienie = [];
       for (let j = 0; j <= K; ++j) {
         const s = j / K, h = wysokosc(s);
@@ -3170,7 +3193,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       const a = 2 * PI * (i + 0.5) / ile, z = zf(w.rs);
       imbus(P.rivets, w.rs * Math.cos(a), w.rs * Math.sin(a), a, 6, 1, 5, z - 0.6, z + 3, z + 0.8, 24);
     }
-    P.turbo = { R, r0, r1, r2, rs: w.rs, otwory };
+    P.turbo = { R, r0, r1, r2, rs: w.rs, rm: w.rm, otwory, wciecie: wc > 0 ? [R * Math.cos(wa), R * Math.sin(wa), wc] : null };
   }
 
   // GLOWNA FUNKCJA: ustawienia -> gotowa felga. Kolejno beben, piasta, ramiona, pierscien, tarcza, sruby; na koncu kontrola siatek i ustawienie osi.
@@ -3517,7 +3540,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 (function (root) {
   'use strict';
   const PI = Math.PI;
-  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe']];
+  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe'], ['Endurance lattice with panels', 'Kratownica wyścigowa z polami']];
   // [nazwa EN, nazwa PL, rodzina, styl]
   const CZCIONKI = [['Heavy', 'Gruba', "'Arial Black', Arial, sans-serif", ''], ['Impact', 'Impact', "Impact, 'Arial Narrow', sans-serif", ''], ['Race italic', 'Wyścigowa pochyła', "'Arial Black', Arial, sans-serif", 'italic'], ['Technical', 'Techniczna', "Bahnschrift, 'DIN Alternate', sans-serif", ''], ['Monospace', 'Maszynowa', "Consolas, 'Courier New', monospace", ''], ['Serif', 'Szeryfowa', "Georgia, 'Times New Roman', serif", ''], ['Script', 'Odręczna', "'Segoe Script', 'Brush Script MT', cursive", ''], ['My font file', 'Moja czcionka (z pliku)', "wmFont, sans-serif", '']];
   const liczba = (v) => (Math.round(v * 100) / 100).toFixed(2);
@@ -3553,7 +3576,8 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   }
   function wzor(p, geo) {
     const typ = p.tf_gr_wzor | 0; if (!typ) return '';
-    const [ra, rb] = pas(p, geo), rzut = p.tf_gr_rzut | 0, n = Math.max(3, Math.min(96, p.tf_gr_ile | 0)), rz = Math.max(1, Math.min(12, p.tf_gr_rzedy | 0));
+    let [ra, rb] = pas(p, geo); if (geo.rm > 0 && !(p.tf_gr_od_sr > 0)) ra = Math.min(rb - 5, geo.rm + 4);
+    const rzut = p.tf_gr_rzut | 0, n = Math.max(3, Math.min(96, p.tf_gr_ile | 0)), rz = Math.max(1, Math.min(12, p.tf_gr_rzedy | 0));
     const c = kolor(p.tf_kolor_wzor, '#17181c'), ak = kolor(p.tf_kolor_akcent, '#c8102e'), lw = Math.max(0.3, p.tf_gr_linia), o = [];
     const S = 2 * PI / n;
     if (typ === 2) {   // kazda szprycha krzyzuje sie z dwiema sasiednimi; obwodki z akcentem i srubki na wiencu
@@ -3565,6 +3589,19 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       for (let i = 0; i < n; ++i) for (const s of [-1, 1]) {
         const a = i * S + s * d, w0 = lw / ra || 0, w1 = lw * 1.7 / rb, sk = rzut ? S * 0.6 : 0;
         o.push(wielokat([polar(ra, a - Math.min(w0, d * 0.8)), polar(rb, a + sk - w1), polar(rb, a + sk + w1), polar(ra, a + Math.min(w0, d * 0.8))], s < 0 ? c : ak));
+      }
+    } else if (typ === 8) {   // gesta kratownica: szprychy skrecone w obie strony, w K miejscach pelne pola z zebatym brzegiem
+      const d = rb - ra;
+      for (let i = 0; i < n; ++i) for (const s of [-1, 1]) for (const k of [1.6, 3.2]) o.push(linia(ra, i * S, k > 2 ? rb : ra + d * 0.62, i * S + s * S * (k > 2 ? k : k + 0.4), 1, lw, c));
+      for (const [r, gr] of [[ra, 1.8], [ra + d * 0.3, 0.8], [rb, 2.2]]) o.push('<circle r="' + liczba(r) + '" fill="none" stroke="' + c + '" stroke-width="' + liczba(lw * gr) + '"/>');
+      const K = Math.max(0, Math.min(6, p.tf_gr_pola | 0));
+      for (let j = 0; j < K; ++j) {
+        const a = (j + 0.5) * 2 * PI / K, pol = Math.min(0.5, PI / K * 0.55), w = [];
+        for (let i = 0; i <= 6; ++i) w.push(polar(ra + d * (i % 2 ? 0.36 : 0.26), a - pol * 0.6 + pol * 1.2 * i / 6));
+        w.push(polar(ra + d * 0.62, a + pol * 0.75), polar(rb, a + pol));
+        for (let i = 5; i >= 1; --i) w.push(polar(rb, a - pol + 2 * pol * i / 6));
+        w.push(polar(rb, a - pol), polar(ra + d * 0.62, a - pol * 0.75));
+        o.push('<polygon points="' + punkty(w) + '" fill="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke="' + c + '" stroke-width="' + liczba(lw) + '" stroke-linejoin="round"/>');
       }
     } else if (typ === 4) {
       const w = []; for (let i = 0; i < 2 * n; ++i) w.push(polar(i % 2 ? ra + (rb - ra) * 0.3 : rb, i * S / 2 + (rzut && i % 2 ? S / 2 : 0)));
@@ -3590,10 +3627,14 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   // Napis po okregu: srodek napisu pod katem tf_tN_kat (od gory, zgodnie z zegarem); "odwrocony" biegnie przeciwnie, do czytania na dole.
   function napis(p, geo, i) {
     const k = 'tf_t' + i, t = String(p[k] || '').trim(); if (!t) return '';
-    const roz = Math.max(3, p[k + '_roz']), r = Math.max(5, p[k + '_sr'] > 0 ? p[k + '_sr'] / 2 : i === 1 ? wolne(p, geo) - roz * 0.9 : geo.r0 + roz * 0.9);
+    const roz = Math.max(3, p[k + '_roz']), r = Math.max(5, p[k + '_sr'] > 0 ? p[k + '_sr'] / 2 : i === 1 || (p.tf_t1 && p.tf_t1_powt > 1 && p.tf_t2_powt > 1) ? wolne(p, geo) - roz * 0.9 :   // powtarzane napisy 1 i 2 leza na jednym okregu, na przemian
+       (geo.rm > 0 ? geo.rm : geo.r0) + roz * 0.9);
     const f = CZCIONKI[p[k + '_czc'] | 0] || CZCIONKI[0], s = p[k + '_odwr'] ? 0 : 1;
-    return '<path id="luk' + i + '" fill="none" d="M0 ' + liczba(r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(-r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(r) + '" transform="rotate(' + liczba(p[k + '_kat']) + ')"/>' +
-      '<text font-family="' + f[2] + '"' + (f[3] ? ' font-style="' + f[3] + '"' : '') + ' font-size="' + liczba(roz) + '" letter-spacing="' + liczba(p[k + '_odstep']) + '" fill="' + kolor(p[k + '_kolor'], '#17181c') + '" stroke="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke-width="' + liczba(roz * 0.22) + '" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central"><textPath href="#luk' + i + '" startOffset="50%">' + esc(t) + '</textPath></text>';
+    const razy = Math.max(1, Math.min(8, p[k + '_powt'] | 0));
+    const jeden = (id, obrot) => '<path id="' + id + '" fill="none" d="M0 ' + liczba(r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(-r) + 'A' + liczba(r) + ' ' + liczba(r) + ' 0 1 ' + s + ' 0 ' + liczba(r) + '" transform="rotate(' + liczba(obrot) + ')"/>' +
+      '<text font-family="' + f[2] + '"' + (f[3] ? ' font-style="' + f[3] + '"' : '') + ' font-size="' + liczba(roz) + '" letter-spacing="' + liczba(p[k + '_odstep']) + '" fill="' + kolor(p[k + '_kolor'], '#17181c') + '" stroke="' + kolor(p.tf_kolor_tarczy, '#e8e9ec') + '" stroke-width="' + liczba(roz * 0.22) + '" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" dominant-baseline="central"><textPath href="#' + id + '" startOffset="50%">' + esc(t) + '</textPath></text>';
+    let out = ''; for (let j = 0; j < razy; ++j) out += jeden('luk' + i + (j ? '_' + j : ''), p[k + '_kat'] + 360 * j / razy);
+    return out;
   }
   // geo = { R, r0, r1, rs } z WheelGen.build(p).turbo. o.czcionka = data: URL wlasnego pliku czcionki, o.linie = false bez linii ciecia.
   function svg(p, geo, o) {
@@ -3603,9 +3644,10 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     let ciecie = '';
     if (o.linie !== false) {
       const kolko = (x, y, r) => '<circle cx="' + liczba(x) + '" cy="' + liczba(y) + '" r="' + liczba(r) + '" fill="none" stroke="#ff00ff" stroke-width="0.25"/>';
-      ciecie = kolko(0, 0, R - 0.125) + kolko(0, 0, geo.r0);
+      ciecie = kolko(0, 0, R - 0.125) + kolko(0, 0, geo.rm > 0 ? geo.rm : geo.r0);
+      if (geo.wciecie) ciecie += kolko(geo.wciecie[0], -geo.wciecie[1], geo.wciecie[2]);
       for (const q of geo.otwory || []) if (Math.hypot(q[0], q[1]) + q[2] < R) ciecie += kolko(q[0], -q[1], q[2]).replace('<circle', '<circle class="otwor"');
-      if (geo.rs + 5 < R) for (let i = 0; i < (p.tf_sruby | 0); ++i) { const q = polar(geo.rs, PI / 2 - 2 * PI * (i + 0.5) / (p.tf_sruby | 0)); ciecie += kolko(q[0], q[1], 5.2); }
+      if (geo.rs + 5 < R && geo.rs - 5 > (geo.rm || 0)) for (let i = 0; i < (p.tf_sruby | 0); ++i) { const q = polar(geo.rs, PI / 2 - 2 * PI * (i + 0.5) / (p.tf_sruby | 0)); ciecie += kolko(q[0], q[1], 5.2); }
     }
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + D + 'mm" height="' + D + 'mm" viewBox="' + liczba(-R) + ' ' + liczba(-R) + ' ' + D + ' ' + D + '">' + czc +
       '<circle r="' + liczba(R) + '" fill="' + tlo + '"/>' + wzor(p, geo) + napis(p, geo, 1) + napis(p, geo, 2) + ciecie + '</svg>';
@@ -3629,7 +3671,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   const X = (k, en, pl, w) => ({ k, en, pl, he: '', hp: '', t: 'text', w });
   // turbofan: warunki widocznosci, nazwy wzorow i czcionek (te same co w turbofan.js) i suwaki jednego napisu
   const fan = (P) => P.turbo, vanes = (P) => P.turbo && P.tf_ile > 0, art = (P) => P.turbo && P.tf_gr_wzor > 0;
-  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe']];
+  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe'], ['Endurance lattice with panels', 'Kratownica wyścigowa z polami']];
   const CZCIONKI = [['Heavy', 'Gruba'], ['Impact', 'Impact'], ['Race italic', 'Wyścigowa pochyła'], ['Technical', 'Techniczna'], ['Monospace', 'Maszynowa'], ['Serif', 'Szeryfowa'], ['Script', 'Odręczna'], ['My font file', 'Moja czcionka (z pliku)']];
   function napis(i) {
     const k = 'tf_t' + i, en = 'Text ' + i + ': ', pl = 'Napis ' + i + ': ', on = (P) => P.turbo && !!P[k];
@@ -3638,6 +3680,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       L(k + '_czc', en + 'font', pl + 'czcionka', '', '', CZCIONKI, on),
       S(k + '_roz', en + 'letter height', pl + 'wysokość liter', '', '', 'mm', [3, 80, 0.5, 1], on),
       S(k + '_sr', en + 'circle diameter (0 = auto)', pl + 'średnica okręgu (0 = auto)', '', '', 'mm', [0, 700, 1, 0], on),
+      S(k + '_powt', en + 'repeats around', pl + 'powtórzenia po okręgu', '', '', '', [1, 8, 1, 0], on),
       S(k + '_kat', en + 'position', pl + 'położenie', '', '', '°', [-180, 180, 1, 0], on),
       S(k + '_odstep', en + 'letter spacing', pl + 'odstęp liter', '', '', 'mm', [-3, 30, 0.5, 1], on),
       B(k + '_odwr', en + 'readable at the bottom', pl + 'do czytania na dole', '', '', on),
@@ -3874,15 +3917,21 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     { id: 'turbofan', en: 'Turbofan (fan cover)', pl: 'Turbofan (tarcza z łopatkami)', typ: [0], closed: true, items: [
       B('turbo', 'Add a turbofan', 'Załóż turbofan', 'A separate disc over the wheel face with bent sheet-metal blades. Works with any wheel and centre cap.', 'Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem.'),
       { ...S('tf_sr', 'Disc diameter', 'Średnica tarczy', '0 = automatic, fits the rim.', '0 = automatycznie, pod obręcz.', 'mm', [0, 700, 1, 0], fan) },
-      B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need to clear the spokes.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, żeby nie zahaczały o ramiona.', fan),
+      B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need, but never past the rim lip; then the blades get shorter.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze.', fan),
       S('tf_grub', 'Sheet thickness', 'Grubość blachy tarczy', '', '', 'mm', [0.5, 6, 0.1, 1], fan),
       S('tf_stozek', 'Cone height (0 = flat)', 'Wysokość stożka (0 = płaska)', 'A sticker can only be downloaded for a flat disc.', 'Naklejkę można pobrać tylko dla płaskiej tarczy.', 'mm', [0, 80, 1, 0], fan),
       S('tf_z', 'Move disc in / out', 'Odsunięcie tarczy od felgi', '', '', 'mm', [-40, 80, 1, 0], fan),
       S('tf_otwor', 'Centre hole (0 = automatic)', 'Otwór w środku (0 = auto)', '', '', 'mm', [0, 500, 1, 0], fan),
+      S('tf_misa_sr', 'Centre dish diameter (0 = none)', 'Misa w środku, średnica (0 = brak)', 'The disc drops into a cup around the centre nut.', 'Tarcza schodzi w głąb wokół nakrętki.', 'mm', [0, 400, 1, 0], fan),
+      S('tf_misa_gl', 'Centre dish depth', 'Głębokość misy', 'It goes only as deep as there is room in front of the wheel face.', 'Schodzi tylko tak głęboko, ile jest miejsca przed frontem felgi.', 'mm', [5, 160, 1, 0], (P) => fan(P) && P.tf_misa_sr > 0),
+      S('tf_pierscien_sr', 'Bolted ring around the nut (0 = none)', 'Pierścień ze śrubami wokół nakrętki (0 = brak)', '', '', 'mm', [0, 400, 1, 0], fan),
+      S('tf_wciecie', 'Valve notch diameter (0 = none)', 'Wcięcie na zawór, średnica (0 = brak)', '', '', 'mm', [0, 120, 1, 0], fan),
+      S('tf_wciecie_kat', 'Valve notch position', 'Położenie wcięcia', '', '', '°', [0, 360, 1, 0], (P) => fan(P) && P.tf_wciecie > 0),
+      S('tf_l_poza', 'Blades stick out past the disc', 'Łopatki wystają za tarczę', 'The disc gets smaller, the blades keep their length.', 'Tarcza się zmniejsza, łopatki zostają.', 'mm', [0, 80, 1, 0], vanes),
       S('tf_ile', 'Number of blades', 'Liczba łopatek', '', '', '', [0, 60, 1, 0], fan),
       S('tf_l_od_sr', 'Blades start at diameter (0 = auto)', 'Początek łopatek, średnica (0 = auto)', '', '', 'mm', [0, 640, 1, 0], vanes),
       S('tf_l_do_sr', 'Blades end at diameter (0 = auto)', 'Koniec łopatek, średnica (0 = auto)', '', '', 'mm', [0, 700, 1, 0], vanes),
-      L('tf_l_ksztalt', 'Blade shape', 'Kształt łopatki', '', '', [['Straight', 'Prosta'], ['Rounded ends', 'Zaokrąglone końce'], ['Rising fin', 'Płetwa rosnąca na zewnątrz']], vanes),
+      L('tf_l_ksztalt', 'Blade shape', 'Kształt łopatki', '', '', [['Straight', 'Prosta'], ['Rounded ends', 'Zaokrąglone końce'], ['Rising fin', 'Płetwa rosnąca na zewnątrz'], ['Deep with cut tip', 'Głęboka ze ściętym końcem']], vanes),
       S('tf_l_wys', 'Blade height inside', 'Wysokość łopatki od środka', '', '', 'mm', [2, 80, 0.5, 1], vanes),
       S('tf_l_wys2', 'Blade height outside', 'Wysokość łopatki na zewnątrz', '', '', 'mm', [2, 80, 0.5, 1], vanes),
       S('tf_l_kat', 'Blade angle', 'Skos łopatek', 'Minus mirrors the fan for the other side of the car.', 'Minus daje lustrzany wentylator na drugą stronę auta.', '°', [-80, 80, 1, 0], vanes),
@@ -3908,6 +3957,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
       S('tf_gr_x', 'Pattern position X', 'Położenie wzoru X', '', '', 'mm', [-200, 200, 1, 0], art),
       S('tf_gr_y', 'Pattern position Y', 'Położenie wzoru Y', '', '', 'mm', [-200, 200, 1, 0], art),
       S('tf_gr_skala', 'Pattern scale', 'Skala wzoru', '', '', '%', [20, 300, 1, 0], art),
+      S('tf_gr_pola', 'Blank panels in the lattice', 'Pełne pola w kratownicy', '', '', '', [0, 6, 1, 0], (P) => art(P) && P.tf_gr_wzor === 8),
       C('tf_kolor_wzor', 'Pattern colour', 'Kolor wzoru', art),
       C('tf_kolor_akcent', 'Accent colour', 'Kolor akcentu', art),
       ...napis(1), ...napis(2),
@@ -4219,6 +4269,9 @@ window.FELGI_PRESETY_REPO = {
   }
   const START_TF = { turbo: true };
   const STYLE_TF = [
+    ['Endurance 1:1', 'Wyścigowy 1:1', { tf_wewn: true, tf_sr: 0, tf_l_poza: 10, tf_misa_sr: 196, tf_misa_gl: 112, tf_wciecie: 50, tf_pierscien_sr: 180, tf_otwor: 135, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 95, tf_l_wys2: 60, tf_l_kat: 0, tf_l_luk: 0, tf_stopka: 2, tf_grub: 3, tf_mocow: 2, tf_sruby: 5, tf_sruby_sr: 148, tf_stozek: 0,
+      tf_gr_wzor: 8, tf_gr_ile: 24, tf_gr_linia: 4, tf_gr_pola: 3, tf_kolor_tarczy: '#1b1c20', tf_kolor_wzor: '#c9a24a', tf_kolor_lop: '#8d929b', tf_kolor_nit: '#c9ccd2' }],
+    ['Ring lettering', 'Napisy po okręgu', { tf_wewn: true, tf_l_poza: 45, tf_wciecie: 55, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 40, tf_l_wys2: 22, tf_l_kat: 14, tf_stopka: 3, tf_mocow: 2, tf_gr_wzor: 0, tf_kolor_tarczy: '#f1efe8', tf_kolor_lop: '#e8e4d6', tf_t1: 'RIM LAB', tf_t1_powt: 2, tf_t1_roz: 34, tf_t1_kolor: '#c8102e', tf_t2: 'ENDURANCE', tf_t2_powt: 2, tf_t2_kat: 90, tf_t2_roz: 34, tf_t2_kolor: '#c8102e' }],
     ['Race, plain', 'Wyścigowy, gładki', {}],
     ['RS mesh', 'Siatka RS', { tf_gr_wzor: 2, tf_gr_ile: 20, tf_gr_linia: 4, tf_kolor_tarczy: '#d9b45a', tf_kolor_wzor: '#f2f2f2', tf_kolor_akcent: '#17181c', tf_kolor_lop: '#e8e9ec', tf_l_od_sr: 340 }],
     ['Twin spokes', 'Podwójne szprychy', { tf_gr_wzor: 3, tf_gr_ile: 7, tf_gr_linia: 7, tf_kolor_tarczy: '#17181c', tf_kolor_wzor: '#e8e9ec', tf_kolor_akcent: '#c8102e', tf_kolor_lop: '#17181c' }],

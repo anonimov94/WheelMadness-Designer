@@ -229,12 +229,20 @@ for (const k of Object.keys(TFZ)) for (const v of TFZ[k]) t('~turbofan ' + k + '
 const WE = { turbo: true, tf_wewn: true };
 const zet = (m) => m.p.map((q) => -q[1]);
 t('lopatki w srodku: za tarcza, wystaje tylko nit', WE, (P) => Math.max(...zet(P.vanes)) <= Math.max(...zet(P.fan)) - 1.4 && Math.max(...zet(P.rivets)) > Math.max(...zet(P.fan)));
-t('lopatki w srodku: wysokosc 30 za tarcza', { ...WE, tf_l_wys: 30, tf_l_wys2: 30, tf_l_ksztalt: 0 }, (P) => Math.abs(Math.max(...zet(P.fan)) - 1.5 - Math.min(...zet(P.vanes)) - 30) < 0.2);
+t('lopatki w srodku: wysokosc 30 za tarcza', { ...WE, et: 10, tf_l_wys: 30, tf_l_wys2: 30, tf_l_ksztalt: 0 }, (P) => Math.abs(Math.max(...zet(P.fan)) - 1.5 - Math.min(...zet(P.vanes)) - 30) < 0.2);
 for (const [n, o] of [['domyslna', {}], ['concave', { pret_concave: 60 }], ['pelna tarcza', { prety: false, tarcza: true }], ['grube ramiona', { pret_gleb: 45, pret_wypuk: 25 }]]) t('lopatki w srodku nie wchodza w felge: ' + n, { ...WE, ...o }, (P, p) => {
   const { r1, r2 } = P.turbo, pod = Math.max(...['hub', 'bars', 'ring', 'disc'].flatMap((k) => P[k].p.filter((q) => promien(P, q) >= r1 && promien(P, q) <= r2).map((q) => -q[1])), -1e9);
   return Math.min(...zet(P.vanes)) >= pod + 1 && Math.max(...P.vanes.p.map((q) => promien(P, q))) <= p.srednica_cale * 12.7 - p.grubosc;
 });
 for (const [k, v] of [['tf_stozek', 80], ['tf_l_kat', -80], ['tf_stopka', 30], ['tf_l_wys', 80], ['tf_sr', 100], ['tf_ile', 60], ['tf_mocow', 1], ['tf_z', -40]]) t('~lopatki w srodku ' + k + '=' + v, { ...WE, [k]: v, segmenty: 48 });
+const EN = { turbo: true, tf_wewn: true, tf_sr: 395, tf_l_poza: 10, tf_misa_sr: 196, tf_misa_gl: 112, tf_wciecie: 50, tf_pierscien_sr: 180, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 95, tf_l_wys2: 60, tf_stopka: 2, tf_grub: 3, tf_mocow: 2, tf_sruby: 5, tf_sruby_sr: 148, tf_otwor: 135, srednica_cale: 16, szerokosc_j: 13, et: 20 };
+const rmax = (P, m) => Math.max(...m.p.map((q) => promien(P, q)));
+t('CAD: lopatki wystaja 10 mm za tarcze', EN, (P) => { const d = rmax(P, P.fan), l = rmax(P, P.vanes); return l - d > 6 && l - d < 14; });
+t('CAD: misa w srodku schodzi do felgi', EN, (P) => Math.max(...zet(P.fan)) - Math.min(...zet(P.fan)) > 60);
+t('CAD: bez misy tarcza plaska', { ...EN, tf_misa_sr: 0 }, (P) => Math.max(...zet(P.fan)) - Math.min(...zet(P.fan)) < 3.2);
+t('CAD: wciecie na zawor', EN, (P) => { const R = rmax(P, P.fan); return P.fan.p.some((q) => Math.abs(promien(P, q) - (R - 25)) < 2 && Math.hypot(q[0], q[1] - P.RF) > 0); });
+t('CAD: dlugie lopatki nie wypychaja tarczy przed rant', { ...EN, et: 65 }, (P, p) => Math.max(...zet(P.fan)) <= p.szerokosc_j * 12.7 + 0.5);
+for (const [k, v] of [['tf_wciecie', 120], ['tf_misa_gl', 250], ['tf_misa_sr', 400], ['tf_pierscien_sr', 600], ['tf_l_poza', 80], ['tf_stozek', 50], ['tf_otwor', 20]]) t('~CAD ' + k + '=' + v, { ...EN, [k]: v, segmenty: 48 });
 const CL = { dekielek: 6, dekielek_wys: 24 };
 t('centerlock: kolki w kazdym otworze sruby', CL, (P, p) => P.rBolts.components === p.liczba_srub);
 t('centerlock bez kolkow', { ...CL, dk6_kolki: false }, (P) => P.bolts.f.length === 0);

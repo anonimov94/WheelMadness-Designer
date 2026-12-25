@@ -27,7 +27,7 @@
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
       stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24, dk6_kolki: true,
-      turbo: false, tf_wewn: false, tf_nak_sr: 0, tf_sr: 0, tf_grub: 1.5, tf_stozek: 0, tf_z: 2, tf_otwor: 0, tf_ile: 20, tf_l_od_sr: 0, tf_l_do_sr: 0, tf_l_wys: 22, tf_l_wys2: 22, tf_l_kat: 18, tf_l_luk: 0, tf_l_ksztalt: 1, tf_stopka: 10, tf_mocow: 0, tf_nity: 3, tf_nit_sr: 5, tf_sruby: 10, tf_sruby_sr: 0,
+      turbo: false, tf_wewn: false, tf_nak_sr: 0, tf_l_poza: 0, tf_misa_sr: 0, tf_misa_gl: 60, tf_wciecie: 0, tf_wciecie_kat: 135, tf_pierscien_sr: 0, tf_gr_pola: 3, tf_t1_powt: 1, tf_t2_powt: 1, tf_sr: 0, tf_grub: 1.5, tf_stozek: 0, tf_z: 2, tf_otwor: 0, tf_ile: 20, tf_l_od_sr: 0, tf_l_do_sr: 0, tf_l_wys: 22, tf_l_wys2: 22, tf_l_kat: 18, tf_l_luk: 0, tf_l_ksztalt: 1, tf_stopka: 10, tf_mocow: 0, tf_nity: 3, tf_nit_sr: 5, tf_sruby: 10, tf_sruby_sr: 0,
       tf_kolor_tarczy: '#e8e9ec', tf_kolor_lop: '#c9ccd2', tf_kolor_nit: '#8d929b',
       tf_gr_wzor: 0, tf_gr_rzut: 0, tf_gr_ile: 24, tf_gr_rzedy: 3, tf_gr_linia: 3, tf_gr_od_sr: 0, tf_gr_do_sr: 0, tf_gr_obrot: 0, tf_gr_x: 0, tf_gr_y: 0, tf_gr_skala: 100, tf_kolor_wzor: '#17181c', tf_kolor_akcent: '#c8102e',
       tf_t1: '', tf_t1_czc: 0, tf_t1_roz: 28, tf_t1_sr: 0, tf_t1_kat: 0, tf_t1_odstep: 2, tf_t1_odwr: false, tf_t1_kolor: '#17181c',
@@ -1776,36 +1776,59 @@
   // Wymiary tarczy; 0 w ustawieniach = auto. otw = promien elementu, ktory przechodzi przez srodek (dekielek), baza = najdalszy punkt felgi pod tarcza.
   function wymiaryTurbo(p, otw, baza, podLopatkami) {
     const RB = p.srednica_cale * 25.4 / 2, g = Math.max(0.3, p.tf_grub), sk = Math.max(2, p.tf_stopka);
-    const R = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2);
+    const Rz = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2), R = Math.max(60, Rz - Math.max(0, p.tf_l_poza));   // Rz = konce lopatek, R = tarcza
     const r0 = Math.max(10, Math.min(R - 30, p.tf_otwor > 0 ? p.tf_otwor / 2 : otw > 0 ? otw + 3 : 65));
     // lopatki w srodku: tarcza nie moze zejsc nizej niz wysokosc lopatek nad tym, co pod nimi jest
     const wewn = !!p.tf_wewn, zapas = wewn && p.tf_ile > 0 && podLopatkami > -1e8 ? podLopatkami + Math.max(p.tf_l_wys, p.tf_l_wys2, g + 0.5) + 2 : -1e9;
-    const zb = Math.max(baza + p.tf_z, zapas), H = Math.max(0, p.tf_stozek), zf = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
-    const zewn = wewn ? Math.min(R, RB - p.grubosc - 2) : R;   // w srodku lopatki musza zmiescic sie w obreczy
-    const r2 = Math.max(r0 + 10, Math.min(p.tf_l_do_sr > 0 ? p.tf_l_do_sr / 2 : zewn - sk - g - 1, zewn - sk - g));
-    const r1 = Math.max(r0 + 2, Math.min(p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7, r2 - 8));
+    // w srodku tarcza nie wychodzi przed rant: gdy brakuje miejsca, lopatki sa krotsze (hmax)
+    const rant = wewn ? Math.max(p.szerokosc_j * 25.4 / 2 - g - 2, podLopatkami + 7) : 1e9, zb = Math.min(Math.max(baza + p.tf_z, zapas), rant), hmax = wewn && podLopatkami > -1e8 ? Math.max(g + 0.5, zb - podLopatkami - 2) : 1e9, H = Math.max(0, p.tf_stozek), stozek = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
+    // misa w srodku: dno z mocowaniem, prawie pionowa sciana i zaokraglone przejscie w plaskie czolo (proporcje z modelu CAD)
+    const rm = p.tf_misa_sr > 0 ? Math.min(R - 15, p.tf_misa_sr / 2) : 0, gl = rm > r0 * 1.15 + 4 ? Math.max(0, Math.min(p.tf_misa_gl, zb - baza - 1)) : 0, c = Math.min(10, gl / 3);
+    const misa = [];   // [promien, glebokosc] rosnaco po promieniu
+    if (gl > 0.5) { const a = Math.max(r0 + 2, rm * 0.84), b = Math.max(a + 1, rm * 0.91); misa.push([r0, gl], [a, gl], [b, c], [Math.max(b + 0.5, rm * 0.95), c * 0.35], [rm, 0]); }
+    const dno = (r) => { if (!misa.length || r >= rm) return 0; for (let i = 1; i < misa.length; ++i) if (r <= misa[i][0]) { const [r1, d1] = misa[i - 1], [r2, d2] = misa[i]; return d1 + (d2 - d1) * Math.max(0, (r - r1) / (r2 - r1)); } return 0; };
+    const zf = (r) => stozek(r) - dno(r);
+    const zewn = wewn ? Math.min(Rz, RB - p.grubosc - 2) : Rz;   // w srodku lopatki musza zmiescic sie w obreczy
+    const r2 = Math.max(r0 + 10, Math.min(p.tf_l_do_sr > 0 ? p.tf_l_do_sr / 2 : zewn - (p.tf_l_poza > 0 ? 0.7 : sk + g + 1), zewn - (p.tf_l_poza > 0 ? 0.6 : sk + g)));
+    const r1 = Math.max(r0 + 2, misa.length ? rm : 0, Math.min(p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7, r2 - 8));
     const rs = Math.max(r0 + 8, Math.min(R - 8, p.tf_sruby_sr > 0 ? p.tf_sruby_sr / 2 : (r0 + r1) / 2));
-    return { R, r0, r1, r2, rs, g, sk, H, zb, zf, wewn };
+    return { R, r0, r1, r2: Math.max(r2, r1 + 8), rs, g, sk, H, zb, zf, stozek, misa, rm: misa.length ? rm : 0, wewn, hmax };
   }
   function buildTurbo(P, p, otw, baza, podLopatkami) {
     const w = wymiaryTurbo(p, otw, baza, podLopatkami), { R, r0, r1, r2, g, sk, H, zf, wewn } = w, otwory = [], segm = Math.max(48, Math.min(360, p.segmenty | 0));
-    const prof = [], M = 12;
-    for (let i = 0; i <= M; ++i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r) - g]); }
-    for (let i = M; i >= 0; --i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r)]); }
-    revolve(P.fan, prof, segm);
+    // profil: czolo od otworu do brzegu; spod to czolo przesuniete o grubosc (na scianie misy takze w bok, zeby nie zrobila sie cienka)
+    const rr = []; if (w.misa.length) for (const q of w.misa) rr.push(q[0]); else rr.push(r0);
+    const od = rr[rr.length - 1]; for (let i = 1; i <= 12; ++i) rr.push(od + (R - od) * i / 12);
+    const czolo0 = rr.map((r) => [r, zf(r)]), spod = czolo0.map(([r, z], i) => [i && i < w.misa.length ? r + g : r, z - g]);
+    const wc = Math.max(0, Math.min(p.tf_wciecie / 2, (R - Math.max(od, r0) - 6))), wa = p.tf_wciecie_kat * PI / 180;
+    // wciecie na zawor: polkole w brzegu tarczy; bliżej srodka promienie zostaja, zewnetrzne sa sciskane do nowego brzegu
+    const brzeg = (a) => { const d = Math.atan2(Math.sin(a - wa), Math.cos(a - wa)), y = R * Math.sin(d); return Math.cos(d) > 0 && Math.abs(y) < wc ? R * Math.cos(d) - Math.sqrt(wc * wc - y * y) : R; };
+    const katy = []; for (let k = 0; k < segm; ++k) katy.push(2 * PI * k / segm);
+    if (wc > 0) { const pol = Math.asin(Math.min(1, wc / R)); for (let k = -24; k <= 24; ++k) katy.push(((wa + pol * Math.sin(k / 48 * PI)) % (2 * PI) + 2 * PI) % (2 * PI)); katy.sort((a, b) => a - b); }
+    const A = katy.filter((a, i) => !i || a - katy[i - 1] > 1e-4), pr = spod.concat(czolo0.slice().reverse());
+    const pierscien = pr.map(([r, z]) => A.map((a) => { const rb = wc > 0 && r > od ? od + (r - od) * (brzeg(a) - od) / (R - od) : r; return P.fan.v(rb * Math.cos(a), rb * Math.sin(a), z); }));
+    for (let i = 0; i < pr.length; ++i) for (let k = 0; k < A.length; ++k) { const j = (i + 1) % pr.length, k2 = (k + 1) % A.length; P.fan.quad(pierscien[i][k], pierscien[i][k2], pierscien[j][k2], pierscien[j][k]); }
+    // pierscien ze srubami wokol nakretki centralnej
+    const po = Math.min(p.tf_pierscien_sr / 2, w.rm > 0 ? w.misa[1][0] : R - 10), pi = Math.max(r0, po - 24);
+    if (po - pi > 8) {
+      const z = zf((pi + po) / 2), rsr = (pi + po) / 2;
+      revolve(P.rivets, [[pi, z - 0.3], [po, z - 0.3], [po, z + 5], [po - 1, z + 6], [pi + 1, z + 6], [pi, z + 5]], segm);
+      for (let i = 0; i < 6; ++i) { const a = 2 * PI * (i + 0.25) / 6; imbus(P.rivets, rsr * Math.cos(a), rsr * Math.sin(a), a, Math.min(8, (po - pi) * 0.4), 1, Math.min(6, (po - pi) * 0.35), z + 5.6, z + 10, z + 7.5, 24); }
+    }
     const nach = H / (R - r0);   // spadek stozka: normalna tarczy odchyla sie na zewnatrz
     const n = Math.max(0, Math.min(60, p.tf_ile | 0)), K = 16, kat = p.tf_l_kat * PI / 180, luk = p.tf_l_luk * PI / 180, F = g + sk;
     const rn = Math.max(0.6, Math.min(p.tf_nit_sr / 2, sk / 2 - 0.3)), nity = Math.max(1, Math.min(6, p.tf_nity | 0)), mocow = p.tf_mocow | 0;
     const wysokosc = (s) => {
       const h = p.tf_l_wys + (p.tf_l_wys2 - p.tf_l_wys) * s, k = p.tf_l_ksztalt | 0;
-      return Math.max(g + 0.5, k === 1 ? h * Math.min(1, 0.3 + 0.75 * Math.sin(PI * (0.08 + 0.84 * s))) : k === 2 ? h * (0.2 + 0.8 * Math.pow(s, 0.7)) : h);
+      const s1 = 1 - Math.min(0.5, 20 / Math.max(1, r2 - r1));   // ksztalt 3: pelna wysokosc i sciety koniec
+      return Math.min(w.hmax, Math.max(g + 0.5, k === 3 ? (s <= s1 ? p.tf_l_wys : p.tf_l_wys + (p.tf_l_wys2 - p.tf_l_wys) * (s - s1) / (1 - s1)) : k === 1 ? h * Math.min(1, 0.3 + 0.75 * Math.sin(PI * (0.08 + 0.84 * s))) : k === 2 ? h * (0.2 + 0.8 * Math.pow(s, 0.7)) : h));
     };
     for (let i = 0; i < n; ++i) {
       const a0 = 2 * PI * i / n;
       const tor = (s) => { const r = r1 + (r2 - r1) * s, a = a0 + kat * s + luk * Math.sin(PI * s); return [r * Math.cos(a), r * Math.sin(a)]; };
       const punkt = (s, u) => { const q = tor(s), a = tor(s - 0.001), b = tor(s + 0.001), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [q[0] - dy / l * u, q[1] + dx / l * u]; };
       // v liczone od powierzchni, na ktorej lezy stopka: czolo tarczy albo (wewn) jej spod, wtedy w przeciwna strone
-      const naTarczy = (q, v) => { const r = Math.hypot(q[0], q[1]) || 1, d = Math.hypot(nach, 1), s = wewn ? -1 : 1, poza = s * v * nach / d / r; return [q[0] * (1 + poza), q[1] * (1 + poza), zf(r) - (wewn ? g : 0) + s * v / d]; };
+      const naTarczy = (q, v) => { const r = Math.hypot(q[0], q[1]) || 1, d = Math.hypot(nach, 1), s = wewn ? -1 : 1, poza = s * v * nach / d / r; return [q[0] * (1 + poza), q[1] * (1 + poza), w.stozek(r) - (wewn ? g : 0) + s * v / d]; };
       const pierscienie = [];
       for (let j = 0; j <= K; ++j) {
         const s = j / K, h = wysokosc(s);
@@ -1832,7 +1855,7 @@
       const a = 2 * PI * (i + 0.5) / ile, z = zf(w.rs);
       imbus(P.rivets, w.rs * Math.cos(a), w.rs * Math.sin(a), a, 6, 1, 5, z - 0.6, z + 3, z + 0.8, 24);
     }
-    P.turbo = { R, r0, r1, r2, rs: w.rs, otwory };
+    P.turbo = { R, r0, r1, r2, rs: w.rs, rm: w.rm, otwory, wciecie: wc > 0 ? [R * Math.cos(wa), R * Math.sin(wa), wc] : null };
   }
 
   // GLOWNA FUNKCJA: ustawienia -> gotowa felga. Kolejno beben, piasta, ramiona, pierscien, tarcza, sruby; na koncu kontrola siatek i ustawienie osi.

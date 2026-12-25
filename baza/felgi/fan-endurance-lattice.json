@@ -1,0 +1,52 @@
+{
+ "nazwa": {
+  "en": "Turbofan: endurance lattice",
+  "pl": "Turbofan: kratownica wyścigowa"
+ },
+ "autor": "RIM LAB",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "srednica_cale": 16,
+  "szerokosc_j": 13,
+  "et": 10,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 34,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_wewn": true,
+  "tf_wciecie": 50,
+  "tf_ile": 36,
+  "tf_l_ksztalt": 3,
+  "tf_l_kat": 0,
+  "tf_mocow": 2,
+  "tf_grub": 3,
+  "tf_l_poza": 10,
+  "tf_misa_sr": 196,
+  "tf_misa_gl": 112,
+  "tf_pierscien_sr": 180,
+  "tf_otwor": 135,
+  "tf_l_wys": 95,
+  "tf_l_wys2": 60,
+  "tf_stopka": 2,
+  "tf_sruby": 5,
+  "tf_sruby_sr": 148,
+  "tf_gr_wzor": 8,
+  "tf_gr_linia": 4,
+  "tf_kolor_tarczy": "#1b1c20",
+  "tf_kolor_wzor": "#c9a24a",
+  "tf_kolor_lop": "#8d929b",
+  "tf_kolor_nit": "#c9ccd2"
+ }
+}

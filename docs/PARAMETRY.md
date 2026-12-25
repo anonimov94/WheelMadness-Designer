@@ -230,15 +230,21 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 |---|---|---|---|---|
 | Załóż turbofan | `turbo` | tak / nie | nie | Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem. |
 | Średnica tarczy | `tf_sr` | 0 – 700 mm | 0 | 0 = automatycznie, pod obręcz. |
-| Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | nie | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, żeby nie zahaczały o ramiona. |
+| Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | nie | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze. |
 | Grubość blachy tarczy | `tf_grub` | 0.5 – 6 mm | 1.5 |  |
 | Wysokość stożka (0 = płaska) | `tf_stozek` | 0 – 80 mm | 0 | Naklejkę można pobrać tylko dla płaskiej tarczy. |
 | Odsunięcie tarczy od felgi | `tf_z` | -40 – 80 mm | 2 |  |
 | Otwór w środku (0 = auto) | `tf_otwor` | 0 – 500 mm | 0 |  |
+| Misa w środku, średnica (0 = brak) | `tf_misa_sr` | 0 – 400 mm | 0 | Tarcza schodzi w głąb wokół nakrętki. |
+| Głębokość misy | `tf_misa_gl` | 5 – 160 mm | 60 | Schodzi tylko tak głęboko, ile jest miejsca przed frontem felgi. |
+| Pierścień ze śrubami wokół nakrętki (0 = brak) | `tf_pierscien_sr` | 0 – 400 mm | 0 |  |
+| Wcięcie na zawór, średnica (0 = brak) | `tf_wciecie` | 0 – 120 mm | 0 |  |
+| Położenie wcięcia | `tf_wciecie_kat` | 0 – 360 ° | 135 |  |
+| Łopatki wystają za tarczę | `tf_l_poza` | 0 – 80 mm | 0 | Tarcza się zmniejsza, łopatki zostają. |
 | Liczba łopatek | `tf_ile` | 0 – 60 | 20 |  |
 | Początek łopatek, średnica (0 = auto) | `tf_l_od_sr` | 0 – 640 mm | 0 |  |
 | Koniec łopatek, średnica (0 = auto) | `tf_l_do_sr` | 0 – 700 mm | 0 |  |
-| Kształt łopatki | `tf_l_ksztalt` | Prosta<br>Zaokrąglone końce<br>Płetwa rosnąca na zewnątrz | Zaokrąglone końce |  |
+| Kształt łopatki | `tf_l_ksztalt` | Prosta<br>Zaokrąglone końce<br>Płetwa rosnąca na zewnątrz<br>Głęboka ze ściętym końcem | Zaokrąglone końce |  |
 | Wysokość łopatki od środka | `tf_l_wys` | 2 – 80 mm | 22 |  |
 | Wysokość łopatki na zewnątrz | `tf_l_wys2` | 2 – 80 mm | 22 |  |
 | Skos łopatek | `tf_l_kat` | -80 – 80 ° | 18 | Minus daje lustrzany wentylator na drugą stronę auta. |
@@ -253,7 +259,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Kolor łopatek | `tf_kolor_lop` | #rrggbb | #c9ccd2 |  |
 | Kolor nitów i śrub | `tf_kolor_nit` | #rrggbb | #8d929b |  |
 | Średnica naklejki (0 = cała tarcza) | `tf_nak_sr` | 0 – 700 mm | 0 |  |
-| Wzór na tarczy | `tf_gr_wzor` | Brak<br>Mozaika z sześciokątów<br>Siatka szprych (styl RS)<br>Podwójne szprychy<br>Gwiazda<br>Szachownica<br>Mozaika z trójkątów<br>Pasy wyścigowe | Brak |  |
+| Wzór na tarczy | `tf_gr_wzor` | Brak<br>Mozaika z sześciokątów<br>Siatka szprych (styl RS)<br>Podwójne szprychy<br>Gwiazda<br>Szachownica<br>Mozaika z trójkątów<br>Pasy wyścigowe<br>Kratownica wyścigowa z polami | Brak |  |
 | Rzutowanie | `tf_gr_rzut` | Z przodu (płaskie)<br>Po okręgu (cylindryczne) | Z przodu (płaskie) | Z przodu: płasko na tarczę. Po okręgu: wzór wygina się wzdłuż koła. |
 | Liczba powtórzeń / szprych | `tf_gr_ile` | 3 – 96 | 24 |  |
 | Liczba rzędów | `tf_gr_rzedy` | 1 – 12 | 3 |  |
@@ -264,12 +270,14 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Położenie wzoru X | `tf_gr_x` | -200 – 200 mm | 0 |  |
 | Położenie wzoru Y | `tf_gr_y` | -200 – 200 mm | 0 |  |
 | Skala wzoru | `tf_gr_skala` | 20 – 300 % | 100 |  |
+| Pełne pola w kratownicy | `tf_gr_pola` | 0 – 6 | 3 |  |
 | Kolor wzoru | `tf_kolor_wzor` | #rrggbb | #17181c |  |
 | Kolor akcentu | `tf_kolor_akcent` | #rrggbb | #c8102e |  |
 | Napis 1: litery po okręgu | `tf_t1` | tekst |  |  |
 | Napis 1: czcionka | `tf_t1_czc` | Gruba<br>Impact<br>Wyścigowa pochyła<br>Techniczna<br>Maszynowa<br>Szeryfowa<br>Odręczna<br>Moja czcionka (z pliku) | Gruba |  |
 | Napis 1: wysokość liter | `tf_t1_roz` | 3 – 80 mm | 28 |  |
 | Napis 1: średnica okręgu (0 = auto) | `tf_t1_sr` | 0 – 700 mm | 0 |  |
+| Napis 1: powtórzenia po okręgu | `tf_t1_powt` | 1 – 8 | 1 |  |
 | Napis 1: położenie | `tf_t1_kat` | -180 – 180 ° | 0 |  |
 | Napis 1: odstęp liter | `tf_t1_odstep` | -3 – 30 mm | 2 |  |
 | Napis 1: do czytania na dole | `tf_t1_odwr` | tak / nie | nie |  |
@@ -278,6 +286,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Napis 2: czcionka | `tf_t2_czc` | Gruba<br>Impact<br>Wyścigowa pochyła<br>Techniczna<br>Maszynowa<br>Szeryfowa<br>Odręczna<br>Moja czcionka (z pliku) | Gruba |  |
 | Napis 2: wysokość liter | `tf_t2_roz` | 3 – 80 mm | 20 |  |
 | Napis 2: średnica okręgu (0 = auto) | `tf_t2_sr` | 0 – 700 mm | 0 |  |
+| Napis 2: powtórzenia po okręgu | `tf_t2_powt` | 1 – 8 | 1 |  |
 | Napis 2: położenie | `tf_t2_kat` | -180 – 180 ° | 180 |  |
 | Napis 2: odstęp liter | `tf_t2_odstep` | -3 – 30 mm | 2 |  |
 | Napis 2: do czytania na dole | `tf_t2_odwr` | tak / nie | tak |  |

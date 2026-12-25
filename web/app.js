@@ -218,6 +218,9 @@
   }
   const START_TF = { turbo: true };
   const STYLE_TF = [
+    ['Endurance 1:1', 'Wyścigowy 1:1', { tf_wewn: true, tf_sr: 0, tf_l_poza: 10, tf_misa_sr: 196, tf_misa_gl: 112, tf_wciecie: 50, tf_pierscien_sr: 180, tf_otwor: 135, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 95, tf_l_wys2: 60, tf_l_kat: 0, tf_l_luk: 0, tf_stopka: 2, tf_grub: 3, tf_mocow: 2, tf_sruby: 5, tf_sruby_sr: 148, tf_stozek: 0,
+      tf_gr_wzor: 8, tf_gr_ile: 24, tf_gr_linia: 4, tf_gr_pola: 3, tf_kolor_tarczy: '#1b1c20', tf_kolor_wzor: '#c9a24a', tf_kolor_lop: '#8d929b', tf_kolor_nit: '#c9ccd2' }],
+    ['Ring lettering', 'Napisy po okręgu', { tf_wewn: true, tf_l_poza: 45, tf_wciecie: 55, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 40, tf_l_wys2: 22, tf_l_kat: 14, tf_stopka: 3, tf_mocow: 2, tf_gr_wzor: 0, tf_kolor_tarczy: '#f1efe8', tf_kolor_lop: '#e8e4d6', tf_t1: 'RIM LAB', tf_t1_powt: 2, tf_t1_roz: 34, tf_t1_kolor: '#c8102e', tf_t2: 'ENDURANCE', tf_t2_powt: 2, tf_t2_kat: 90, tf_t2_roz: 34, tf_t2_kolor: '#c8102e' }],
     ['Race, plain', 'Wyścigowy, gładki', {}],
     ['RS mesh', 'Siatka RS', { tf_gr_wzor: 2, tf_gr_ile: 20, tf_gr_linia: 4, tf_kolor_tarczy: '#d9b45a', tf_kolor_wzor: '#f2f2f2', tf_kolor_akcent: '#17181c', tf_kolor_lop: '#e8e9ec', tf_l_od_sr: 340 }],
     ['Twin spokes', 'Podwójne szprychy', { tf_gr_wzor: 3, tf_gr_ile: 7, tf_gr_linia: 7, tf_kolor_tarczy: '#17181c', tf_kolor_wzor: '#e8e9ec', tf_kolor_akcent: '#c8102e', tf_kolor_lop: '#17181c' }],

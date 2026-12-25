@@ -1,0 +1,49 @@
+{
+ "nazwa": {
+  "en": "Turbofan: ring lettering",
+  "pl": "Turbofan: napisy po okręgu"
+ },
+ "autor": "RIM LAB",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "srednica_cale": 16,
+  "szerokosc_j": 13,
+  "et": 10,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 34,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_wewn": true,
+  "tf_wciecie": 50,
+  "tf_ile": 36,
+  "tf_l_ksztalt": 3,
+  "tf_l_kat": 14,
+  "tf_mocow": 2,
+  "tf_grub": 3,
+  "tf_l_poza": 45,
+  "tf_l_wys": 40,
+  "tf_stopka": 3,
+  "tf_kolor_tarczy": "#f1efe8",
+  "tf_kolor_lop": "#e8e4d6",
+  "tf_t1": "RIM LAB",
+  "tf_t1_powt": 2,
+  "tf_t1_roz": 30,
+  "tf_t1_kolor": "#c8102e",
+  "tf_t2": "ENDURANCE",
+  "tf_t2_powt": 2,
+  "tf_t2_kat": 90,
+  "tf_t2_roz": 30
+ }
+}
