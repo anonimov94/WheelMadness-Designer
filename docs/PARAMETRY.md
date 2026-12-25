@@ -230,7 +230,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 |---|---|---|---|---|
 | Załóż turbofan | `turbo` | tak / nie | nie | Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem. |
 | Średnica tarczy | `tf_sr` | 0 – 700 mm | 0 | 0 = automatycznie, pod obręcz. |
-| Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | nie | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze. |
+| Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | tak | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze. |
 | Grubość blachy tarczy | `tf_grub` | 0.5 – 6 mm | 1.5 |  |
 | Wysokość stożka (0 = płaska) | `tf_stozek` | 0 – 80 mm | 0 | Naklejkę można pobrać tylko dla płaskiej tarczy. |
 | Odsunięcie tarczy od felgi | `tf_z` | -40 – 80 mm | 2 |  |

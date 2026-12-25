@@ -213,7 +213,7 @@ for (const i of [0, 3, 26, 27, 32, 41, 44, 48, 52, 54, 57]) for (const k of Obje
 t('hex: wzor wraca do auta bez zmian', {}, () => { const a = W.presety()[3].p, p = Object.assign(W.defaults(), a, { typ: 2 }); W.build(p); p.typ = 0; return JSON.stringify(W.build(p).bars.p) === JSON.stringify(W.build(Object.assign(W.defaults(), a)).bars.p); });
 
 // ---- turbofan i centerlock ----
-const TF = { turbo: true };
+const TF = { tf_wewn: false, turbo: true };
 t('turbofan wylaczony: brak czesci', {}, (P) => P.fan.f.length + P.vanes.f.length + P.rivets.f.length === 0);
 t('turbofan: tarcza, 20 lopatek, nity po 3', TF, (P) => P.rFan.components === 1 && P.rVanes.components === 20 && P.rRivets.components >= 60);
 t('turbofan plaski: przod tarczy w jednej plaszczyznie', { ...TF, tf_ile: 0, tf_sruby: 0 }, (P) => { const z = P.fan.p.map((q) => -q[1]); return Math.abs(Math.max(...z) - Math.min(...z) - 1.5) < 1e-6; });
