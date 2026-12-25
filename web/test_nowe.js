@@ -3,7 +3,7 @@
 globalThis.earcut = require('./lib/earcut.min.js'); require('./wheelgen.js');
 const W = globalThis.WheelGen, [ktora, ileCz] = (process.argv[2] || '1/1').split('/').map(Number); let bad = 0, n = 0, nr = 0;
 const vol = (m) => { let v = 0; for (let i = 0; i < m.f.length; i += 3) { const [a, b, c] = [m.p[m.f[i]], m.p[m.f[i + 1]], m.p[m.f[i + 2]]]; v += (a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6; } return v; };
-const CZ = ['barrel', 'hub', 'bars', 'ring', 'disc', 'extra', 'bolts'];
+const CZ = ['barrel', 'hub', 'bars', 'ring', 'disc', 'extra', 'bolts', 'fan', 'vanes', 'rivets'];
 function t(name, o, chk) {
   if (nr++ % ileCz !== ktora - 1) return;
   const p = Object.assign(W.defaults(), o); let P, s, r = '', ok = false;
@@ -211,6 +211,35 @@ for (const x of AUTA) {
 const RCZ = { rc_srednica: [20, 120], rc_szer: [8, 60], rc_et: [-10, 15], rc_grub: [0.6, 4], rc_studnia: [0.5, 6], rc_rant: [0.3, 4], rc_siedz: [1, 12], rc_hex: [4, 24], rc_hex_luz: [0, 1], rc_hex_gleb: [1, 14], rc_os: [1, 10], rc_naboj_grub: [3, 20] };
 for (const i of [0, 3, 26, 27, 32, 41, 44, 48, 52, 54, 57]) for (const k of Object.keys(RCZ)) for (const v of RCZ[k]) t('~hex skrajne ' + k + '=' + v + ' wzor ' + i, { ...W.presety()[i].p, typ: 2, segmenty: 48, [k]: v });
 t('hex: wzor wraca do auta bez zmian', {}, () => { const a = W.presety()[3].p, p = Object.assign(W.defaults(), a, { typ: 2 }); W.build(p); p.typ = 0; return JSON.stringify(W.build(p).bars.p) === JSON.stringify(W.build(Object.assign(W.defaults(), a)).bars.p); });
+
+// ---- turbofan i centerlock ----
+const TF = { turbo: true };
+t('turbofan wylaczony: brak czesci', {}, (P) => P.fan.f.length + P.vanes.f.length + P.rivets.f.length === 0);
+t('turbofan: tarcza, 20 lopatek, nity po 3', TF, (P) => P.rFan.components === 1 && P.rVanes.components === 20 && P.rRivets.components >= 60);
+t('turbofan plaski: przod tarczy w jednej plaszczyznie', { ...TF, tf_ile: 0, tf_sruby: 0 }, (P) => { const z = P.fan.p.map((q) => -q[1]); return Math.abs(Math.max(...z) - Math.min(...z) - 1.5) < 1e-6; });
+t('turbofan stozek 30 mm', { ...TF, tf_stozek: 30 }, (P) => { const z = P.fan.p.map((q) => -q[1]); return Math.abs(Math.max(...z) - Math.min(...z) - 31.5) < 1e-6; });
+t('turbofan: lopatka stoi 90 st. na wysokosc 30', { ...TF, tf_l_wys: 30, tf_l_wys2: 30, tf_l_ksztalt: 0 }, (P) => Math.abs(przod(P.vanes) - przod(P.fan) - 30) < 0.2);
+t('turbofan stoi przed ramionami concave', { ...TF, pret_concave: 60, tf_ile: 0 }, (P) => Math.min(...P.fan.p.map((q) => -q[1])) >= przod(P.bars) - 1e-6);
+t('turbofan nie zmienia felgi pod spodem', TF, (P) => JSON.stringify(P.bars.p) === JSON.stringify(W.build(W.defaults()).bars.p));
+t('turbofan: zgrzewy zamiast nitow', { ...TF, tf_mocow: 1 }, (P) => P.rivets.f.length > 0);
+t('turbofan: bez mocowan i srub', { ...TF, tf_mocow: 2, tf_sruby: 0 }, (P) => P.rivets.f.length === 0);
+t('turbofan w felce RC jest pomijany', { ...TF, typ: 2 }, (P) => P.fan.f.length === 0);
+const TFZ = { tf_sr: [100, 700], tf_grub: [0.5, 6], tf_stozek: [0, 80], tf_z: [-20, 60], tf_otwor: [20, 500], tf_ile: [0, 60], tf_l_od_sr: [20, 640], tf_l_do_sr: [20, 700], tf_l_wys: [2, 80], tf_l_wys2: [2, 80], tf_l_kat: [-80, 80], tf_l_luk: [-40, 40], tf_stopka: [2, 30], tf_nity: [1, 6], tf_nit_sr: [2, 14], tf_sruby: [0, 40], tf_sruby_sr: [40, 640] };
+for (const k of Object.keys(TFZ)) for (const v of TFZ[k]) t('~turbofan ' + k + '=' + v, { ...TF, [k]: v, segmenty: 48 });
+const WE = { turbo: true, tf_wewn: true };
+const zet = (m) => m.p.map((q) => -q[1]);
+t('lopatki w srodku: za tarcza, wystaje tylko nit', WE, (P) => Math.max(...zet(P.vanes)) <= Math.max(...zet(P.fan)) - 1.4 && Math.max(...zet(P.rivets)) > Math.max(...zet(P.fan)));
+t('lopatki w srodku: wysokosc 30 za tarcza', { ...WE, tf_l_wys: 30, tf_l_wys2: 30, tf_l_ksztalt: 0 }, (P) => Math.abs(Math.max(...zet(P.fan)) - 1.5 - Math.min(...zet(P.vanes)) - 30) < 0.2);
+for (const [n, o] of [['domyslna', {}], ['concave', { pret_concave: 60 }], ['pelna tarcza', { prety: false, tarcza: true }], ['grube ramiona', { pret_gleb: 45, pret_wypuk: 25 }]]) t('lopatki w srodku nie wchodza w felge: ' + n, { ...WE, ...o }, (P, p) => {
+  const { r1, r2 } = P.turbo, pod = Math.max(...['hub', 'bars', 'ring', 'disc'].flatMap((k) => P[k].p.filter((q) => promien(P, q) >= r1 && promien(P, q) <= r2).map((q) => -q[1])), -1e9);
+  return Math.min(...zet(P.vanes)) >= pod + 1 && Math.max(...P.vanes.p.map((q) => promien(P, q))) <= p.srednica_cale * 12.7 - p.grubosc;
+});
+for (const [k, v] of [['tf_stozek', 80], ['tf_l_kat', -80], ['tf_stopka', 30], ['tf_l_wys', 80], ['tf_sr', 100], ['tf_ile', 60], ['tf_mocow', 1], ['tf_z', -40]]) t('~lopatki w srodku ' + k + '=' + v, { ...WE, [k]: v, segmenty: 48 });
+const CL = { dekielek: 6, dekielek_wys: 24 };
+t('centerlock: kolki w kazdym otworze sruby', CL, (P, p) => P.rBolts.components === p.liczba_srub);
+t('centerlock bez kolkow', { ...CL, dk6_kolki: false }, (P) => P.bolts.f.length === 0);
+t('centerlock + turbofan: otwor w tarczy wiekszy od nakretki', { ...CL, ...TF }, (P) => Math.min(...P.fan.p.map((q) => promien(P, q))) > Math.max(...P.extra.p.map((q) => promien(P, q))));
+for (const [k, l] of Object.entries({ dk6_ile: [3, 36], dk6_sr: [10, 240], dk6_gleb: [0.5, 40], dk6_szer: [1, 120], dk6_pin: [1, 18], dekielek_logo: [0, 150], dekielek_wys: [1, 60] })) for (const v of l) t('~centerlock ' + k + '=' + v, { ...CL, [k]: v, segmenty: 48 });
 
 // ---- losowe kombinacje (powtarzalne) ----
 let sd = 4242; const R = (a, b) => { sd = (sd * 1103515245 + 12345) & 0x7fffffff; return a + (b - a) * sd / 0x7fffffff; }, I = (a, b) => Math.floor(R(a, b + 0.999));

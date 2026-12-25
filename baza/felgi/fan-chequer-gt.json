@@ -1,0 +1,37 @@
+{
+ "nazwa": {
+  "en": "Turbofan: chequered GT",
+  "pl": "Turbofan: szachownica GT"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "szerokosc_j": 10,
+  "et": 25,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 36,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_gr_wzor": 5,
+  "tf_gr_rzut": 1,
+  "tf_gr_ile": 40,
+  "tf_t1": "ENDURANCE",
+  "tf_t1_czc": 2,
+  "tf_t1_sr": 190,
+  "tf_t1_kolor": "#c8102e",
+  "tf_ile": 18
+ }
+}

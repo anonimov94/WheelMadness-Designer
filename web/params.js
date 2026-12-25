@@ -8,6 +8,25 @@
   const S = (k, en, pl, he, hp, u, r, w) => ({ k, en, pl, he, hp, u, r, w });
   const B = (k, en, pl, he, hp, w) => ({ k, en, pl, he, hp, t: 'bool', w });
   const L = (k, en, pl, he, hp, o, w) => ({ k, en, pl, he, hp, t: 'sel', o, w });
+  const C = (k, en, pl, w) => ({ k, en, pl, he: '', hp: '', t: 'color', w });
+  const X = (k, en, pl, w) => ({ k, en, pl, he: '', hp: '', t: 'text', w });
+  // turbofan: warunki widocznosci, nazwy wzorow i czcionek (te same co w turbofan.js) i suwaki jednego napisu
+  const fan = (P) => P.turbo, vanes = (P) => P.turbo && P.tf_ile > 0, art = (P) => P.turbo && P.tf_gr_wzor > 0;
+  const WZORY = [['None', 'Brak'], ['Hex mosaic', 'Mozaika z sześciokątów'], ['Cross-spoke mesh (RS style)', 'Siatka szprych (styl RS)'], ['Twin spokes', 'Podwójne szprychy'], ['Star', 'Gwiazda'], ['Chequered flag', 'Szachownica'], ['Triangle mosaic', 'Mozaika z trójkątów'], ['Racing stripes', 'Pasy wyścigowe']];
+  const CZCIONKI = [['Heavy', 'Gruba'], ['Impact', 'Impact'], ['Race italic', 'Wyścigowa pochyła'], ['Technical', 'Techniczna'], ['Monospace', 'Maszynowa'], ['Serif', 'Szeryfowa'], ['Script', 'Odręczna'], ['My font file', 'Moja czcionka (z pliku)']];
+  function napis(i) {
+    const k = 'tf_t' + i, en = 'Text ' + i + ': ', pl = 'Napis ' + i + ': ', on = (P) => P.turbo && !!P[k];
+    return [
+      X(k, en + 'letters around the circle', pl + 'litery po okręgu', fan),
+      L(k + '_czc', en + 'font', pl + 'czcionka', '', '', CZCIONKI, on),
+      S(k + '_roz', en + 'letter height', pl + 'wysokość liter', '', '', 'mm', [3, 80, 0.5, 1], on),
+      S(k + '_sr', en + 'circle diameter (0 = auto)', pl + 'średnica okręgu (0 = auto)', '', '', 'mm', [0, 700, 1, 0], on),
+      S(k + '_kat', en + 'position', pl + 'położenie', '', '', '°', [-180, 180, 1, 0], on),
+      S(k + '_odstep', en + 'letter spacing', pl + 'odstęp liter', '', '', 'mm', [-3, 30, 0.5, 1], on),
+      B(k + '_odwr', en + 'readable at the bottom', pl + 'do czytania na dole', '', '', on),
+      C(k + '_kolor', en + 'colour', pl + 'kolor', on),
+    ];
+  }
 
   function cut(x) {
     const k = (n) => x + '_' + n, on = (P) => P[k('on')], also = (f) => (P) => on(P) && f(P);
@@ -200,12 +219,13 @@
       S('dk5_gwint', 'Thread turns', 'Liczba zwojów gwintu', '', '', '', [0, 8, 1, 0], (P) => auto(P) && P.dekielek === 5 && P.dk5_srodek === 1),
       { ...S('dk5_plak_wys', 'Badge dome height', 'Wypukłość plakietki', '', '', 'mm', [0.2, 25, 0.2, 1], (P) => auto(P) && P.dekielek === 5 && P.dk5_srodek === 2), autoMm: true },
       L('dk5_jakosc', 'Cap detail level', 'Dokładność siatki dekielka', '', '', [['Light', 'Lekka'], ['Normal', 'Normalna'], ['Fine (for printing)', 'Gęsta (do druku)']], (P) => auto(P) && P.dekielek === 5),
-      { ...S('dk6_ile', 'Number of notches', 'Liczba wycięć', '', '', '', [3, 36, 1, 0], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_ile', 'Number of flutes', 'Liczba żłobków', '', '', '', [3, 36, 1, 0], (P) => auto(P) && P.dekielek === 6), autoMm: true },
       { ...S('dk6_sr', 'Nut diameter', 'Średnica nakrętki', '', '', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
-      { ...S('dk6_gleb', 'Notch depth', 'Głębokość wycięć', '', '', 'mm', [0.5, 40, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
-      { ...S('dk6_szer', 'Notch width', 'Szerokość wycięć', '', '', 'mm', [1, 120, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
-      { ...S('dk6_pin', 'Safety pin thickness', 'Grubość zawleczki', '', '', 'mm', [1, 18, 0.5, 1], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba), autoMm: true },
-      S('dk6_pin_kat', 'Safety pin angle', 'Kąt zawleczki', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba),
+      { ...S('dk6_gleb', 'Flute depth', 'Głębokość żłobków', '', '', 'mm', [0.5, 40, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_szer', 'Flute width', 'Szerokość żłobków', '', '', 'mm', [1, 120, 0.5, 1], (P) => auto(P) && P.dekielek === 6), autoMm: true },
+      { ...S('dk6_pin', 'Locking wire thickness', 'Grubość drutu zabezpieczającego', '', '', 'mm', [1, 18, 0.5, 1], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba), autoMm: true },
+      S('dk6_pin_kat', 'Locking wire gap angle', 'Obrót przerwy drutu', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek === 6 && P.dekielek_ozdoba),
+      B('dk6_kolki', 'Drive pins in the bolt holes', 'Kołki napędowe w otworach śrub', 'A centre-lock wheel is driven by pins, not held by lug nuts.', 'Felga centerlock jest napędzana kołkami, nie trzyma się na śrubach.', (P) => auto(P) && P.dekielek === 6),
       { ...S('dk7_sr', 'Barrel diameter', 'Średnica walca', '', '', 'mm', [10, 240, 0.5, 1], (P) => auto(P) && P.dekielek === 7), autoMm: true },
       S('dk7_pasy', 'Number of bands', 'Liczba pierścieni na walcu', '', '', '', [0, 6, 1, 0], (P) => auto(P) && P.dekielek === 7),
       S('dk7_pas_grub', 'Band thickness', 'Grubość pierścieni', '', '', 'mm', [0.5, 8, 0.5, 1], (P) => auto(P) && P.dekielek === 7 && P.dk7_pasy > 0),
@@ -231,8 +251,49 @@
       S('dekielek_skret', 'Blade twist', 'Skręt łopatek', '', '', '°', [-90, 90, 1, 0], (P) => auto(P) && P.dekielek === 9),
       S('dekielek_logo', 'Logo diameter (0 = none)', 'Średnica logo (0 = brak)', '', '', 'mm', [0, 150, 1, 0], (P) => auto(P) && P.dekielek > 4),
       S('dekielek_logo_gl', 'Logo socket depth', 'Głębokość gniazda na logo', '', '', 'mm', [0.5, 12, 0.5, 1], (P) => auto(P) && P.dekielek > 4 && P.dekielek_logo > 0 && (P.dekielek !== 5 || P.dk5_srodek !== 1)),
-      B('dekielek_ozdoba', 'Details: lattice / pin / ribs / outer ring', 'Ozdoby: plaster / zawleczka / żebra / obwódka', '', '', (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6 || P.dekielek === 8 || P.dekielek === 9)),
+      B('dekielek_ozdoba', 'Details: lattice / wire / ribs / outer ring', 'Ozdoby: plaster / drut / żebra / obwódka', '', '', (P) => auto(P) && (P.dekielek === 5 || P.dekielek === 6 || P.dekielek === 8 || P.dekielek === 9)),
       S('dekielek_obrot', 'Turn the whole cap', 'Obrót całego dekielka', '', '', '°', [-180, 180, 1, 0], (P) => auto(P) && P.dekielek > 0),
+    ] },
+    { id: 'turbofan', en: 'Turbofan (fan cover)', pl: 'Turbofan (tarcza z łopatkami)', typ: [0], closed: true, items: [
+      B('turbo', 'Add a turbofan', 'Załóż turbofan', 'A separate disc over the wheel face with bent sheet-metal blades. Works with any wheel and centre cap.', 'Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem.'),
+      { ...S('tf_sr', 'Disc diameter', 'Średnica tarczy', '0 = automatic, fits the rim.', '0 = automatycznie, pod obręcz.', 'mm', [0, 700, 1, 0], fan) },
+      B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need to clear the spokes.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, żeby nie zahaczały o ramiona.', fan),
+      S('tf_grub', 'Sheet thickness', 'Grubość blachy tarczy', '', '', 'mm', [0.5, 6, 0.1, 1], fan),
+      S('tf_stozek', 'Cone height (0 = flat)', 'Wysokość stożka (0 = płaska)', 'A sticker can only be downloaded for a flat disc.', 'Naklejkę można pobrać tylko dla płaskiej tarczy.', 'mm', [0, 80, 1, 0], fan),
+      S('tf_z', 'Move disc in / out', 'Odsunięcie tarczy od felgi', '', '', 'mm', [-40, 80, 1, 0], fan),
+      S('tf_otwor', 'Centre hole (0 = automatic)', 'Otwór w środku (0 = auto)', '', '', 'mm', [0, 500, 1, 0], fan),
+      S('tf_ile', 'Number of blades', 'Liczba łopatek', '', '', '', [0, 60, 1, 0], fan),
+      S('tf_l_od_sr', 'Blades start at diameter (0 = auto)', 'Początek łopatek, średnica (0 = auto)', '', '', 'mm', [0, 640, 1, 0], vanes),
+      S('tf_l_do_sr', 'Blades end at diameter (0 = auto)', 'Koniec łopatek, średnica (0 = auto)', '', '', 'mm', [0, 700, 1, 0], vanes),
+      L('tf_l_ksztalt', 'Blade shape', 'Kształt łopatki', '', '', [['Straight', 'Prosta'], ['Rounded ends', 'Zaokrąglone końce'], ['Rising fin', 'Płetwa rosnąca na zewnątrz']], vanes),
+      S('tf_l_wys', 'Blade height inside', 'Wysokość łopatki od środka', '', '', 'mm', [2, 80, 0.5, 1], vanes),
+      S('tf_l_wys2', 'Blade height outside', 'Wysokość łopatki na zewnątrz', '', '', 'mm', [2, 80, 0.5, 1], vanes),
+      S('tf_l_kat', 'Blade angle', 'Skos łopatek', 'Minus mirrors the fan for the other side of the car.', 'Minus daje lustrzany wentylator na drugą stronę auta.', '°', [-80, 80, 1, 0], vanes),
+      S('tf_l_luk', 'Blade curve', 'Wygięcie łopatek w łuk', '', '', '°', [-40, 40, 1, 0], vanes),
+      S('tf_stopka', 'Foot flange width', 'Szerokość stopki łopatki', 'The part bent at 90° that lies on the disc.', 'Zagięta pod 90° część, która leży na tarczy.', 'mm', [2, 30, 0.5, 1], vanes),
+      L('tf_mocow', 'Blade fixing', 'Mocowanie łopatek', '', '', [['Rivets', 'Nity'], ['Spot welds', 'Zgrzewy'], ['Hidden', 'Niewidoczne']], vanes),
+      S('tf_nity', 'Rivets / welds per blade', 'Nity / zgrzewy na łopatkę', '', '', '', [1, 6, 1, 0], (P) => vanes(P) && P.tf_mocow !== 2),
+      S('tf_nit_sr', 'Rivet diameter', 'Średnica nitu', '', '', 'mm', [2, 14, 0.5, 1], (P) => vanes(P) && P.tf_mocow !== 2),
+      S('tf_sruby', 'Mounting screws', 'Śruby mocujące tarczę', '', '', '', [0, 40, 1, 0], fan),
+      S('tf_sruby_sr', 'Screw circle diameter (0 = auto)', 'Okrąg śrub, średnica (0 = auto)', '', '', 'mm', [0, 640, 1, 0], (P) => fan(P) && P.tf_sruby > 0),
+      C('tf_kolor_tarczy', 'Disc colour', 'Kolor tarczy', fan),
+      C('tf_kolor_lop', 'Blade colour', 'Kolor łopatek', vanes),
+      C('tf_kolor_nit', 'Rivet and screw colour', 'Kolor nitów i śrub', fan),
+      S('tf_nak_sr', 'Sticker diameter (0 = whole disc)', 'Średnica naklejki (0 = cała tarcza)', '', '', 'mm', [0, 700, 1, 0], fan),
+      L('tf_gr_wzor', 'Pattern on the disc', 'Wzór na tarczy', '', '', WZORY, fan),
+      L('tf_gr_rzut', 'Projection', 'Rzutowanie', 'Front: flat, straight onto the disc. Around: the pattern bends along the circle.', 'Z przodu: płasko na tarczę. Po okręgu: wzór wygina się wzdłuż koła.', [['From the front (planar)', 'Z przodu (płaskie)'], ['Around the circle (polar)', 'Po okręgu (cylindryczne)']], art),
+      S('tf_gr_ile', 'Repeats / spokes', 'Liczba powtórzeń / szprych', '', '', '', [3, 96, 1, 0], art),
+      S('tf_gr_rzedy', 'Rows', 'Liczba rzędów', '', '', '', [1, 12, 1, 0], (P) => art(P) && P.tf_gr_rzut === 1 && [1, 5, 6, 7].includes(P.tf_gr_wzor)),
+      S('tf_gr_linia', 'Line width / gap', 'Grubość linii / odstęp', '', '', 'mm', [0.5, 30, 0.5, 1], art),
+      S('tf_gr_od_sr', 'Pattern from diameter (0 = auto)', 'Wzór od średnicy (0 = auto)', '', '', 'mm', [0, 700, 1, 0], art),
+      S('tf_gr_do_sr', 'Pattern to diameter (0 = auto)', 'Wzór do średnicy (0 = auto)', '', '', 'mm', [0, 700, 1, 0], art),
+      S('tf_gr_obrot', 'Pattern rotation', 'Obrót wzoru', '', '', '°', [-180, 180, 1, 0], art),
+      S('tf_gr_x', 'Pattern position X', 'Położenie wzoru X', '', '', 'mm', [-200, 200, 1, 0], art),
+      S('tf_gr_y', 'Pattern position Y', 'Położenie wzoru Y', '', '', 'mm', [-200, 200, 1, 0], art),
+      S('tf_gr_skala', 'Pattern scale', 'Skala wzoru', '', '', '%', [20, 300, 1, 0], art),
+      C('tf_kolor_wzor', 'Pattern colour', 'Kolor wzoru', art),
+      C('tf_kolor_akcent', 'Accent colour', 'Kolor akcentu', art),
+      ...napis(1), ...napis(2),
     ] },
     { id: 'tarcza', en: 'Disc (solid face)', pl: 'Tarcza (pełny front)', closed: true, items: [
       B('tarcza', 'Show disc', 'Pokaż tarczę', 'A plate between the hub and the rim, flat or curved. Holes can be cut in it.', 'Płyta między piastą a obręczą, płaska albo wygięta. Można w niej wycinać otwory.'),

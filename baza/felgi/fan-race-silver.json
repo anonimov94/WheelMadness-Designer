@@ -1,0 +1,30 @@
+{
+ "nazwa": {
+  "en": "Turbofan: endurance silver",
+  "pl": "Turbofan: srebrny długodystansowy"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "szerokosc_j": 10,
+  "et": 25,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 36,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_l_kat": 22
+ }
+}

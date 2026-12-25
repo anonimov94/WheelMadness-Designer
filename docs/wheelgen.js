@@ -26,7 +26,12 @@
       srodek_wsun: 0, concave_ksz: 1.5, tarcza_concave: 0, faldy: 0, faldy_wys: 8, faldy_szer: 12, faldy_szer2: 50, faldy_kat0: 0,
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
-      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24,
+      stopnie: 0, stopien_wys: 4, dekielek: 0, dekielek_sr: 0, dekielek_wys: 6, dekielek_nakr: 62, dekielek_zaokr: 4, dekielek_wypuk: 2, dekielek_faza: 3, dekielek_zbiez: 8, dekielek_logo: 40, dekielek_logo_gl: 5, dekielek_ile: 0, dekielek_ozdoba: true, dekielek_skret: 35, dekielek_obrot: 0, dk1_obw_sr: 0, dk1_wgl: 0, dk1_guz_sr: 0, dk1_guz_wys: 0, dk1_faza: 2.5, dk2_boki: 6, dk2_sr: 0, dk2_kryza: 3, dk2_faza: 2.5, dk2_otw_sr: 0, dk2_wgl: 0, dk3_ile: 0, dk3_rozp: 0, dk3_szer: 0, dk3_koniec: 0, dk3_nasada_sr: 0, dk3_korpus_sr: 0, dk3_czub_sr: 0, dk5_ksztalt: 0, dk5_ile: 0, dk5_rzedy: 1, dk5_przes: true, dk5_obrot_kom: 0, dk5_od_sr: 0, dk5_do_sr: 0, dk5_zebro: 0, dk5_sciana: 0, dk5_zaokr_kom: 0, dk5_gleb: 0, dk5_rowek: 0, dk5_rzad: true, dk5_fala: true, dk5_fala_gl: 0, dk5_fala_ile: 0, dk5_kol_sr: 0, dk5_walek: 0, dk5_sruby: 0, dk5_sruby_sr: 0, dk5_sruby_m: 0, dk5_nakr_sr: 0, dk5_boki: 6, dk5_nakr_obrot: 0, dk5_pier: 0, dk5_kryzka: 0, dk5_srodek: 0, dk5_gwint: 3, dk5_plak_wys: 0, dk5_jakosc: 1, dk6_ile: 0, dk6_sr: 0, dk6_gleb: 0, dk6_szer: 0, dk6_pin: 0, dk6_pin_kat: 0, dk7_sr: 0, dk7_pasy: 0, dk7_pas_grub: 2, dk7_pas_wyst: 1, dk8_ile: 0, dk8_rs_sr: 0, dk8_m: 0, dk8_zeb_szer: 0, dk8_zeb_wys: 2, dk8_zeb_do_sr: 0, dk9_ile: 0, dk9_od_sr: 0, dk9_do_sr: 0, dk9_szer: 0, dk9_wys_konc: 0, dk9_obw: 0, dk9_obw_wys: 0, dk9_kop_sr: 0, beadlock: false, beadlock_szer: 26, beadlock_sruby: 24, dk6_kolki: true,
+      turbo: false, tf_wewn: false, tf_nak_sr: 0, tf_sr: 0, tf_grub: 1.5, tf_stozek: 0, tf_z: 2, tf_otwor: 0, tf_ile: 20, tf_l_od_sr: 0, tf_l_do_sr: 0, tf_l_wys: 22, tf_l_wys2: 22, tf_l_kat: 18, tf_l_luk: 0, tf_l_ksztalt: 1, tf_stopka: 10, tf_mocow: 0, tf_nity: 3, tf_nit_sr: 5, tf_sruby: 10, tf_sruby_sr: 0,
+      tf_kolor_tarczy: '#e8e9ec', tf_kolor_lop: '#c9ccd2', tf_kolor_nit: '#8d929b',
+      tf_gr_wzor: 0, tf_gr_rzut: 0, tf_gr_ile: 24, tf_gr_rzedy: 3, tf_gr_linia: 3, tf_gr_od_sr: 0, tf_gr_do_sr: 0, tf_gr_obrot: 0, tf_gr_x: 0, tf_gr_y: 0, tf_gr_skala: 100, tf_kolor_wzor: '#17181c', tf_kolor_akcent: '#c8102e',
+      tf_t1: '', tf_t1_czc: 0, tf_t1_roz: 28, tf_t1_sr: 0, tf_t1_kat: 0, tf_t1_odstep: 2, tf_t1_odwr: false, tf_t1_kolor: '#17181c',
+      tf_t2: '', tf_t2_czc: 0, tf_t2_roz: 20, tf_t2_sr: 0, tf_t2_kat: 180, tf_t2_odstep: 2, tf_t2_odwr: true, tf_t2_kolor: '#c8102e',
       tarcza: false, tarcza_grub: 8, tarcza_z: 8, tarcza_r0: 75, tarcza_d1: 0,
       ...cutDefaults('wa', { on: false, ksztalt: 0, a: 50, b: 30, liczba: 10, r: 150 }),
       ...cutDefaults('wb', { on: false, ksztalt: 0, a: 16, b: 16, liczba: 20, r: 190 }),
@@ -681,7 +686,7 @@
     const K = p0.srednica_cale * 25.4 / Math.max(5, p0.rc_srednica), f = Math.fround;
     const c = { srednica_cale: p0.srednica_cale, szerokosc_j: f(p0.rc_szer * K / 25.4), studnia_gleb: f(p0.rc_studnia * K), grubosc: f(p0.rc_grub * K) };
     const q = Object.assign(dopasuj(p0, c), c), kz = q.szerokosc_j / p0.szerokosc_j, hw = q.szerokosc_j * 12.7;
-    q._hex = K; q.nakretki = 0; q.dekielek = 0; q.srub_kat0 = 0; q.rant_wys = f(p0.rc_rant * K);
+    q._hex = K; q.nakretki = 0; q.dekielek = 0; q.turbo = false; q.srub_kat0 = 0; q.rant_wys = f(p0.rc_rant * K);
     if (p0.tarcza_d1 > 0) q.tarcza_d1 = f(p0.tarcza_d1 * (hwRC(c) / hwRC(p0)));
     // Najcienszy wydruk: ramie 1,2 x 2 mm, tarcza 1,6 mm. Przod zostaje na miejscu, material dochodzi z tylu.
     q.pret_szer = f(Math.max(p0.pret_szer, 1.2 * K)); if (q.pret_szer2 > 0) q.pret_szer2 = f(Math.max(q.pret_szer2, 1.2 * K));
@@ -1174,7 +1179,8 @@
       a('dk5_pier', 0.09 * nsr); a('dk5_kryzka', 1.2); a('dk5_plak_wys', Math.max(1, p.dekielek_logo * 0.08));
       a('dk5_sruby_sr', kol - 0.14 * R); a('dk5_sruby_m', Math.max(2.5, 0.07 * R));
     } else if (typ === 6) {
-      const n = Math.max(3, a('dk6_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 8) | 0), sr = a('dk6_sr', nakr);
+      // z kolkami nakretka z kolnierzem miesci sie wewnatrz okregu srub, tak zeby kolki bylo widac
+      const { hr } = wymiaryPiasty(p), n = Math.max(3, a('dk6_ile', p.dekielek_ile > 0 ? p.dekielek_ile : 6) | 0), sr = a('dk6_sr', p.dk6_kolki ? Math.max(30, Math.min(nakr, 2 * (rb - hr - 2) / 1.16)) : nakr);
       e.dk6_ile = n;
       a('dk6_gleb', 0.065 * sr); a('dk6_szer', 0.36 * PI * sr / n); a('dk6_pin', 2 * Math.max(1.5, 0.035 * sr));
     } else if (typ === 7) {
@@ -1429,19 +1435,10 @@
       nakretkaKomorki(m, p, top - D * 1.6, top - D * 0.8 + wys, e);
       return nakretka[0];
     }
-    if (typ === 6) {
-      plyta();
-      const nakretka = m.f.length, n = e.dk6_ile, Rn = Math.min(e.dk6_sr / 2, R), gl = Math.min(e.dk6_gleb, Rn * 0.45);
-      const pol = Math.max(0.04, Math.min(0.45, e.dk6_szer / (2 * PI * Rn / n) / 2)), mieka = Math.max(0.02, Math.min(0.15, p.dekielek_zaokr * n / (2 * PI * Rn)));
-      const k = korpus(m, n * 24, 0, (a) => {
-        let x = a * n / (2 * PI); x -= Math.floor(x);
-        return Rn - gl * Math.max(0, Math.min(1, (pol + mieka - Math.abs(x - 0.5)) / (2 * mieka)));
-      }, o(zp - 0.5, zp + wys, 0));
-      if (ozd) {   // zawleczka: leb i pret lezacy na czole
-        const rz = Math.max(0.8, e.dk6_pin / 2), kat = PI / 2 + p.dk6_pin_kat * PI / 180, x0 = Math.max(k.ri + rz + 0.5, (k.ri + Rn - gl) / 2), z = k.czolo(x0);
-        bryla2(m, x0 * Math.cos(kat), x0 * Math.sin(kat), rz, z - 1, z + rz * 1.2, 16);
-        listwa(m, kat, x0, Rn + rz, 8, 0, () => rz * 0.9, (s) => k.czolo(x0 + (Rn - x0) * s) - 1, (s) => k.czolo(x0 + (Rn - x0) * s) + rz * 0.8);
-      }
+    if (typ === 6) {   // bez plyty pod spodem: nakretka siedzi wprost na piascie, obok widac kolki napedowe
+      const Rn = Math.min(e.dk6_sr / 2, R / 1.16), a = zfront(rb0), b = zfront(Rn * 1.16);
+      const nakretka = m.f.length;
+      centerlock(m, p, Math.min(a, b) - 2, Math.max(a, b) + Math.max(6, wys), Rn, e, ozd);
       return nakretka;
     }
     if (typ === 7) {
@@ -1735,10 +1732,113 @@
     return info;
   }
 
+  // ---- centerlock: kolnierz ze stozkowym siedzeniem, nakretka ze zlobkami, otwor, koniec wrzeciona z gwintem i pierscien zabezpieczajacy ----
+  function centerlock(m, p, z0, top, Rn, e, ozd) {
+    const n = Math.max(3, Math.min(36, e.dk6_ile | 0)), N = n * Math.max(12, Math.ceil(144 / n)), H = top - z0;
+    const gl = Math.min(e.dk6_gleb, Rn * 0.2), pol = Math.max(0.06, Math.min(0.4, e.dk6_szer / (2 * PI * Rn / n) / 2));
+    const zlobki = (s) => (a) => { let x = a * n / (2 * PI); x -= Math.floor(x); const u = (x - 0.5) / pol; return Rn * s - (Math.abs(u) < 1 ? gl * Math.sqrt(1 - u * u) : 0); };
+    const ring = (f, z) => { const q = []; for (let i = 0; i < N; ++i) { const a = 2 * PI * i / N, r = typeof f === 'function' ? f(a) : f; q.push(m.v(r * Math.cos(a), r * Math.sin(a), z)); } return q; };
+    let prev = ring(Rn * 1.16, z0); wachlarz(m, prev);
+    const dalej = (f, z) => { const q = ring(f, z); sciana(m, prev, q); prev = q; };
+    const faza = Math.max(0.6, Math.min(p.dekielek_faza, H * 0.2, Rn * 0.08));
+    dalej(Rn * 1.16, z0 + H * 0.14); dalej(Rn * 1.05, z0 + H * 0.24); dalej(Rn * 0.95, z0 + H * 0.24); dalej(Rn * 0.95, z0 + H * 0.3);
+    dalej(zlobki(0.96), z0 + H * 0.34); dalej(zlobki(1), z0 + H * 0.34 + faza * 0.5); dalej(zlobki(1), top - faza); dalej(zlobki(0.93), top);
+    const rf = Math.max(Rn * 0.3, Rn - gl - faza), ri = Math.max(Rn * 0.25, Math.min(p.dekielek_logo > 0 ? p.dekielek_logo / 2 : Rn * 0.55, rf - 2)), rs = ri * 0.68;
+    const dno = z0 + H * 0.3, czub = Math.max(dno + 1, top - H * 0.16), c = Math.min(1.5, (rf - ri) * 0.5, H * 0.1);
+    const wyp = Math.max(p.dekielek_wypuk, -H * 0.12), zt = top + wyp;   // wyoblone czolo miedzy zlobkami a otworem
+    for (let j = 0; j <= 5; ++j) { const u = j / 5; dalej((1 - u) * rf + u * (ri + c), top + wyp * u * (2 - u)); }
+    dalej(ri, zt - c); dalej(ri, dno); dalej(rs, dno);
+    const skok = (czub - dno) / 6;
+    for (let i = 1; i <= 4; ++i) { const z = dno + skok * i; dalej(rs, z); dalej(rs * 0.92, z + skok * 0.3); dalej(rs, z + skok * 0.6); }
+    dalej(rs, czub - 0.8); dalej(rs - 0.8, czub); dalej(rs * 0.35, czub); dalej(rs * 0.25, czub - Math.min(3, H * 0.15));
+    const s = m.v(0, 0, czub - Math.min(3, H * 0.15));
+    for (let i = 0; i < N; ++i) m.tri(s, prev[i], prev[(i + 1) % N]);
+    if (ozd) {   // drut zabezpieczajacy w otworze, z przerwa i dwoma uchami
+      const rz = Math.max(0.5, Math.min(e.dk6_pin / 2, (ri - rs) * 0.3)), R = ri - rz * 0.6, z = Math.max(dno + rz, zt - c - rz * 1.6), kat = PI / 2 + p.dk6_pin_kat * PI / 180, K = 72, przerwa = 0.28;
+      const tor = [[R - rz * 3.2, kat + przerwa * 1.4]];
+      for (let i = 0; i <= K; ++i) tor.push([R, kat + przerwa + (2 * PI - 2 * przerwa) * i / K]);
+      tor.push([R - rz * 3.2, kat - przerwa * 1.4]);
+      const rury = tor.map((q) => [[-rz, -rz], [rz, -rz], [rz, rz], [-rz, rz]].map(([dr, dz]) => m.v((q[0] + dr) * Math.cos(q[1]), (q[0] + dr) * Math.sin(q[1]), z + dz)));
+      for (let i = 0; i + 1 < rury.length; ++i) sciana(m, rury[i], rury[i + 1]);
+      wachlarz(m, rury[0].slice().reverse()); wachlarz(m, rury[rury.length - 1]);
+    }
+  }
+  // Kolki napedowe centerlocka: stozkowe czopy w otworach srub piasty.
+  function buildKolki(m, p) {
+    const { N, hr, rb, zfront } = wymiaryPiasty(p), zf = zfront(rb), r = hr * 0.95;
+    for (let i = 0; i < N; ++i) {
+      const od = m.p.length, a = 2 * PI * i / N + p.srub_kat0 * PI / 180;
+      bryla(m, [[r, zf - 6], [r, zf + 3], [r * 0.55, zf + 10], [r * 0.2, zf + 11.5]], zf + 11.5, 24, 0);
+      for (let j = od; j < m.p.length; ++j) { m.p[j][0] += rb * Math.cos(a); m.p[j][1] += rb * Math.sin(a); }
+    }
+  }
+  // ---- turbofan: tarcza na felge, lopatki z blachy zagiete pod 90 st. (ze stopka), nity albo zgrzewy, sruby mocujace ----
+  // Wymiary tarczy; 0 w ustawieniach = auto. otw = promien elementu, ktory przechodzi przez srodek (dekielek), baza = najdalszy punkt felgi pod tarcza.
+  function wymiaryTurbo(p, otw, baza, podLopatkami) {
+    const RB = p.srednica_cale * 25.4 / 2, g = Math.max(0.3, p.tf_grub), sk = Math.max(2, p.tf_stopka);
+    const R = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2);
+    const r0 = Math.max(10, Math.min(R - 30, p.tf_otwor > 0 ? p.tf_otwor / 2 : otw > 0 ? otw + 3 : 65));
+    // lopatki w srodku: tarcza nie moze zejsc nizej niz wysokosc lopatek nad tym, co pod nimi jest
+    const wewn = !!p.tf_wewn, zapas = wewn && p.tf_ile > 0 && podLopatkami > -1e8 ? podLopatkami + Math.max(p.tf_l_wys, p.tf_l_wys2, g + 0.5) + 2 : -1e9;
+    const zb = Math.max(baza + p.tf_z, zapas), H = Math.max(0, p.tf_stozek), zf = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
+    const zewn = wewn ? Math.min(R, RB - p.grubosc - 2) : R;   // w srodku lopatki musza zmiescic sie w obreczy
+    const r2 = Math.max(r0 + 10, Math.min(p.tf_l_do_sr > 0 ? p.tf_l_do_sr / 2 : zewn - sk - g - 1, zewn - sk - g));
+    const r1 = Math.max(r0 + 2, Math.min(p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7, r2 - 8));
+    const rs = Math.max(r0 + 8, Math.min(R - 8, p.tf_sruby_sr > 0 ? p.tf_sruby_sr / 2 : (r0 + r1) / 2));
+    return { R, r0, r1, r2, rs, g, sk, H, zb, zf, wewn };
+  }
+  function buildTurbo(P, p, otw, baza, podLopatkami) {
+    const w = wymiaryTurbo(p, otw, baza, podLopatkami), { R, r0, r1, r2, g, sk, H, zf, wewn } = w, otwory = [], segm = Math.max(48, Math.min(360, p.segmenty | 0));
+    const prof = [], M = 12;
+    for (let i = 0; i <= M; ++i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r) - g]); }
+    for (let i = M; i >= 0; --i) { const r = r0 + (R - r0) * i / M; prof.push([r, zf(r)]); }
+    revolve(P.fan, prof, segm);
+    const nach = H / (R - r0);   // spadek stozka: normalna tarczy odchyla sie na zewnatrz
+    const n = Math.max(0, Math.min(60, p.tf_ile | 0)), K = 16, kat = p.tf_l_kat * PI / 180, luk = p.tf_l_luk * PI / 180, F = g + sk;
+    const rn = Math.max(0.6, Math.min(p.tf_nit_sr / 2, sk / 2 - 0.3)), nity = Math.max(1, Math.min(6, p.tf_nity | 0)), mocow = p.tf_mocow | 0;
+    const wysokosc = (s) => {
+      const h = p.tf_l_wys + (p.tf_l_wys2 - p.tf_l_wys) * s, k = p.tf_l_ksztalt | 0;
+      return Math.max(g + 0.5, k === 1 ? h * Math.min(1, 0.3 + 0.75 * Math.sin(PI * (0.08 + 0.84 * s))) : k === 2 ? h * (0.2 + 0.8 * Math.pow(s, 0.7)) : h);
+    };
+    for (let i = 0; i < n; ++i) {
+      const a0 = 2 * PI * i / n;
+      const tor = (s) => { const r = r1 + (r2 - r1) * s, a = a0 + kat * s + luk * Math.sin(PI * s); return [r * Math.cos(a), r * Math.sin(a)]; };
+      const punkt = (s, u) => { const q = tor(s), a = tor(s - 0.001), b = tor(s + 0.001), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [q[0] - dy / l * u, q[1] + dx / l * u]; };
+      // v liczone od powierzchni, na ktorej lezy stopka: czolo tarczy albo (wewn) jej spod, wtedy w przeciwna strone
+      const naTarczy = (q, v) => { const r = Math.hypot(q[0], q[1]) || 1, d = Math.hypot(nach, 1), s = wewn ? -1 : 1, poza = s * v * nach / d / r; return [q[0] * (1 + poza), q[1] * (1 + poza), zf(r) - (wewn ? g : 0) + s * v / d]; };
+      const pierscienie = [];
+      for (let j = 0; j <= K; ++j) {
+        const s = j / K, h = wysokosc(s);
+        pierscienie.push([[0, -0.1], [F, -0.1], [F, g], [g, g], [g, h], [0, h]].map(([u, v]) => { const q = naTarczy(punkt(s, u), v); return P.vanes.v(q[0], q[1], q[2]); }));
+      }
+      for (let j = 0; j < K; ++j) sciana(P.vanes, pierscienie[j], pierscienie[j + 1]);
+      wachlarz(P.vanes, pierscienie[0].slice().reverse()); wachlarz(P.vanes, pierscienie[K]);
+      if (mocow === 2) continue;
+      for (let k = 0; k < nity; ++k) {
+        const q = punkt((k + 0.5) / nity, g + sk / 2), czolo = zf(Math.hypot(q[0], q[1]));
+        // leb: profil wokol z = 0, potem na stopke (s = kierunek od powierzchni); nit na wylot ma tez plaski leb po drugiej stronie tarczy
+        const leb = (z0, s, wys) => {
+          const od = P.rivets.p.length;
+          if (mocow === 1) bryla(P.rivets, [[rn * 1.2, -0.3], [rn * 1.1, 0.15], [rn * 0.7, 0.3]], 0.15, 16, 0);
+          else bryla(P.rivets, [[rn, -0.3], [rn, rn * 0.3], [rn * 0.75, rn * 0.62], [rn * 0.35, rn * 0.78]], rn * 0.82, 16, 0);
+          for (let j = od; j < P.rivets.p.length; ++j) { const v = P.rivets.p[j]; v[0] += q[0]; v[1] += q[1]; v[2] = z0 + s * wys * v[2]; }
+        };
+        if (wewn) { leb(czolo - 2 * g, -1, 1); if (mocow === 0) leb(czolo, 1, 0.5); } else leb(czolo + g, 1, 1);
+        if (mocow === 0) otwory.push([q[0], q[1], rn + 0.2]);
+      }
+    }
+    const ile = Math.max(0, Math.min(40, p.tf_sruby | 0));
+    for (let i = 0; i < ile; ++i) {
+      const a = 2 * PI * (i + 0.5) / ile, z = zf(w.rs);
+      imbus(P.rivets, w.rs * Math.cos(a), w.rs * Math.sin(a), a, 6, 1, 5, z - 0.6, z + 3, z + 0.8, 24);
+    }
+    P.turbo = { R, r0, r1, r2, rs: w.rs, otwory };
+  }
+
   // GLOWNA FUNKCJA: ustawienia -> gotowa felga. Kolejno beben, piasta, ramiona, pierscien, tarcza, sruby; na koncu kontrola siatek i ustawienie osi.
   function build(p0) {
     let p = p0.typ === 1 ? rcMap(p0) : p0.typ === 2 ? hexMap(p0) : p0;
-    const P = { barrel: new Mesh(true), hub: new Mesh(true), bars: new Mesh(false), ring: new Mesh(true), disc: new Mesh(true), extra: new Mesh(false), bolts: new Mesh(false), RF: 0, sruby: 0, srubyBead: 0, cuts: { placed: 0, poza: 0, zachodza: 0, aktywna: false } };
+    const P = { barrel: new Mesh(true), hub: new Mesh(true), bars: new Mesh(false), ring: new Mesh(true), disc: new Mesh(true), extra: new Mesh(false), bolts: new Mesh(false), fan: new Mesh(false), vanes: new Mesh(false), rivets: new Mesh(false), RF: 0, sruby: 0, srubyBead: 0, cuts: { placed: 0, poza: 0, zachodza: 0, aktywna: false } };
     const RB = p.srednica_cale * 25.4 / 2;
     const hw = p.szerokosc_j * 25.4 / 2;
     // Gleboki rant: caly srodek (piasta, ramiona, tarcza) cofniety w glab obreczy. Polozenie kola na aucie liczy sie dalej z ET.
@@ -1841,6 +1941,7 @@
       const front = jestPierscien ? zb : p.prety ? Z1 + (nowe ? g.h1 : p.pret_gleb) / 2 : ET + p.tarcza_z + p.tarcza_grub / 2 + wt.C;
       if (p.stopnie > 0) buildRant(P.extra, p, H, GR, front - 1, hw, segm);
       if (p.dekielek > 0) P.dk = buildDekielek(P.extra, p, segm);
+      if (p.dekielek === 6 && p.dk6_kolki) buildKolki(P.bolts, p);
       if (p.beadlock) P.srubyBead = buildBeadlock(P.extra, P.bolts, p, H, GR, p._hex ? hw - 7.4 : hw, P.RF, segm);   // rant auta wystaje 7,4 mm za hw, rant RC konczy sie na hw
     }
 
@@ -1856,18 +1957,32 @@
       P.cuts.zachodza += cinf.zachodza; P.cuts.aktywna = true;
     }
 
+    if (!p._rc && !p._hex && p.turbo) {
+      const { R, r1, r2, sk, g } = wymiaryTurbo(p, 0, 0, -1e9);
+      let baza = -1e9, otw = 0;
+      for (const mm of [P.hub, P.bars, P.ring, P.disc]) for (const q of mm.p) if (q[2] > baza && Math.hypot(q[0], q[1]) <= R) baza = q[2];
+      if (P.dk) for (let i = P.dk.od; i < P.dk.koniec; ++i) { const q = P.extra.p[P.extra.f[i]]; otw = Math.max(otw, Math.hypot(q[0], q[1])); }
+      // najwyzszy punkt w pasie lopatek (po trojkatach, bo duze pola moga nie miec tam wierzcholka)
+      let pas = -1e9;
+      for (const mm of [P.hub, P.bars, P.ring, P.disc, P.bolts]) for (let i = 0; i < mm.f.length; i += 3) {
+        const t = [mm.p[mm.f[i]], mm.p[mm.f[i + 1]], mm.p[mm.f[i + 2]]], r = t.map((q) => Math.hypot(q[0], q[1]));
+        if (Math.max(...r) >= r1 - 5 && Math.min(...r) <= r2 + sk + g) pas = Math.max(pas, t[0][2], t[1][2], t[2][2]);
+      }
+      buildTurbo(P, p, otw, baza, pas);
+    }
     // orientacja + transformacja (os kola = Y, srodek na wysokosci RF) jak w Blenderze
     P.rBarrel = orient(P.barrel); P.rHub = orient(P.hub); P.rBars = orient(P.bars); P.rRing = orient(P.ring); P.rDisc = orient(P.disc); P.rExtra = orient(P.extra); P.rBolts = orient(P.bolts);
-    for (const mm of [P.barrel, P.hub, P.bars, P.ring, P.disc, P.extra, P.bolts])
+    P.rFan = orient(P.fan); P.rVanes = orient(P.vanes); P.rRivets = orient(P.rivets);
+    for (const mm of [P.barrel, P.hub, P.bars, P.ring, P.disc, P.extra, P.bolts, P.fan, P.vanes, P.rivets])
       for (const q of mm.p) { const x = q[0], y = q[1], z = q[2]; q[0] = x; q[1] = -z; q[2] = y + P.RF; }
     if (p._hex) {   // z powrotem do prawdziwych milimetrow modelu RC
       const s = 1 / p._hex; P.RF *= s;
-      for (const mm of [P.barrel, P.hub, P.bars, P.ring, P.disc, P.extra, P.bolts]) for (const q of mm.p) { q[0] *= s; q[1] *= s; q[2] *= s; }
+      for (const mm of [P.barrel, P.hub, P.bars, P.ring, P.disc, P.extra, P.bolts, P.fan, P.vanes, P.rivets]) for (const q of mm.p) { q[0] *= s; q[1] *= s; q[2] *= s; }
     }
     return P;
   }
 
-  const PART_NAMES = [['barrel', 'Rim_Barrel'], ['hub', 'Hub'], ['bars', 'Spokes'], ['ring', 'Ring'], ['disc', 'Disc'], ['extra', 'Details'], ['bolts', 'Bolts']];
+  const PART_NAMES = [['barrel', 'Rim_Barrel'], ['hub', 'Hub'], ['bars', 'Spokes'], ['ring', 'Ring'], ['disc', 'Disc'], ['extra', 'Details'], ['bolts', 'Bolts'], ['fan', 'Fan_Disc'], ['vanes', 'Fan_Blades'], ['rivets', 'Fan_Rivets']];
 
   // Podsumowanie siatki: trojkaty, otwarte krawedzie, zle krawedzie (dwie ostatnie liczby musza byc 0).
   function stats(P) {
@@ -1875,7 +1990,7 @@
     for (const [k] of PART_NAMES) {
       tris += P[k].f.length / 3;
     }
-    for (const r of [P.rBarrel, P.rHub, P.rBars, P.rRing, P.rDisc, P.rExtra, P.rBolts]) { open += r.openEdges; nm += r.nonManifold; }
+    for (const r of [P.rBarrel, P.rHub, P.rBars, P.rRing, P.rDisc, P.rExtra, P.rBolts, P.rFan, P.rVanes, P.rRivets]) { open += r.openEdges; nm += r.nonManifold; }
     return { tris, open, nonManifold: nm };
   }
 
@@ -2040,6 +2155,13 @@
   }
 
   // Binarny STL samego dekielka (do druku 3D), w mm. null, gdy felga nie ma dekielka.
+  function exportStlTurbo(P, scale) {
+    if (!P.fan.f.length) return null;
+    const pusta = new Mesh(false), czesci = {};
+    for (const [k] of PART_NAMES) czesci[k] = pusta;
+    for (const k of ['fan', 'vanes', 'rivets']) czesci[k] = P[k];
+    return exportStl(czesci, scale === undefined ? 1 : scale);
+  }
   function exportStlDekielek(P, scale) {
     if (!P.dk) return null;
     const pusta = new Mesh(false), czesci = {};
@@ -2048,5 +2170,5 @@
     return exportStl(czesci, scale === undefined ? 1 : scale);
   }
 
-  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl, exportStlDekielek, wymiaryDekielka };
+  root.WheelGen = { start, dopasuj, hexMap, rcPatch, defaults, build, stats, presety, toBuffers, exportObj, exportStl, exportStlDekielek, exportStlTurbo, wymiaryDekielka, wymiaryTurbo };
 })(typeof window !== 'undefined' ? window : globalThis);

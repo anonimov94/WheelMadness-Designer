@@ -3,9 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title data-en="WheelMadness – wheel designer" data-pl="WheelMadness – kreator felg">WheelMadness – wheel designer</title>
+<title data-en="RIM LAB – wheel designer" data-pl="RIM LAB – kreator felg">RIM LAB – wheel designer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="wspolne.css?v=c197895c">
+<link rel="stylesheet" href="wspolne.css?v=4c6b05d5">
 <style>
 html,body{height:100%}
 body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) minmax(0,1fr);grid-template-rows:var(--pasek) auto minmax(0,1fr);overflow:hidden}
@@ -22,18 +22,18 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 .body{padding:0 2px 18px}
 .row{display:grid;grid-template-columns:1fr 82px;gap:2px 12px;align-items:center;margin:12px 0}
 .row label{grid-column:1/-1;font-size:15px;font-weight:500}.row .u{color:var(--mut);font-weight:400}
-.row .rz{color:var(--ink);font-weight:600}.rozmiary{grid-column:1/-1;display:flex;gap:8px}.rozmiary button{min-height:36px;padding:4px 12px}.rozmiary button[aria-pressed=true],#hex[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}#hex:disabled{opacity:.75}
+.row .rz{color:var(--ink);font-weight:600}.rozmiary{grid-column:1/-1;display:flex;gap:8px}.rozmiary button{min-height:36px;padding:4px 12px}.rozmiary button[aria-pressed=true],#hex[aria-pressed=true]{background:var(--akc);color:var(--na-akc);border-color:var(--akc)}#hex:disabled{opacity:.75}
 .row input[type=range]{width:100%;height:28px}.row input[type=number]{width:82px;padding:3px 8px;min-height:34px;font-weight:600}
 .row.sel select{grid-column:1/-1;width:100%}.row .hint{grid-column:1/-1;color:var(--mut);font-size:14px;line-height:1.35}
 .row.chk{display:block}.row.chk label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:28px}.row.chk .hint{padding-left:28px}
 #side textarea{width:100%;height:70px;font:12px var(--mono);margin-bottom:8px}.txt{display:flex;flex-wrap:wrap;gap:8px}
 #view{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--koral)}#view.bialy{background:#f1f0ee}#view.czarny{background:#202126}#view>canvas{display:block}
-#hud{position:absolute;left:16px;bottom:100px;font-size:14.5px;line-height:1.45;font-weight:500;max-width:min(300px,calc(100% - 32px));pointer-events:none}#hud{padding:8px 12px;margin:0 0 -4px -6px;border-radius:12px;background:#ff6b57d9}#view.bialy #hud{background:#f1f0eed9}#view.czarny #hud{background:#202126d9}#hud .mut{color:inherit}#hud .ok{color:inherit}#hud .bad{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:8px;background:var(--bg);color:var(--zle)}#view.czarny #hud{color:#fff}
+#hud{position:absolute;left:16px;bottom:100px;font-size:14.5px;line-height:1.45;font-weight:500;max-width:min(300px,calc(100% - 32px));pointer-events:none}#hud{padding:8px 12px;margin:0 0 -4px -6px;border-radius:12px;background:#1b2b39e6}#view.bialy #hud{background:#f1f0eed9}#view.czarny #hud{background:#202126d9}#hud .mut{color:inherit}#hud .ok{color:inherit}#hud .bad{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:8px;background:var(--bg);color:var(--zle)}#view.czarny #hud{color:#fff}
 #tools{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 28px)}
 #tools :is(button,select,.ptaszek){border-color:transparent}#tools button[aria-pressed=true]{border-color:var(--ink)}#tools .ptaszek{padding:0 14px;background:var(--bg);border-radius:99px}#tools select{border-radius:99px}
 #tools:has(#auto:checked) #gen{display:none}/* przebudowa recznie tylko bez podgladu na zywo */
-#tlo{display:flex;gap:2px;padding:0 6px;background:var(--bg);border-radius:99px}#tlo button{width:34px;min-width:0;min-height:40px;padding:0;background:none!important;border:0}#tlo button::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--k)}#tlo button[aria-pressed=true]::before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
-#wzory-pasek{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 16px 14px;scrollbar-width:thin;scrollbar-color:#17181c66 transparent}#wzory-pasek button{flex:none;width:62px;height:62px;min-height:0;padding:0;border:3px solid transparent;border-radius:16px;background:#f5f4f3;overflow:hidden}#wzory-pasek button:hover{border-color:#17181c66}#wzory-pasek button[aria-pressed=true]{border-color:var(--ink);background:#f5f4f3}#view.czarny #wzory-pasek button[aria-pressed=true]{border-color:var(--koral)}#wzory-pasek img{width:100%;height:100%}
+#tlo{display:flex;gap:2px;padding:0 6px;background:var(--bg);border-radius:99px}#tlo button{width:34px;min-width:0;min-height:40px;padding:0;background:none!important;border:0}#tlo button::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--k)}#tlo button[aria-pressed=true]::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+#wzory-pasek{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 16px 14px;scrollbar-width:thin;scrollbar-color:#7fe9f066 transparent}#wzory-pasek button{flex:none;width:62px;height:62px;min-height:0;padding:0;border:3px solid transparent;border-radius:16px;background:#22384a;overflow:hidden}#wzory-pasek button:hover{border-color:#7fe9f066}#wzory-pasek button[aria-pressed=true]{border-color:var(--ink);background:#22384a}#view.czarny #wzory-pasek button[aria-pressed=true]{border-color:var(--koral)}#wzory-pasek img{width:100%;height:100%}
 #view.bez-paska #hud{bottom:14px}
 @media(max-width:1180px){#tools .rzad{display:none}}
 @media(max-width:860px){body.narz{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--pasek) auto 56vh auto;height:auto;overflow:auto}#side{order:3;overflow:visible}#view{order:2}#przybornik h1,.ob{display:none}#pname{width:140px;flex:1}.menu>div{right:auto;left:0}#przybornik>span{flex:1 1 auto}#preset{flex:1;max-width:none}#hud{bottom:84px;font-size:13.5px;max-width:calc(100% - 20px)}#wzory-pasek{padding:8px 14px 12px}#wzory-pasek button{width:54px;height:54px}}
@@ -41,7 +41,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 </head>
 <body class="narz">
 <header id="pasek" data-strona="designer.html"></header>
-<script src="wspolne.js?v=d8e02634"></script>
+<script src="wspolne.js?v=35652e7d"></script>
 <div id="przybornik">
   <h1 data-en="Wheel designer" data-pl="Kreator felg">Wheel designer</h1>
   <span><select id="preset" data-en-aria="Ready-made designs" data-pl-aria="Gotowe wzory"></select>
@@ -70,7 +70,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 <div id="view">
   <div id="tools">
     <select id="finish" data-en-title="Colour of the preview" data-pl-title="Kolor podglądu" data-en-aria="Colour of the preview" data-pl-aria="Kolor podglądu"></select>
-    <div id="tlo" role="group" data-en-aria="Background" data-pl-aria="Tło"><button data-tlo="koral" style="--k:#ff6b57" data-en-aria="Coral background" data-pl-aria="Koralowe tło"></button><button data-tlo="bialy" style="--k:#fff" data-en-aria="Light background" data-pl-aria="Jasne tło"></button><button data-tlo="czarny" style="--k:#17181c" data-en-aria="Dark background" data-pl-aria="Ciemne tło"></button></div>
+    <div id="tlo" role="group" data-en-aria="Background" data-pl-aria="Tło"><button data-tlo="koral" style="--k:#1b2b39" data-en-aria="Coral background" data-pl-aria="Koralowe tło"></button><button data-tlo="bialy" style="--k:#fff" data-en-aria="Light background" data-pl-aria="Jasne tło"></button><button data-tlo="czarny" style="--k:#17181c" data-en-aria="Dark background" data-pl-aria="Ciemne tło"></button></div>
     <label class="ptaszek rzad"><input type="checkbox" id="wire"> <span data-en="wireframe" data-pl="siatka">wireframe</span></label>
     <label class="ptaszek rzad" data-en-title="Turn off if the picture goes black" data-pl-title="Wyłącz, jeśli obraz robi się czarny"><input type="checkbox" id="refl"> <span data-en="reflections" data-pl="odbicia">reflections</span></label>
     <label class="ptaszek rzad"><input type="checkbox" id="auto" checked> <span data-en="live preview" data-pl="podgląd na żywo">live preview</span></label>
@@ -83,10 +83,11 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 <script src="lib/three.min.js?v=7a7802bf"></script>
 <script src="lib/OrbitControls.js?v=63530cfe"></script>
 <script src="lib/earcut.min.js?v=9b651df7"></script>
-<script src="wheelgen.js?v=af715a84"></script>
-<script src="params.js?v=e966c75d"></script>
+<script src="wheelgen.js?v=1c056c2a"></script>
+<script src="turbofan.js?v=4f62c100"></script>
+<script src="params.js?v=3af81cdf"></script>
 <script src="presety_uzytkownika.js?v=2ff01c0e"></script>
-<script src="app.js?v=8d6b8efe"></script>
-<script src="udostepnij.js?v=4e8c90f5"></script>
+<script src="app.js?v=3daaa9cf"></script>
+<script src="udostepnij.js?v=86e53484"></script>
 </body>
 </html>

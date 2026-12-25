@@ -16,7 +16,7 @@
       <div class="u-p"><label class="u-plik guzik"><span data-en="Choose a file" data-pl="Wybierz plik"></span><input type="file" id="u-wybierz" accept=".json,.txt,application/json"></label><button id="u-wczytaj" class="pri" disabled data-en="Load the wheel" data-pl="Wczytaj felgę"></button></div></section>`;
   document.body.appendChild(okno); WM.napisy(okno);
   const domyslne = W.defaults(), ZAKRES = {};
-  for (const g of window.FELGI_PARAMS.GROUPS) for (const it of g.items) ZAKRES[it.k] = it.t === 'bool' ? 'b' : it.t === 'sel' ? [0, it.o.length - 1] : [it.r[0], it.r[1]];
+  for (const g of window.FELGI_PARAMS.GROUPS) for (const it of g.items) ZAKRES[it.k] = it.t === 'bool' ? 'b' : it.t === 'sel' ? [0, it.o.length - 1] : it.r ? [it.r[0], it.r[1]] : null;
   let przyszlo = null;   // sprawdzona felga do wczytania: { p: ustawienia, nazwa }
 
   // ---- format ----
@@ -35,6 +35,7 @@
     const w = { p: {}, nazwa: typeof o.x_nazwa === 'string' ? o.x_nazwa.slice(0, 60) : '' }; let n = 0;
     for (const [k, v] of Object.entries(o)) {
       if (!Object.prototype.hasOwnProperty.call(domyslne, k)) continue;
+      if (typeof domyslne[k] === 'string') { if (typeof v === 'string') { w.p[k] = v.slice(0, 60); n++; } continue; }   // napisy i kolory turbofanu
       const z = ZAKRES[k], l = Number(v); if (!Number.isFinite(l)) continue;
       w.p[k] = z === 'b' || typeof domyslne[k] === 'boolean' ? !!l : z ? Math.min(z[1], Math.max(z[0], l)) : domyslne[k]; n++;
     }
@@ -63,7 +64,7 @@
   function pokaz(t) {
     przyszlo = t.trim() ? zTekstu(t) : null; $('u-wczytaj').disabled = !przyszlo;
     if (!t.trim()) return mow('u-info2', '');
-    if (!przyszlo) return mow('u-info2', T('This is not a WheelMadness code or file. Copy the whole code, starting with WM1:', 'To nie jest kod ani plik WheelMadness. Skopiuj cały kod, zaczyna się od WM1:'), true);
+    if (!przyszlo) return mow('u-info2', T('This is not a RIM LAB code or file. Copy the whole code, starting with WM1:', 'To nie jest kod ani plik RIM LAB. Skopiuj cały kod, zaczyna się od WM1:'), true);
     const p = Object.assign({}, domyslne, przyszlo.p);
     mow('u-info2', `${przyszlo.nazwa ? przyszlo.nazwa + ': ' : ''}${T('wheel', 'felga')} ${p.typ ? 'RC ' + p.rc_srednica + ' mm' : p.srednica_cale + '″ × ' + p.szerokosc_j + 'J'}.`);
   }

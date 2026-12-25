@@ -1,0 +1,38 @@
+{
+ "nazwa": {
+  "en": "Turbofan: stealth cone",
+  "pl": "Turbofan: czarny stożek"
+ },
+ "autor": "WheelMadness",
+ "tagi": [
+  "turbofan"
+ ],
+ "p": {
+  "szerokosc_j": 10,
+  "et": 25,
+  "wzor": 1,
+  "n_pretow": 5,
+  "skret": 0,
+  "pret_szer": 46,
+  "pret_gleb": 24,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "piasta_stozek": 14,
+  "pcd": 130,
+  "dekielek": 6,
+  "dekielek_wys": 36,
+  "dekielek_logo": 46,
+  "dekielek_faza": 4,
+  "dekielek_wypuk": 0,
+  "turbo": true,
+  "tf_stozek": 40,
+  "tf_ile": 40,
+  "tf_l_wys": 6,
+  "tf_l_kat": 50,
+  "tf_l_ksztalt": 2,
+  "tf_mocow": 2,
+  "tf_kolor_tarczy": "#1b1d22",
+  "tf_kolor_lop": "#2f333b",
+  "tf_kolor_nit": "#c8102e"
+ }
+}

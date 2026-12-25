@@ -189,12 +189,13 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Liczba zwojów gwintu | `dk5_gwint` | 0 – 8 | 3 |  |
 | Wypukłość plakietki | `dk5_plak_wys` | 0.2 – 25 mm | 0 |  |
 | Dokładność siatki dekielka | `dk5_jakosc` | Lekka<br>Normalna<br>Gęsta (do druku) | Normalna |  |
-| Liczba wycięć | `dk6_ile` | 3 – 36 | 0 |  |
+| Liczba żłobków | `dk6_ile` | 3 – 36 | 0 |  |
 | Średnica nakrętki | `dk6_sr` | 10 – 240 mm | 0 |  |
-| Głębokość wycięć | `dk6_gleb` | 0.5 – 40 mm | 0 |  |
-| Szerokość wycięć | `dk6_szer` | 1 – 120 mm | 0 |  |
-| Grubość zawleczki | `dk6_pin` | 1 – 18 mm | 0 |  |
-| Kąt zawleczki | `dk6_pin_kat` | -180 – 180 ° | 0 |  |
+| Głębokość żłobków | `dk6_gleb` | 0.5 – 40 mm | 0 |  |
+| Szerokość żłobków | `dk6_szer` | 1 – 120 mm | 0 |  |
+| Grubość drutu zabezpieczającego | `dk6_pin` | 1 – 18 mm | 0 |  |
+| Obrót przerwy drutu | `dk6_pin_kat` | -180 – 180 ° | 0 |  |
+| Kołki napędowe w otworach śrub | `dk6_kolki` | tak / nie | tak | Felga centerlock jest napędzana kołkami, nie trzyma się na śrubach. |
 | Średnica walca | `dk7_sr` | 10 – 240 mm | 0 |  |
 | Liczba pierścieni na walcu | `dk7_pasy` | 0 – 6 | 0 |  |
 | Grubość pierścieni | `dk7_pas_grub` | 0.5 – 8 mm | 2 |  |
@@ -220,8 +221,67 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Skręt łopatek | `dekielek_skret` | -90 – 90 ° | 35 |  |
 | Średnica logo (0 = brak) | `dekielek_logo` | 0 – 150 mm | 40 |  |
 | Głębokość gniazda na logo | `dekielek_logo_gl` | 0.5 – 12 mm | 5 |  |
-| Ozdoby: plaster / zawleczka / żebra / obwódka | `dekielek_ozdoba` | tak / nie | tak |  |
+| Ozdoby: plaster / drut / żebra / obwódka | `dekielek_ozdoba` | tak / nie | tak |  |
 | Obrót całego dekielka | `dekielek_obrot` | -180 – 180 ° | 0 |  |
+
+## Turbofan (tarcza z łopatkami)
+
+| Nazwa | Klucz | Zakres | Domyślnie | Opis |
+|---|---|---|---|---|
+| Załóż turbofan | `turbo` | tak / nie | nie | Osobna tarcza na froncie felgi z łopatkami z blachy. Działa z każdą felgą i dekielkiem. |
+| Średnica tarczy | `tf_sr` | 0 – 700 mm | 0 | 0 = automatycznie, pod obręcz. |
+| Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | nie | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, żeby nie zahaczały o ramiona. |
+| Grubość blachy tarczy | `tf_grub` | 0.5 – 6 mm | 1.5 |  |
+| Wysokość stożka (0 = płaska) | `tf_stozek` | 0 – 80 mm | 0 | Naklejkę można pobrać tylko dla płaskiej tarczy. |
+| Odsunięcie tarczy od felgi | `tf_z` | -40 – 80 mm | 2 |  |
+| Otwór w środku (0 = auto) | `tf_otwor` | 0 – 500 mm | 0 |  |
+| Liczba łopatek | `tf_ile` | 0 – 60 | 20 |  |
+| Początek łopatek, średnica (0 = auto) | `tf_l_od_sr` | 0 – 640 mm | 0 |  |
+| Koniec łopatek, średnica (0 = auto) | `tf_l_do_sr` | 0 – 700 mm | 0 |  |
+| Kształt łopatki | `tf_l_ksztalt` | Prosta<br>Zaokrąglone końce<br>Płetwa rosnąca na zewnątrz | Zaokrąglone końce |  |
+| Wysokość łopatki od środka | `tf_l_wys` | 2 – 80 mm | 22 |  |
+| Wysokość łopatki na zewnątrz | `tf_l_wys2` | 2 – 80 mm | 22 |  |
+| Skos łopatek | `tf_l_kat` | -80 – 80 ° | 18 | Minus daje lustrzany wentylator na drugą stronę auta. |
+| Wygięcie łopatek w łuk | `tf_l_luk` | -40 – 40 ° | 0 |  |
+| Szerokość stopki łopatki | `tf_stopka` | 2 – 30 mm | 10 | Zagięta pod 90° część, która leży na tarczy. |
+| Mocowanie łopatek | `tf_mocow` | Nity<br>Zgrzewy<br>Niewidoczne | Nity |  |
+| Nity / zgrzewy na łopatkę | `tf_nity` | 1 – 6 | 3 |  |
+| Średnica nitu | `tf_nit_sr` | 2 – 14 mm | 5 |  |
+| Śruby mocujące tarczę | `tf_sruby` | 0 – 40 | 10 |  |
+| Okrąg śrub, średnica (0 = auto) | `tf_sruby_sr` | 0 – 640 mm | 0 |  |
+| Kolor tarczy | `tf_kolor_tarczy` | #rrggbb | #e8e9ec |  |
+| Kolor łopatek | `tf_kolor_lop` | #rrggbb | #c9ccd2 |  |
+| Kolor nitów i śrub | `tf_kolor_nit` | #rrggbb | #8d929b |  |
+| Średnica naklejki (0 = cała tarcza) | `tf_nak_sr` | 0 – 700 mm | 0 |  |
+| Wzór na tarczy | `tf_gr_wzor` | Brak<br>Mozaika z sześciokątów<br>Siatka szprych (styl RS)<br>Podwójne szprychy<br>Gwiazda<br>Szachownica<br>Mozaika z trójkątów<br>Pasy wyścigowe | Brak |  |
+| Rzutowanie | `tf_gr_rzut` | Z przodu (płaskie)<br>Po okręgu (cylindryczne) | Z przodu (płaskie) | Z przodu: płasko na tarczę. Po okręgu: wzór wygina się wzdłuż koła. |
+| Liczba powtórzeń / szprych | `tf_gr_ile` | 3 – 96 | 24 |  |
+| Liczba rzędów | `tf_gr_rzedy` | 1 – 12 | 3 |  |
+| Grubość linii / odstęp | `tf_gr_linia` | 0.5 – 30 mm | 3 |  |
+| Wzór od średnicy (0 = auto) | `tf_gr_od_sr` | 0 – 700 mm | 0 |  |
+| Wzór do średnicy (0 = auto) | `tf_gr_do_sr` | 0 – 700 mm | 0 |  |
+| Obrót wzoru | `tf_gr_obrot` | -180 – 180 ° | 0 |  |
+| Położenie wzoru X | `tf_gr_x` | -200 – 200 mm | 0 |  |
+| Położenie wzoru Y | `tf_gr_y` | -200 – 200 mm | 0 |  |
+| Skala wzoru | `tf_gr_skala` | 20 – 300 % | 100 |  |
+| Kolor wzoru | `tf_kolor_wzor` | #rrggbb | #17181c |  |
+| Kolor akcentu | `tf_kolor_akcent` | #rrggbb | #c8102e |  |
+| Napis 1: litery po okręgu | `tf_t1` | tekst |  |  |
+| Napis 1: czcionka | `tf_t1_czc` | Gruba<br>Impact<br>Wyścigowa pochyła<br>Techniczna<br>Maszynowa<br>Szeryfowa<br>Odręczna<br>Moja czcionka (z pliku) | Gruba |  |
+| Napis 1: wysokość liter | `tf_t1_roz` | 3 – 80 mm | 28 |  |
+| Napis 1: średnica okręgu (0 = auto) | `tf_t1_sr` | 0 – 700 mm | 0 |  |
+| Napis 1: położenie | `tf_t1_kat` | -180 – 180 ° | 0 |  |
+| Napis 1: odstęp liter | `tf_t1_odstep` | -3 – 30 mm | 2 |  |
+| Napis 1: do czytania na dole | `tf_t1_odwr` | tak / nie | nie |  |
+| Napis 1: kolor | `tf_t1_kolor` | #rrggbb | #17181c |  |
+| Napis 2: litery po okręgu | `tf_t2` | tekst |  |  |
+| Napis 2: czcionka | `tf_t2_czc` | Gruba<br>Impact<br>Wyścigowa pochyła<br>Techniczna<br>Maszynowa<br>Szeryfowa<br>Odręczna<br>Moja czcionka (z pliku) | Gruba |  |
+| Napis 2: wysokość liter | `tf_t2_roz` | 3 – 80 mm | 20 |  |
+| Napis 2: średnica okręgu (0 = auto) | `tf_t2_sr` | 0 – 700 mm | 0 |  |
+| Napis 2: położenie | `tf_t2_kat` | -180 – 180 ° | 180 |  |
+| Napis 2: odstęp liter | `tf_t2_odstep` | -3 – 30 mm | 2 |  |
+| Napis 2: do czytania na dole | `tf_t2_odwr` | tak / nie | tak |  |
+| Napis 2: kolor | `tf_t2_kolor` | #rrggbb | #c8102e |  |
 
 ## Tarcza (pełny front)
 
