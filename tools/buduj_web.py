@@ -13,6 +13,7 @@ pliki = {n: wzgl(rd('web', n)).replace('<html lang="en">', '<!-- Wygenerowane z 
 pliki['wspolne.css'] = wzgl(rd('web/wspolne.css'))
 for n in SKRYPTY: pliki[n] = wzgl(rd('web', n))
 for n in LIB: pliki['lib/' + n] = rd('web/lib', n)
+pliki['maszyna.js'] = rd('web/maszyna.js')   # scena z maszyna: doczytywana dopiero po kliknieciu, nie wchodzi do wersji w jednym pliku
 # Kazdy plik, do ktorego strony sie odwoluja, musi istniec. img/wz*.jpg = wszystkie gotowe wzory (tools/zdjecia_wzorow.py).
 zasoby = sorted({x for n in STRONY + ['wspolne.css'] for x in re.findall(r'(?:img|fonts)/[\w.-]+\.\w+', pliki[n])} | {'img/wz%02d.jpg' % i for i in range(len(re.findall(r"\['", re.search(r'const PRESETY = \[(.*?)\];', rd('web/params.js'), re.S)[1])))} | {'fonts/OFL.txt'})
 for z in zasoby: assert os.path.exists(J('docs', z)), 'brak docs/' + z

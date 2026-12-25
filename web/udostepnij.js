@@ -13,7 +13,7 @@
     <section><h2 data-en="Get from someone" data-pl="Wczytaj od kogoś"></h2>
       <textarea id="u-wklej" spellcheck="false" data-en-aria="Code or file content" data-pl-aria="Kod albo treść pliku" data-en-ph="Paste the code (WM1:…) or drop a file here" data-pl-ph="Wklej kod (WM1:…) albo upuść tu plik"></textarea>
       <p class="u-info" id="u-info2" role="status"></p>
-      <div class="u-p"><label class="u-plik guzik"><span data-en="Choose a file" data-pl="Wybierz plik"></span><input type="file" id="u-wybierz" accept=".json,.txt,application/json"></label><button id="u-wczytaj" class="pri" disabled data-en="Load the wheel" data-pl="Wczytaj felgę"></button></div></section>`;
+      <div class="u-p"><label class="u-plik guzik"><span data-en="Choose a file" data-pl="Wybierz plik"></span><input type="file" id="u-wybierz" multiple accept=".json,.txt,application/json"></label><button id="u-wczytaj" class="pri" disabled data-en="Load the wheel" data-pl="Wczytaj felgę"></button></div></section>`;
   document.body.appendChild(okno); WM.napisy(okno);
   const domyslne = W.defaults(), ZAKRES = {};
   for (const g of window.FELGI_PARAMS.GROUPS) for (const it of g.items) ZAKRES[it.k] = it.t === 'bool' ? 'b' : it.t === 'sel' ? [0, it.o.length - 1] : it.r ? [it.r[0], it.r[1]] : null;
@@ -69,12 +69,23 @@
     mow('u-info2', `${przyszlo.nazwa ? przyszlo.nazwa + ': ' : ''}${T('wheel', 'felga')} ${p.typ ? 'RC ' + p.rc_srednica + ' mm' : p.srednica_cale + '″ × ' + p.szerokosc_j + 'J'}.`);
   }
   const zPliku = async (f) => { if (!f) return; if (f.size >= 200000) return mow('u-info2', T('This file is too big.', 'Ten plik jest za duży.'), true); $('u-wklej').value = await f.text(); pokaz($('u-wklej').value); };
+  // Kilka plikow naraz: kazda felga od razu trafia do moich wzorow, pozostale pliki sa pomijane.
+  async function zPlikow(pliki) {
+    const lista = [...pliki];
+    if (lista.length < 2) return zPliku(lista[0]);
+    let n = 0;
+    for (const f of lista) {
+      const w = f.size < 200000 ? zTekstu(await f.text()) : null;
+      if (w) { F.zapiszWlasny(w.nazwa || f.name.replace(/\.[^.]+$/, ''), w.p); n++; }
+    }
+    mow('u-info2', `${T('Wheels added to your designs: ', 'Felg dodanych do Twoich wzorów: ')}${n} / ${lista.length}`, !n);
+  }
   $('u-wklej').addEventListener('input', () => pokaz($('u-wklej').value));
-  $('u-wybierz').addEventListener('change', async () => { await zPliku($('u-wybierz').files[0]); $('u-wybierz').value = ''; });
-  for (const e of ['dragover', 'drop']) okno.addEventListener(e, (ev) => { ev.preventDefault(); if (e === 'drop') zPliku(ev.dataTransfer.files[0]); });
+  $('u-wybierz').addEventListener('change', async () => { await zPlikow($('u-wybierz').files); $('u-wybierz').value = ''; });
+  for (const e of ['dragover', 'drop']) okno.addEventListener(e, (ev) => { ev.preventDefault(); if (e === 'drop') zPlikow(ev.dataTransfer.files); });
   $('u-wczytaj').addEventListener('click', () => {
     if (!przyszlo) return;
-    F.setAll(Object.assign(W.defaults(), przyszlo.p)); F.regenerate(); if (przyszlo.nazwa) $('pname').value = $('u-nazwa').value = przyszlo.nazwa; okno.close();
+    F.setAll(Object.assign(W.defaults(), przyszlo.p)); F.regenerate(); $('pname').value = $('u-nazwa').value = F.zapiszWlasny(przyszlo.nazwa || T('Imported wheel', 'Wgrana felga'), przyszlo.p); okno.close();
   });
 
   $('u-otworz').addEventListener('click', () => {

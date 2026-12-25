@@ -275,7 +275,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     <label class="ptaszek rzad" data-en-title="Turn off if the picture goes black" data-pl-title="Wyłącz, jeśli obraz robi się czarny"><input type="checkbox" id="refl"> <span data-en="reflections" data-pl="odbicia">reflections</span></label>
     <label class="ptaszek rzad"><input type="checkbox" id="auto" checked> <span data-en="live preview" data-pl="podgląd na żywo">live preview</span></label>
     <button id="gen" class="rzad" data-en="Rebuild" data-pl="Przebuduj">Rebuild</button>
-    <button id="scena" aria-pressed="false" data-en="On the machine" data-pl="Na maszynie" data-en-title="Shows the wheel on a machine table from your scene file" data-pl-title="Pokazuje felgę na stole maszyny z Twojego pliku sceny">On the machine</button><input type="file" id="scena-plik" accept=".json" hidden>
+    <button id="scena" aria-pressed="false" data-en="On the machine" data-pl="Na maszynie" data-en-title="Shows the wheel on a machine table" data-pl-title="Pokazuje felgę na stole maszyny">On the machine</button>
     <button id="view-reset">3/4</button><button id="view-front" data-en="Front" data-pl="Przód">Front</button><button id="view-side" data-en="Side" data-pl="Bok">Side</button>
   </div>
   <div id="hud"><div id="stats">…</div><div class="mut ob" data-en="Drag to rotate, right-drag to move, scroll to zoom" data-pl="Przeciągnij: obrót, prawy przycisk: przesuwanie, kółko: zoom">Drag to rotate, right-drag to move, scroll to zoom</div></div>
@@ -4555,6 +4555,14 @@ window.FELGI_PRESETY_REPO = {
     delete custom[v.slice(1)]; saveCustom(); fillPresets(''); note(T('Deleted.', 'Usunięto.'));
   });
   // ---- baza felg: wspolna lista w publicznym repozytorium (folder baza/), pobierana przy otwarciu --------------
+  // Wgrana felga zostaje w "moich wzorach" (pamiec przegladarki); ta sama nazwa z innymi ustawieniami dostaje numer.
+  function zapiszWlasny(nazwa, p) {
+    const q = Object.assign(W.defaults(), p), tresc = JSON.stringify(q);
+    let n = nazwa, i = 2;
+    while (custom[n] && JSON.stringify(pelny(custom[n])) !== tresc) n = nazwa + ' ' + i++;
+    custom[n] = q; saveCustom(); fillPresets('c' + n);
+    return n;
+  }
   const BAZA_URL = 'https://raw.githubusercontent.com/anonimov94/WheelMadness-Designer/main/baza/spis.json';
   const BAZA_LS = 'felgi_baza_v1';
   let bazaOkno = null, bazaLista = [];
@@ -4637,7 +4645,7 @@ window.FELGI_PRESETY_REPO = {
     stan.textContent = T('Downloading…', 'Pobieranie…');
     bazaOkno.showModal();
     const { lista, swieza } = await pobierzBaze();
-    bazaLista = lista;
+    bazaLista = Object.keys(custom).map((n) => ({ nazwa: n, autor: T('yours', 'Twoja'), tagi: [], p: custom[n] })).concat(lista);
     stan.dataset.uwaga = swieza ? '' : lista.length ? T('Offline: showing the last downloaded copy. ', 'Brak połączenia: ostatnio pobrana kopia. ') : T('Could not download the library. Check your connection.', 'Nie udało się pobrać bazy. Sprawdź połączenie.');
     pokazBaze();
   }
@@ -4953,16 +4961,9 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   }
 
   // ---- scena: felga na stole maszyny ----------------------------------------------------------------
-  // Model maszyny nie jest czescia strony: wczytuje sie go z pliku sceny (Z w gore, mm, "stol" = srodek blatu) i pamieta w przegladarce.
+  // Model maszyny (maszyna.js: Z w gore, mm, "stol" = srodek blatu) doczytuje sie przy pierwszym kliknieciu.
   const scena = { grupa: null, widac: false };
-  const baza = (tryb, fn) => new Promise((ok, zle) => {
-    const o = indexedDB.open('rimlab-scena', 1);
-    o.onupgradeneeded = () => o.result.createObjectStore('s');
-    o.onerror = () => zle(o.error);
-    o.onsuccess = () => { const t = o.result.transaction('s', tryb), q = fn(t.objectStore('s')); t.oncomplete = () => ok(q.result); t.onerror = () => zle(t.error); };
-  });
   function zbudujScene(d) {
-    if (!d || d.rimlab_scena !== 1) throw new Error(T('this is not a scene file', 'to nie jest plik sceny'));
     const g = new THREE.Group();
     for (const c of d.czesci) {
       const geo = new THREE.BufferGeometry();
@@ -4992,18 +4993,14 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
     camera.near = 20; camera.far = 40000; camera.updateProjectionMatrix();
     controlsO.target.set(0, 350, 0); camera.position.set(3500, 1500, 1300); controlsO.update();
   }
-  $('scena').addEventListener('click', async () => {
+  $('scena').addEventListener('click', () => {
     if (scena.widac) { pokazScene(false); return; }
-    if (!scena.grupa) try { const d = await baza('readonly', (s) => s.get('scena')); if (d) zbudujScene(d); } catch (e) { /* bez pamieci przegladarki: trzeba wskazac plik */ }
-    if (scena.grupa) pokazScene(true); else $('scena-plik').click();
-  });
-  $('scena-plik').addEventListener('change', async () => {
-    const f = $('scena-plik').files[0]; if (!f) return;
-    try {
-      const d = JSON.parse(await f.text()); zbudujScene(d); pokazScene(true);
-      try { await baza('readwrite', (s) => s.put(d, 'scena')); } catch (e) { /* za duzy albo tryb prywatny: nastepnym razem trzeba wskazac plik */ }
-    } catch (e) { note(T('Cannot read the scene: ', 'Nie da się wczytać sceny: ') + e.message); }
-    $('scena-plik').value = '';
+    if (scena.grupa) { pokazScene(true); return; }
+    const sk = document.createElement('script'); sk.src = 'maszyna.js'; $('scena').disabled = true;
+    const koniec = () => { $('scena').disabled = false; sk.remove(); };
+    sk.onload = () => { koniec(); zbudujScene(window.RIMLAB_SCENA); delete window.RIMLAB_SCENA; pokazScene(true); };
+    sk.onerror = () => { koniec(); note(T('The machine model is only on the website.', 'Model maszyny jest tylko na stronie.')); };
+    document.head.appendChild(sk);
   });
 
   // ---- eksport -------------------------------------------------------------------------------------
@@ -5079,7 +5076,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   const boot = (d) => { try { if (d && d.P) setAll(pelny(d.P)); } catch (e) { /* brak */ } regenerate(); };
   if (hot && hot.ready) hot.ready(boot); else boot();
   zAdresu(); addEventListener('hashchange', zAdresu);
-  window.__felgi = { GROUPS, estTris, P, group, mat, scene, renderer, regenerate, getWheel: () => lastWheel, setAll };
+  window.__felgi = { zapiszWlasny, GROUPS, estTris, P, group, mat, scene, renderer, regenerate, getWheel: () => lastWheel, setAll };
 })();
 
 </script>
@@ -5099,7 +5096,7 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
     <section><h2 data-en="Get from someone" data-pl="Wczytaj od kogoś"></h2>
       <textarea id="u-wklej" spellcheck="false" data-en-aria="Code or file content" data-pl-aria="Kod albo treść pliku" data-en-ph="Paste the code (WM1:…) or drop a file here" data-pl-ph="Wklej kod (WM1:…) albo upuść tu plik"></textarea>
       <p class="u-info" id="u-info2" role="status"></p>
-      <div class="u-p"><label class="u-plik guzik"><span data-en="Choose a file" data-pl="Wybierz plik"></span><input type="file" id="u-wybierz" accept=".json,.txt,application/json"></label><button id="u-wczytaj" class="pri" disabled data-en="Load the wheel" data-pl="Wczytaj felgę"></button></div></section>`;
+      <div class="u-p"><label class="u-plik guzik"><span data-en="Choose a file" data-pl="Wybierz plik"></span><input type="file" id="u-wybierz" multiple accept=".json,.txt,application/json"></label><button id="u-wczytaj" class="pri" disabled data-en="Load the wheel" data-pl="Wczytaj felgę"></button></div></section>`;
   document.body.appendChild(okno); WM.napisy(okno);
   const domyslne = W.defaults(), ZAKRES = {};
   for (const g of window.FELGI_PARAMS.GROUPS) for (const it of g.items) ZAKRES[it.k] = it.t === 'bool' ? 'b' : it.t === 'sel' ? [0, it.o.length - 1] : it.r ? [it.r[0], it.r[1]] : null;
@@ -5155,12 +5152,23 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
     mow('u-info2', `${przyszlo.nazwa ? przyszlo.nazwa + ': ' : ''}${T('wheel', 'felga')} ${p.typ ? 'RC ' + p.rc_srednica + ' mm' : p.srednica_cale + '″ × ' + p.szerokosc_j + 'J'}.`);
   }
   const zPliku = async (f) => { if (!f) return; if (f.size >= 200000) return mow('u-info2', T('This file is too big.', 'Ten plik jest za duży.'), true); $('u-wklej').value = await f.text(); pokaz($('u-wklej').value); };
+  // Kilka plikow naraz: kazda felga od razu trafia do moich wzorow, pozostale pliki sa pomijane.
+  async function zPlikow(pliki) {
+    const lista = [...pliki];
+    if (lista.length < 2) return zPliku(lista[0]);
+    let n = 0;
+    for (const f of lista) {
+      const w = f.size < 200000 ? zTekstu(await f.text()) : null;
+      if (w) { F.zapiszWlasny(w.nazwa || f.name.replace(/\.[^.]+$/, ''), w.p); n++; }
+    }
+    mow('u-info2', `${T('Wheels added to your designs: ', 'Felg dodanych do Twoich wzorów: ')}${n} / ${lista.length}`, !n);
+  }
   $('u-wklej').addEventListener('input', () => pokaz($('u-wklej').value));
-  $('u-wybierz').addEventListener('change', async () => { await zPliku($('u-wybierz').files[0]); $('u-wybierz').value = ''; });
-  for (const e of ['dragover', 'drop']) okno.addEventListener(e, (ev) => { ev.preventDefault(); if (e === 'drop') zPliku(ev.dataTransfer.files[0]); });
+  $('u-wybierz').addEventListener('change', async () => { await zPlikow($('u-wybierz').files); $('u-wybierz').value = ''; });
+  for (const e of ['dragover', 'drop']) okno.addEventListener(e, (ev) => { ev.preventDefault(); if (e === 'drop') zPlikow(ev.dataTransfer.files); });
   $('u-wczytaj').addEventListener('click', () => {
     if (!przyszlo) return;
-    F.setAll(Object.assign(W.defaults(), przyszlo.p)); F.regenerate(); if (przyszlo.nazwa) $('pname').value = $('u-nazwa').value = przyszlo.nazwa; okno.close();
+    F.setAll(Object.assign(W.defaults(), przyszlo.p)); F.regenerate(); $('pname').value = $('u-nazwa').value = F.zapiszWlasny(przyszlo.nazwa || T('Imported wheel', 'Wgrana felga'), przyszlo.p); okno.close();
   });
 
   $('u-otworz').addEventListener('click', () => {

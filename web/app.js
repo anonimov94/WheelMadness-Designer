@@ -493,6 +493,14 @@
     delete custom[v.slice(1)]; saveCustom(); fillPresets(''); note(T('Deleted.', 'Usunięto.'));
   });
   // ---- baza felg: wspolna lista w publicznym repozytorium (folder baza/), pobierana przy otwarciu --------------
+  // Wgrana felga zostaje w "moich wzorach" (pamiec przegladarki); ta sama nazwa z innymi ustawieniami dostaje numer.
+  function zapiszWlasny(nazwa, p) {
+    const q = Object.assign(W.defaults(), p), tresc = JSON.stringify(q);
+    let n = nazwa, i = 2;
+    while (custom[n] && JSON.stringify(pelny(custom[n])) !== tresc) n = nazwa + ' ' + i++;
+    custom[n] = q; saveCustom(); fillPresets('c' + n);
+    return n;
+  }
   const BAZA_URL = 'https://raw.githubusercontent.com/anonimov94/WheelMadness-Designer/main/baza/spis.json';
   const BAZA_LS = 'felgi_baza_v1';
   let bazaOkno = null, bazaLista = [];
@@ -575,7 +583,7 @@
     stan.textContent = T('Downloading…', 'Pobieranie…');
     bazaOkno.showModal();
     const { lista, swieza } = await pobierzBaze();
-    bazaLista = lista;
+    bazaLista = Object.keys(custom).map((n) => ({ nazwa: n, autor: T('yours', 'Twoja'), tagi: [], p: custom[n] })).concat(lista);
     stan.dataset.uwaga = swieza ? '' : lista.length ? T('Offline: showing the last downloaded copy. ', 'Brak połączenia: ostatnio pobrana kopia. ') : T('Could not download the library. Check your connection.', 'Nie udało się pobrać bazy. Sprawdź połączenie.');
     pokazBaze();
   }
@@ -891,16 +899,9 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   }
 
   // ---- scena: felga na stole maszyny ----------------------------------------------------------------
-  // Model maszyny nie jest czescia strony: wczytuje sie go z pliku sceny (Z w gore, mm, "stol" = srodek blatu) i pamieta w przegladarce.
+  // Model maszyny (maszyna.js: Z w gore, mm, "stol" = srodek blatu) doczytuje sie przy pierwszym kliknieciu.
   const scena = { grupa: null, widac: false };
-  const baza = (tryb, fn) => new Promise((ok, zle) => {
-    const o = indexedDB.open('rimlab-scena', 1);
-    o.onupgradeneeded = () => o.result.createObjectStore('s');
-    o.onerror = () => zle(o.error);
-    o.onsuccess = () => { const t = o.result.transaction('s', tryb), q = fn(t.objectStore('s')); t.oncomplete = () => ok(q.result); t.onerror = () => zle(t.error); };
-  });
   function zbudujScene(d) {
-    if (!d || d.rimlab_scena !== 1) throw new Error(T('this is not a scene file', 'to nie jest plik sceny'));
     const g = new THREE.Group();
     for (const c of d.czesci) {
       const geo = new THREE.BufferGeometry();
@@ -930,18 +931,14 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
     camera.near = 20; camera.far = 40000; camera.updateProjectionMatrix();
     controlsO.target.set(0, 350, 0); camera.position.set(3500, 1500, 1300); controlsO.update();
   }
-  $('scena').addEventListener('click', async () => {
+  $('scena').addEventListener('click', () => {
     if (scena.widac) { pokazScene(false); return; }
-    if (!scena.grupa) try { const d = await baza('readonly', (s) => s.get('scena')); if (d) zbudujScene(d); } catch (e) { /* bez pamieci przegladarki: trzeba wskazac plik */ }
-    if (scena.grupa) pokazScene(true); else $('scena-plik').click();
-  });
-  $('scena-plik').addEventListener('change', async () => {
-    const f = $('scena-plik').files[0]; if (!f) return;
-    try {
-      const d = JSON.parse(await f.text()); zbudujScene(d); pokazScene(true);
-      try { await baza('readwrite', (s) => s.put(d, 'scena')); } catch (e) { /* za duzy albo tryb prywatny: nastepnym razem trzeba wskazac plik */ }
-    } catch (e) { note(T('Cannot read the scene: ', 'Nie da się wczytać sceny: ') + e.message); }
-    $('scena-plik').value = '';
+    if (scena.grupa) { pokazScene(true); return; }
+    const sk = document.createElement('script'); sk.src = 'maszyna.js'; $('scena').disabled = true;
+    const koniec = () => { $('scena').disabled = false; sk.remove(); };
+    sk.onload = () => { koniec(); zbudujScene(window.RIMLAB_SCENA); delete window.RIMLAB_SCENA; pokazScene(true); };
+    sk.onerror = () => { koniec(); note(T('The machine model is only on the website.', 'Model maszyny jest tylko na stronie.')); };
+    document.head.appendChild(sk);
   });
 
   // ---- eksport -------------------------------------------------------------------------------------
@@ -1017,5 +1014,5 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   const boot = (d) => { try { if (d && d.P) setAll(pelny(d.P)); } catch (e) { /* brak */ } regenerate(); };
   if (hot && hot.ready) hot.ready(boot); else boot();
   zAdresu(); addEventListener('hashchange', zAdresu);
-  window.__felgi = { GROUPS, estTris, P, group, mat, scene, renderer, regenerate, getWheel: () => lastWheel, setAll };
+  window.__felgi = { zapiszWlasny, GROUPS, estTris, P, group, mat, scene, renderer, regenerate, getWheel: () => lastWheel, setAll };
 })();

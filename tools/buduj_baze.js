@@ -24,6 +24,12 @@ const bledy = [], felgi = [], ident = new Set();
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   const id = f.slice(0, -5), zle = (co) => bledy.push(f + ': ' + co);
   let o; try { o = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^\uFEFF/, '')); } catch (e) { zle('to nie jest JSON'); continue; }
+  // Plik z "Udostepnij / importuj" (x_wm) tez jest felga: przerabiamy go w locie, zamiast odrzucac.
+  if (o && o.x_wm) {
+    const n = String(o.x_nazwa || id), p = {};
+    for (const [k, v] of Object.entries(o)) if (k in D && v !== D[k]) p[k] = typeof D[k] === 'boolean' ? !!v : v;
+    o = { nazwa: n, autor: '', tagi: [], p };
+  }
   const nazwa = typeof o.nazwa === 'string' ? { en: o.nazwa, pl: o.nazwa } : o.nazwa;
   if (!nazwa || !nazwa.en || !nazwa.pl) { zle('brak pola "nazwa"'); continue; }
   if (!o.p || typeof o.p !== 'object') { zle('brak pola "p" (ustawienia)'); continue; }
