@@ -261,7 +261,7 @@
       { ...S('tf_sr', 'Disc diameter', 'Średnica tarczy', '0 = automatic, fits the rim.', '0 = automatycznie, pod obręcz.', 'mm', [0, 700, 1, 0], fan) },
       B('tf_wewn', 'Blades inside the wheel', 'Łopatki wewnątrz felgi', 'Blades sit behind the disc and move air. The disc moves out as far as they need, but never past the rim lip; then the blades get shorter.', 'Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze.', fan),
       S('tf_grub', 'Sheet thickness', 'Grubość blachy tarczy', '', '', 'mm', [0.5, 6, 0.1, 1], fan),
-      S('tf_stozek', 'Cone height (0 = flat)', 'Wysokość stożka (0 = płaska)', 'A sticker can only be downloaded for a flat disc.', 'Naklejkę można pobrać tylko dla płaskiej tarczy.', 'mm', [0, 80, 1, 0], fan),
+      S('tf_stozek', 'Cone (0 = flat, minus = inward)', 'Stożek (0 = płasko, minus = do środka)', 'Plus: the middle of the disc sticks out. Minus: it sinks into the wheel. A sticker can only be downloaded for a flat disc.', 'Plus: środek tarczy wystaje. Minus: wpada w głąb felgi. Naklejkę można pobrać tylko dla płaskiej tarczy.', 'mm', [-80, 80, 1, 0], fan),
       S('tf_z', 'Move disc in / out', 'Odsunięcie tarczy od felgi', '', '', 'mm', [-40, 80, 1, 0], fan),
       S('tf_otwor', 'Centre hole (0 = automatic)', 'Otwór w środku (0 = auto)', '', '', 'mm', [0, 500, 1, 0], fan),
       S('tf_misa_sr', 'Centre dish diameter (0 = none)', 'Misa w środku, średnica (0 = brak)', 'The disc drops into a cup around the centre nut.', 'Tarcza schodzi w głąb wokół nakrętki.', 'mm', [0, 400, 1, 0], fan),

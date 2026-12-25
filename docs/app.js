@@ -237,7 +237,7 @@
   async function pobierzNaklejke(png) {
     const K = W.build(Object.assign({}, P));
     if (!K.turbo) { note(T('Add a turbofan first.', 'Najpierw załóż turbofan.')); return; }
-    if (P.tf_stozek > 0) { note(T('A sticker fits only a flat disc: set the cone height to 0.', 'Naklejka pasuje tylko do płaskiej tarczy: ustaw wysokość stożka na 0.')); return; }
+    if (P.tf_stozek) { note(T('A sticker fits only a flat disc: set the cone to 0.', 'Naklejka pasuje tylko do płaskiej tarczy: ustaw stożek na 0.')); return; }
     const svg = naklejka(P, K.turbo, true), mm = 2 * window.Turbofan.promien(P, K.turbo);
     if (!png) { saveBlob(new Blob([svg], { type: 'image/svg+xml' }), 'turbofan-sticker-' + Math.round(mm) + 'mm.svg'); return; }
     const c = await naPlotno(svg, Math.min(8192, Math.round(mm / 25.4 * 300)));

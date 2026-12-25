@@ -1782,11 +1782,14 @@
     const Rz = Math.max(60, p.tf_sr > 0 ? p.tf_sr / 2 : RB - 2), R = Math.max(60, Rz - Math.max(0, p.tf_l_poza));   // Rz = konce lopatek, R = tarcza
     const r0 = Math.max(10, Math.min(R - 30, p.tf_otwor > 0 ? p.tf_otwor / 2 : otw > 0 ? otw + 3 : 65));
     // lopatki w srodku: tarcza nie moze zejsc nizej niz wysokosc lopatek nad tym, co pod nimi jest
-    const wewn = !!p.tf_wewn, zapas = wewn && p.tf_ile > 0 && podLopatkami > -1e8 ? podLopatkami + Math.max(p.tf_l_wys, p.tf_l_wys2, g + 0.5) + 2 : -1e9;
+    // stozek ujemny (do srodka): pod lopatkami tarcza lezy o `spad` nizej niz przy brzegu
+    const rm = p.tf_misa_sr > 0 ? Math.min(R - 15, p.tf_misa_sr / 2) : 0, H = p.tf_stozek || 0;
+    const spad = Math.max(0, -H) * Math.max(0, Math.min(1, (R - Math.max(r0 + 2, rm > r0 * 1.15 + 4 ? rm : 0, p.tf_l_od_sr > 0 ? p.tf_l_od_sr / 2 : R * 0.7)) / (R - r0)));
+    const wewn = !!p.tf_wewn, zapas = wewn && p.tf_ile > 0 && podLopatkami > -1e8 ? podLopatkami + Math.max(p.tf_l_wys, p.tf_l_wys2, g + 0.5) + 2 + spad : -1e9;
     // w srodku tarcza nie wychodzi przed rant: gdy brakuje miejsca, lopatki sa krotsze (hmax)
-    const rant = wewn ? Math.max(p.szerokosc_j * 25.4 / 2 - g - 2 - Math.max(0, p.tf_stozek), podLopatkami + 7) : 1e9, zb = Math.min(Math.max(baza + p.tf_z, zapas), rant), hmax = wewn && podLopatkami > -1e8 ? Math.max(g + 0.5, zb - podLopatkami - 2) : 1e9, H = Math.max(0, p.tf_stozek), stozek = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
+    const rant = wewn ? Math.max(p.szerokosc_j * 25.4 / 2 - g - 2 - Math.max(0, p.tf_stozek), podLopatkami + 7 + spad) : 1e9, zb = Math.min(Math.max(baza + p.tf_z, zapas), rant), hmax = wewn && podLopatkami > -1e8 ? Math.max(g + 0.5, zb - podLopatkami - 2 - spad) : 1e9, stozek = (r) => zb + g + H * Math.max(0, Math.min(1, (R - r) / (R - r0)));
     // misa w srodku: dno z mocowaniem, prawie pionowa sciana i zaokraglone przejscie w plaskie czolo (proporcje z modelu CAD)
-    const rm = p.tf_misa_sr > 0 ? Math.min(R - 15, p.tf_misa_sr / 2) : 0, gl = rm > r0 * 1.15 + 4 ? Math.max(0, Math.min(p.tf_misa_gl, zb - baza - 1)) : 0, c = Math.min(10, gl / 3);
+    const gl = rm > r0 * 1.15 + 4 ? Math.max(0, Math.min(p.tf_misa_gl, zb - baza - 1)) : 0, c = Math.min(10, gl / 3);
     const misa = [];   // [promien, glebokosc] rosnaco po promieniu
     if (gl > 0.5) { const a = Math.max(r0 + 2, rm * 0.84), b = Math.max(a + 1, rm * 0.91); misa.push([r0, gl], [a, gl], [b, c], [Math.max(b + 0.5, rm * 0.95), c * 0.35], [rm, 0]); }
     const dno = (r) => { if (!misa.length || r >= rm) return 0; for (let i = 1; i < misa.length; ++i) if (r <= misa[i][0]) { const [r1, d1] = misa[i - 1], [r2, d2] = misa[i]; return d1 + (d2 - d1) * Math.max(0, (r - r1) / (r2 - r1)); } return 0; };
@@ -1988,6 +1991,17 @@
       let baza = -1e9, otw = 0;
       for (const mm of [P.hub, P.bars, P.ring, P.disc]) for (const q of mm.p) if (q[2] > baza && Math.hypot(q[0], q[1]) <= R) baza = q[2];
       if (P.dk) for (let i = P.dk.od; i < P.dk.koniec; ++i) { const q = P.extra.p[P.extra.f[i]]; otw = Math.max(otw, Math.hypot(q[0], q[1])); }
+      if (p.tf_stozek < 0) {   // wklesla tarcza: odstep liczony osobno na kazdym promieniu; to, co w otworze, przechodzi na wylot
+        const { r0 } = wymiaryTurbo(p, otw, 0, -1e9);
+        const pod = [];   // [wysokosc, udzial glebokosci stozka na tym promieniu]
+        for (const mm of [P.hub, P.bars, P.ring, P.disc]) for (const q of mm.p) { const r = Math.hypot(q[0], q[1]); if (r >= r0 - 1 && r <= R) pod.push([q[2], Math.min(1, (R - r) / (R - r0))]); }
+        // w srodku felgi brzeg tarczy nie wyjdzie przed rant, wiec glebokosc jest ograniczona do tego, co sie zmiesci
+        let d = -p.tf_stozek;
+        if (p.tf_wewn) for (const [z, u] of pod) if (u > 0.01) d = Math.min(d, Math.max(0, (hw - Math.max(0.3, p.tf_grub) - 2 - Math.max(0, p.tf_z) - z) / u));
+        p = Object.assign({}, p, { tf_stozek: -d });
+        baza = -1e9;
+        for (const [z, u] of pod) baza = Math.max(baza, z + d * u);
+      }
       // najwyzszy punkt w pasie lopatek (po trojkatach, bo duze pola moga nie miec tam wierzcholka)
       let pas = -1e9;
       for (const mm of [P.hub, P.bars, P.ring, P.disc, P.bolts]) for (let i = 0; i < mm.f.length; i += 3) {

@@ -220,13 +220,17 @@ t('turbofan wylaczony: brak czesci', {}, (P) => P.fan.f.length + P.vanes.f.lengt
 t('turbofan: tarcza, 20 lopatek, nity po 3', TF, (P) => P.rFan.components === 1 && P.rVanes.components === 20 && P.rRivets.components >= 60);
 t('turbofan plaski: przod tarczy w jednej plaszczyznie', { ...TF, tf_ile: 0, tf_sruby: 0 }, (P) => { const z = P.fan.p.map((q) => -q[1]); return Math.abs(Math.max(...z) - Math.min(...z) - 1.5) < 1e-6; });
 t('turbofan stozek 30 mm', { ...TF, tf_stozek: 30 }, (P) => { const z = P.fan.p.map((q) => -q[1]); return Math.abs(Math.max(...z) - Math.min(...z) - 31.5) < 1e-6; });
+t('turbofan stozek -30 mm: srodek w glab felgi', { ...TF, tf_stozek: -30, tf_ile: 0, tf_sruby: 0 }, (P) => { const P0 = P.fan.p.map((q) => [promien(P, q), -q[1]]), r = P0.map((q) => q[0]), R = Math.max(...r), r0 = Math.min(...r), z = (rr) => Math.max(...P0.filter((q) => Math.abs(q[0] - rr) < 0.5).map((q) => q[1])); return Math.abs(z(R) - z(r0) - 30) < 0.2; });
+t('turbofan wklesly nie wchodzi w ramiona', { ...TF, tf_stozek: -40, tf_ile: 0, tf_sruby: 0, pret_concave: 60 }, (P) => { const R = P.turbo.R, r0 = P.turbo.r0; return P.bars.p.every((q) => { const r = promien(P, q); if (r < r0 || r > R) return true; return -q[1] <= Math.min(...P.fan.p.filter((f) => Math.abs(promien(P, f) - r) < 12).map((f) => -f[1]), 1e9) + 6; }); });
+const podTarcza = (P, p) => { const { R, r0 } = P.turbo, f = new Map(); for (const q of P.fan.p) { const r = Math.round(promien(P, q) * 10) / 10; f.set(r, Math.max(f.has(r) ? f.get(r) : -1e9, -q[1])); } const k = [...f.keys()].sort((a, b) => a - b), przodT = (r) => { let i = 1; while (i < k.length - 1 && k[i] < r) ++i; const a = k[i - 1], b = k[i]; return f.get(a) + (f.get(b) - f.get(a)) * Math.max(0, Math.min(1, (r - a) / (b - a))); }; return ['hub', 'bars'].every((n) => P[n].p.every((q) => { const r = promien(P, q); return r < r0 + 1 || r > R - 1 || -q[1] <= przodT(r) - p.tf_grub + 1; })); };
+for (const v of [-20, -80]) t('gleboki stozek do srodka nie przebija piasty: ' + v, { turbo: true, tf_stozek: v, tf_ile: 0, tf_sruby: 0, srednica_cale: 22, szerokosc_j: 12.5, et: 65, piasta_grub: 42 }, podTarcza);
 t('turbofan: lopatka stoi 90 st. na wysokosc 30', { ...TF, tf_l_wys: 30, tf_l_wys2: 30, tf_l_ksztalt: 0 }, (P) => Math.abs(przod(P.vanes) - przod(P.fan) - 30) < 0.2);
 t('turbofan stoi przed ramionami concave', { ...TF, pret_concave: 60, tf_ile: 0 }, (P) => Math.min(...P.fan.p.map((q) => -q[1])) >= przod(P.bars) - 1e-6);
 t('turbofan nie zmienia felgi pod spodem', TF, (P) => JSON.stringify(P.bars.p) === JSON.stringify(W.build(W.defaults()).bars.p));
 t('turbofan: zgrzewy zamiast nitow', { ...TF, tf_mocow: 1 }, (P) => P.rivets.f.length > 0);
 t('turbofan: bez mocowan i srub', { ...TF, tf_mocow: 2, tf_sruby: 0 }, (P) => P.rivets.f.length === 0);
 t('turbofan w felce RC jest pomijany', { ...TF, typ: 2 }, (P) => P.fan.f.length === 0);
-const TFZ = { tf_sr: [100, 700], tf_grub: [0.5, 6], tf_stozek: [0, 80], tf_z: [-20, 60], tf_otwor: [20, 500], tf_ile: [0, 60], tf_l_od_sr: [20, 640], tf_l_do_sr: [20, 700], tf_l_wys: [2, 80], tf_l_wys2: [2, 80], tf_l_kat: [-80, 80], tf_l_luk: [-40, 40], tf_stopka: [2, 30], tf_nity: [1, 6], tf_nit_sr: [2, 14], tf_sruby: [0, 40], tf_sruby_sr: [40, 640] };
+const TFZ = { tf_sr: [100, 700], tf_grub: [0.5, 6], tf_stozek: [-80, 80], tf_z: [-20, 60], tf_otwor: [20, 500], tf_ile: [0, 60], tf_l_od_sr: [20, 640], tf_l_do_sr: [20, 700], tf_l_wys: [2, 80], tf_l_wys2: [2, 80], tf_l_kat: [-80, 80], tf_l_luk: [-40, 40], tf_stopka: [2, 30], tf_nity: [1, 6], tf_nit_sr: [2, 14], tf_sruby: [0, 40], tf_sruby_sr: [40, 640] };
 for (const k of Object.keys(TFZ)) for (const v of TFZ[k]) t('~turbofan ' + k + '=' + v, { ...TF, [k]: v, segmenty: 48 });
 const WE = { turbo: true, tf_wewn: true };
 const zet = (m) => m.p.map((q) => -q[1]);
@@ -236,7 +240,7 @@ for (const [n, o] of [['domyslna', {}], ['concave', { pret_concave: 60 }], ['pel
   const { r1, r2 } = P.turbo, pod = Math.max(...['hub', 'bars', 'ring', 'disc'].flatMap((k) => P[k].p.filter((q) => promien(P, q) >= r1 && promien(P, q) <= r2).map((q) => -q[1])), -1e9);
   return Math.min(...zet(P.vanes)) >= pod + 1 && Math.max(...P.vanes.p.map((q) => promien(P, q))) <= p.srednica_cale * 12.7 - p.grubosc;
 });
-for (const [k, v] of [['tf_stozek', 80], ['tf_l_kat', -80], ['tf_stopka', 30], ['tf_l_wys', 80], ['tf_sr', 100], ['tf_ile', 60], ['tf_mocow', 1], ['tf_z', -40]]) t('~lopatki w srodku ' + k + '=' + v, { ...WE, [k]: v, segmenty: 48 });
+for (const [k, v] of [['tf_stozek', 80], ['tf_stozek', -80], ['tf_l_kat', -80], ['tf_stopka', 30], ['tf_l_wys', 80], ['tf_sr', 100], ['tf_ile', 60], ['tf_mocow', 1], ['tf_z', -40]]) t('~lopatki w srodku ' + k + '=' + v, { ...WE, [k]: v, segmenty: 48 });
 const EN = { turbo: true, tf_wewn: true, tf_sr: 395, tf_l_poza: 10, tf_misa_sr: 196, tf_misa_gl: 112, tf_wciecie: 50, tf_pierscien_sr: 180, tf_ile: 36, tf_l_ksztalt: 3, tf_l_wys: 95, tf_l_wys2: 60, tf_stopka: 2, tf_grub: 3, tf_mocow: 2, tf_sruby: 5, tf_sruby_sr: 148, tf_otwor: 135, srednica_cale: 16, szerokosc_j: 13, et: 20 };
 const rmax = (P, m) => Math.max(...m.p.map((q) => promien(P, q)));
 t('CAD: lopatki wystaja 10 mm za tarcze', EN, (P) => { const d = rmax(P, P.fan), l = rmax(P, P.vanes); return l - d > 6 && l - d < 14; });

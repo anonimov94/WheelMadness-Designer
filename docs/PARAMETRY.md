@@ -233,7 +233,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 | Średnica tarczy | `tf_sr` | 0 – 700 mm | 0 | 0 = automatycznie, pod obręcz. |
 | Łopatki wewnątrz felgi | `tf_wewn` | tak / nie | tak | Łopatki są za tarczą i poruszają powietrze. Tarcza odsuwa się na tyle, ile trzeba, ale nie przed rant; wtedy łopatki są krótsze. |
 | Grubość blachy tarczy | `tf_grub` | 0.5 – 6 mm | 1.5 |  |
-| Wysokość stożka (0 = płaska) | `tf_stozek` | 0 – 80 mm | 0 | Naklejkę można pobrać tylko dla płaskiej tarczy. |
+| Stożek (0 = płasko, minus = do środka) | `tf_stozek` | -80 – 80 mm | 0 | Plus: środek tarczy wystaje. Minus: wpada w głąb felgi. Naklejkę można pobrać tylko dla płaskiej tarczy. |
 | Odsunięcie tarczy od felgi | `tf_z` | -40 – 80 mm | 2 |  |
 | Otwór w środku (0 = auto) | `tf_otwor` | 0 – 500 mm | 0 |  |
 | Misa w środku, średnica (0 = brak) | `tf_misa_sr` | 0 – 400 mm | 0 | Tarcza schodzi w głąb wokół nakrętki. |
