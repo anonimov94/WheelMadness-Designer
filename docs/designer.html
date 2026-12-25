@@ -17,8 +17,8 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 .menu>div{position:absolute;z-index:10;right:0;top:calc(100% + 8px);width:min(340px,calc(100vw - 32px));display:grid;gap:8px;padding:16px;background:var(--bg);border-radius:18px;box-shadow:0 18px 50px #0005}
 .menu>div button{justify-content:flex-start;text-align:left}.menu label{display:grid;gap:5px;color:var(--mut);font-size:14.5px}
 #side{overflow:auto;overscroll-behavior:contain;padding:6px 14px 30px}
-#side details{border-bottom:1px solid var(--line)}#side summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:50px;font-weight:600;font-size:17px;line-height:1.2}#side summary::-webkit-details-marker{display:none}
-#side summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}#side details[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}#side summary:hover{text-decoration:underline;text-underline-offset:4px}
+:is(#side,#wybrane) details{border-bottom:1px solid var(--line)}:is(#side,#wybrane) summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:50px;font-weight:600;font-size:17px;line-height:1.2}:is(#side,#wybrane) summary::-webkit-details-marker{display:none}
+:is(#side,#wybrane) summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-3px,-3px)}:is(#side,#wybrane) details[open]>summary::after{transform:rotate(225deg) translate(-3px,-3px)}:is(#side,#wybrane) summary:hover{text-decoration:underline;text-underline-offset:4px}
 .body{padding:0 2px 18px}
 .row{display:grid;grid-template-columns:1fr 82px;gap:2px 12px;align-items:center;margin:12px 0}
 .row label{grid-column:1/-1;font-size:15px;font-weight:500}.row .u{color:var(--mut);font-weight:400}
@@ -26,7 +26,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 .row input[type=range]{width:100%;height:28px}.row input[type=number]{width:82px;padding:3px 8px;min-height:34px;font-weight:600}
 .row.sel select{grid-column:1/-1;width:100%}.row .hint{grid-column:1/-1;color:var(--mut);font-size:14px;line-height:1.35}
 .row.chk{display:block}.row.chk label{display:flex;gap:10px;align-items:center;font-size:15px;min-height:28px}.row.chk .hint{padding-left:28px}
-#side textarea{width:100%;height:70px;font:12px var(--mono);margin-bottom:8px}.txt{display:flex;flex-wrap:wrap;gap:8px}
+:is(#side,#wybrane) textarea{width:100%;height:70px;font:12px var(--mono);margin-bottom:8px}.txt{display:flex;flex-wrap:wrap;gap:8px}
 #view{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--koral)}#view.bialy{background:#f1f0ee}#view.czarny{background:#202126}#view>canvas{display:block}
 #hud{position:absolute;left:16px;bottom:100px;font-size:14.5px;line-height:1.45;font-weight:500;max-width:min(300px,calc(100% - 32px));pointer-events:none}#hud{padding:8px 12px;margin:0 0 -4px -6px;border-radius:12px;background:#1b2b39e6}#view.bialy #hud{background:#f1f0eed9}#view.czarny #hud{background:#202126d9}#hud .mut{color:inherit}#hud .ok{color:inherit}#hud .bad{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:8px;background:var(--bg);color:var(--zle)}#view.czarny #hud{color:#fff}
 #tools{position:absolute;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 28px)}
@@ -35,8 +35,12 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 #tlo{display:flex;gap:2px;padding:0 6px;background:var(--bg);border-radius:99px}#tlo button{width:34px;min-width:0;min-height:40px;padding:0;background:none!important;border:0}#tlo button::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--k)}#tlo button[aria-pressed=true]::before{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 #wzory-pasek{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 16px 14px;scrollbar-width:thin;scrollbar-color:#7fe9f066 transparent}#wzory-pasek button{flex:none;width:62px;height:62px;min-height:0;padding:0;border:3px solid transparent;border-radius:16px;background:#22384a;overflow:hidden}#wzory-pasek button:hover{border-color:#7fe9f066}#wzory-pasek button[aria-pressed=true]{border-color:var(--ink);background:#22384a}#view.czarny #wzory-pasek button[aria-pressed=true]{border-color:var(--koral)}#wzory-pasek img{width:100%;height:100%}
 #view.bez-paska #hud{bottom:14px}
+.jedna{display:flex;gap:10px;align-items:center;min-height:40px;font-size:14.5px;color:var(--mut)}
+#wybrane{position:absolute;z-index:2;inset:0 0 0 auto;width:min(360px,100%);overflow:auto;overscroll-behavior:contain;padding:0 14px 30px;background:var(--bg);box-shadow:-10px 0 40px #0003}
+#wybrane[hidden]{display:none}#wybrane .gl{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}#wybrane h2{font-size:20px;margin:0}
+#view.z-wybrane #tools{right:374px}#view.z-wybrane #hud{max-width:calc(100% - 400px)}#view.z-wybrane #wzory-pasek{right:360px}
 @media(max-width:1180px){#tools .rzad{display:none}}
-@media(max-width:860px){body.narz{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--pasek) auto 56vh auto;height:auto;overflow:auto}#side{order:3;overflow:visible}#view{order:2}#przybornik h1,.ob{display:none}#pname{width:140px;flex:1}.menu>div{right:auto;left:0}#przybornik>span{flex:1 1 auto}#preset{flex:1;max-width:none}#hud{bottom:84px;font-size:13.5px;max-width:calc(100% - 20px)}#wzory-pasek{padding:8px 14px 12px}#wzory-pasek button{width:54px;height:54px}}
+@media(max-width:860px){body.narz{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--pasek) auto 56vh auto;height:auto;overflow:auto}#side{order:3;overflow:visible}#view{order:2}#przybornik h1,.ob{display:none}#pname{width:140px;flex:1}#wybrane{position:fixed;z-index:30;inset:auto 0 0 0;width:100%;height:55vh}#view.z-wybrane #tools{right:14px}.menu>div{right:auto;left:0}#przybornik>span{flex:1 1 auto}#preset{flex:1;max-width:none}#hud{bottom:84px;font-size:13.5px;max-width:calc(100% - 20px)}#wzory-pasek{padding:8px 14px 12px}#wzory-pasek button{width:54px;height:54px}}
 </style>
 </head>
 <body class="narz">
@@ -61,6 +65,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   </div></details>
 </div>
 <div id="side">
+  <label class="jedna"><input type="checkbox" id="jedna-karta" checked> <span data-en="only one card open at a time" data-pl="tylko jedna karta naraz">only one card open at a time</span></label>
   <div id="params"></div>
   <details><summary data-en="Settings as text" data-pl="Ustawienia jako tekst">Settings as text</summary><div class="body">
     <textarea id="pjson" spellcheck="false" data-en-aria="Settings as text" data-pl-aria="Ustawienia jako tekst" data-en-ph="Paste settings here and press Load" data-pl-ph="Wklej tu ustawienia i naciśnij Wczytaj"></textarea>
@@ -68,6 +73,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
   </div></details>
 </div>
 <div id="view">
+  <aside id="wybrane" hidden><div class="gl"><h2 id="wyb-tytul"></h2><button id="wyb-x" data-en-aria="Close" data-pl-aria="Zamknij">✕</button></div><div id="wyb-karty"></div></aside>
   <div id="tools">
     <select id="finish" data-en-title="Colour of the preview" data-pl-title="Kolor podglądu" data-en-aria="Colour of the preview" data-pl-aria="Kolor podglądu"></select>
     <div id="tlo" role="group" data-en-aria="Background" data-pl-aria="Tło"><button data-tlo="koral" style="--k:#1b2b39" data-en-aria="Coral background" data-pl-aria="Koralowe tło"></button><button data-tlo="bialy" style="--k:#fff" data-en-aria="Light background" data-pl-aria="Jasne tło"></button><button data-tlo="czarny" style="--k:#17181c" data-en-aria="Dark background" data-pl-aria="Ciemne tło"></button></div>
@@ -75,6 +81,7 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
     <label class="ptaszek rzad" data-en-title="Turn off if the picture goes black" data-pl-title="Wyłącz, jeśli obraz robi się czarny"><input type="checkbox" id="refl"> <span data-en="reflections" data-pl="odbicia">reflections</span></label>
     <label class="ptaszek rzad"><input type="checkbox" id="auto" checked> <span data-en="live preview" data-pl="podgląd na żywo">live preview</span></label>
     <button id="gen" class="rzad" data-en="Rebuild" data-pl="Przebuduj">Rebuild</button>
+    <button id="scena" aria-pressed="false" data-en="On the machine" data-pl="Na maszynie" data-en-title="Shows the wheel on a machine table from your scene file" data-pl-title="Pokazuje felgę na stole maszyny z Twojego pliku sceny">On the machine</button><input type="file" id="scena-plik" accept=".json" hidden>
     <button id="view-reset">3/4</button><button id="view-front" data-en="Front" data-pl="Przód">Front</button><button id="view-side" data-en="Side" data-pl="Bok">Side</button>
   </div>
   <div id="hud"><div id="stats">…</div><div class="mut ob" data-en="Drag to rotate, right-drag to move, scroll to zoom" data-pl="Przeciągnij: obrót, prawy przycisk: przesuwanie, kółko: zoom">Drag to rotate, right-drag to move, scroll to zoom</div></div>
@@ -83,11 +90,11 @@ body.narz{font-size:15px;display:grid;grid-template-columns:minmax(310px,400px) 
 <script src="lib/three.min.js?v=7a7802bf"></script>
 <script src="lib/OrbitControls.js?v=63530cfe"></script>
 <script src="lib/earcut.min.js?v=9b651df7"></script>
-<script src="wheelgen.js?v=73357f79"></script>
+<script src="wheelgen.js?v=e9e8b576"></script>
 <script src="turbofan.js?v=13ce96e6"></script>
-<script src="params.js?v=410f7c2a"></script>
+<script src="params.js?v=22a02ea3"></script>
 <script src="presety_uzytkownika.js?v=2ff01c0e"></script>
-<script src="app.js?v=29d0f069"></script>
+<script src="app.js?v=242547f0"></script>
 <script src="udostepnij.js?v=86e53484"></script>
 </body>
 </html>

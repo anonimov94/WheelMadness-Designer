@@ -274,14 +274,18 @@
   const rows = [];  // {it, row} - do ukrywania suwakow, ktore przy obecnych ustawieniach nic nie robia
   const otwarte = {};
   // Sklada caly panel ustawien z tabeli w params.js (takze po zmianie jezyka).
+  const sekcje = {};   // id -> karta; karta wybranej czesci siedzi chwilowo w panelu po prawej
+  let jedna = WM.pamiec('wm-jedna-karta') !== '0';
   function buildPanel() {
-    for (const d of panel.querySelectorAll('details')) otwarte[d.dataset.id] = d.open;
+    const byla = wybrana; zamknijCzesc();
+    for (const d of Object.values(sekcje)) otwarte[d.dataset.id] = d.open;
     panel.textContent = ''; rows.length = 0;
     for (const g of GROUPS) {
       const sec = document.createElement('details');
       sec.dataset.typ = g.typ === undefined ? '' : String(g.typ);   // np. '0,2'
       sec.dataset.id = g.id;
-      sec.open = g.id in otwarte ? otwarte[g.id] : !g.closed;
+      sec.open = g.id in otwarte ? otwarte[g.id] : jedna ? g.id === 'obrecz' : !g.closed;
+      sekcje[g.id] = sec;
       sec.innerHTML = '<summary>' + esc(T(g.en, g.pl)) + '</summary>';
       const body = document.createElement('div');
       body.className = 'body';
@@ -328,6 +332,7 @@
       if (g.id === 'dekielek') sekcjaDekielka(body, sec);
       if (g.id === 'turbofan') sekcjaTurbo(body);
     }
+    if (byla) wybierzCzesc(byla);
   }
   // Wybor dekielka 5-9: ustawienia startowe pasujace do ksztaltu; "Przywroc ustawienia" (wszystko) zeruje tez jego suwaki.
   function startDekielka(wszystko) {
@@ -343,6 +348,40 @@
     const w = m[1] + '_', s = Math.max(0.5, Math.round(P.pret_szer * 0.55));
     controls[w + 'wiaz'].set(1); controls[w + 'a'].set(s); controls[w + 'b'].set(s);
   }
+  // ---- klik w czesc modelu: jej karty po prawej -----------------------------------------------------
+  const CZESCI = {   // siatka podgladu -> [karty, nazwa EN, nazwa PL]
+    barrel: [['obrecz', 'rc'], 'Rim', 'Obręcz'], extra: [['obrecz', 'zebra'], 'Lip details', 'Dodatki na rancie'], hub: [['piasta', 'rc'], 'Hub', 'Piasta'],
+    bars: [['ramiona', 'przekroj', 'gradient'], 'Spokes', 'Ramiona'], disc: [['tarcza', 'wa', 'wb'], 'Disc', 'Tarcza'], ring: [['pierscien'], 'Ring', 'Pierścień'],
+    bolts: [['sruby', 'piasta'], 'Bolts', 'Śruby'], fan: [['turbofan'], 'Turbofan', 'Turbofan'], vanes: [['turbofan'], 'Turbofan', 'Turbofan'], rivets: [['turbofan'], 'Turbofan', 'Turbofan'],
+    dkW: [['dekielek'], 'Centre cap', 'Dekielek'], dkN: [['dekielek'], 'Centre cap', 'Dekielek'] };
+  let wybrana = null, przeniesione = [];
+  function zamknijCzesc() {
+    for (const { sec, znak, otwarta } of przeniesione) { sec.open = otwarta; znak.replaceWith(sec); }
+    przeniesione = []; wybrana = null; $('wybrane').hidden = true; $('view').classList.remove('z-wybrane'); podswietl();
+  }
+  function wybierzCzesc(k) {
+    zamknijCzesc();
+    const c = CZESCI[k]; if (!c) return;
+    const karty = c[0].map((id) => sekcje[id]).filter((s) => s && s.style.display !== 'none');
+    if (!karty.length) return;
+    wybrana = k; $('wyb-tytul').textContent = T(c[1], c[2]);
+    karty.forEach((sec, i) => {
+      const znak = document.createComment(sec.dataset.id); przeniesione.push({ sec, znak, otwarta: sec.open });
+      sec.replaceWith(znak); $('wyb-karty').appendChild(sec); sec.open = i === 0;
+    });
+    $('wybrane').hidden = false; $('wybrane').scrollTop = 0; $('view').classList.add('z-wybrane'); podswietl();
+  }
+  $('wyb-x').addEventListener('click', zamknijCzesc);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wybrana) zamknijCzesc(); });
+  document.addEventListener('click', (e) => {
+    const s = e.target.closest('summary'), d = s && s.parentElement, gdzie = d && d.closest('#side, #wybrane');
+    if (jedna && gdzie && !d.open) for (const inna of gdzie.querySelectorAll('details')) if (inna !== d) inna.open = false;
+  });
+  $('jedna-karta').checked = jedna;
+  $('jedna-karta').addEventListener('change', () => {
+    jedna = $('jedna-karta').checked; WM.zapamietaj('wm-jedna-karta', jedna ? '1' : '0');
+    if (jedna) { let pierwsza = true; for (const d of $('side').querySelectorAll('details[open]')) { if (!pierwsza) d.open = false; pierwsza = false; } }
+  });
   buildPanel();
 
   // Caly wzor zapisany w starszej wersji: brakujace pola dostaja wartosci domyslne, a nie te z felgi ustawionej teraz. Sam fragment ustawien zostaje fragmentem.
@@ -371,7 +410,7 @@
   function updateVis() {
     const t = String(P.typ | 0);
     typWid = t;
-    for (const s of panel.querySelectorAll('details')) s.style.display = (s.dataset.typ === '' || s.dataset.typ.split(',').includes(t)) ? '' : 'none';
+    for (const s of Object.values(sekcje)) s.style.display = (s.dataset.typ === '' || s.dataset.typ.split(',').includes(t)) ? '' : 'none';
     for (const { it, row } of rows) row.style.display = !it.w || it.w(P) ? '' : 'none';
   }
   // Zmiana rodzaju felgi. Samochod <-> piasta hex: wzor zostaje, zmienia sie tylko piasta, obrecz i rozmiar. Prosta felga RC ma wlasne, male wymiary, wiec zaczyna od nowa.
@@ -679,11 +718,37 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
   const matSrub = new THREE.MeshStandardMaterial({ color: 0xc9ccd2, metalness: 0.85, roughness: 0.22, envMapIntensity: 0.6 });  // sruby: jasna stal, zeby odcinaly sie od felgi
   const meshes = {};
 
+  // Podswietlenie wybranej czesci: polprzezroczysta nakladka na tej samej siatce (materialy sa wspolne, wiec ich nie ruszamy).
+  function podswietl() {
+    if (!podswietl.mat) return;
+    resize();
+    for (const n of podswietl.lista) group.remove(n);
+    podswietl.lista = [];
+    if (!wybrana) { needsRender = true; return; }
+    for (const [k, m] of Object.entries(meshes)) if (CZESCI[k] && CZESCI[k][1] === CZESCI[wybrana][1] && m.visible) { const n = new THREE.Mesh(m.geometry, podswietl.mat); podswietl.lista.push(n); group.add(n); }
+    needsRender = true;
+  }
+  podswietl.lista = [];
+  podswietl.mat = new THREE.MeshBasicMaterial({ color: 0x7fe9f0, transparent: true, opacity: 0.28, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide });
+  // Klik (bez przeciagania) w model wybiera czesc, klik w tlo zamyka panel.
+  const promien = new THREE.Raycaster();
+  let wcisniete = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { wcisniete = e.button === 0 ? [e.clientX, e.clientY] : null; });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!wcisniete || Math.hypot(e.clientX - wcisniete[0], e.clientY - wcisniete[1]) > 5) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    promien.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, camera);
+    const traf = promien.intersectObjects(Object.values(meshes).filter((m) => m.visible), false)[0];
+    if (traf) wybierzCzesc(Object.keys(meshes).find((k) => meshes[k] === traf.object)); else zamknijCzesc();
+  });
+
   function resize() {
     const w = wrap.clientWidth, h = wrap.clientHeight;
     renderer.setSize(w, h, false);
     renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
-    camera.aspect = w / Math.max(1, h); camera.setViewOffset(w, h, 0, WM.solo ? -26 : 12, w, h);   // srodek wolnego miejsca miedzy przyciskami a paskiem wzorow
+    const pw = wybrana && $('wybrane').offsetWidth < w ? $('wybrane').offsetWidth : 0;   // panel po prawej: felga w srodku tego, co zostalo widac
+    camera.zoom = pw ? Math.max(0.55, Math.min(1, (w - pw) / 520)) : 1;
+    camera.aspect = w / Math.max(1, h); camera.setViewOffset(w, h, pw / 2, WM.solo ? -26 : 12, w, h);   // srodek wolnego miejsca miedzy przyciskami a paskiem wzorow
   }
   new ResizeObserver(resize).observe(wrap);
   resize();
@@ -804,8 +869,10 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
     if (zBliska && !meshes.dkW) widokDekielka(false);   // dekielek wylaczony: wroc do calej felgi
     else if (zBliska) for (const k of Object.keys(meshes)) meshes[k].visible = k === 'dkW' || k === 'dkN';
     lastWheel = wheel; lastP = p;
+    ustawScene();
+    podswietl();
     if (pendingView) { pendingView = false; resetView(); }
-    controlsO.target.y = wheel.RF;
+    if (!scena.widac) controlsO.target.y = wheel.RF;
     { const k = Math.max(0.08, wheel.RF / 250); camera.near = Math.max(0.3, 20 * k); camera.updateProjectionMatrix(); grid.scale.setScalar(k); }
     const st = W.stats(wheel);
     const ok = st.open === 0 && st.nonManifold === 0;
@@ -822,6 +889,60 @@ note((ok ? T('Copied to clipboard. Designs: ', 'Skopiowano do schowka. Wzorów: 
       ' · ' + (st.tris / 1000).toFixed(1) + T('k triangles', ' tys. trójkątów') + ' · ' + ms.toFixed(0) + ' ms' + (ok ? ' · <span class="ok">' + T('closed mesh ✓', 'siatka zamknięta ✓') + '</span>' : '') +
       uw.map((u) => '<br><span class="bad">' + u + '</span>').join('');
   }
+
+  // ---- scena: felga na stole maszyny ----------------------------------------------------------------
+  // Model maszyny nie jest czescia strony: wczytuje sie go z pliku sceny (Z w gore, mm, "stol" = srodek blatu) i pamieta w przegladarce.
+  const scena = { grupa: null, widac: false };
+  const baza = (tryb, fn) => new Promise((ok, zle) => {
+    const o = indexedDB.open('rimlab-scena', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('s');
+    o.onerror = () => zle(o.error);
+    o.onsuccess = () => { const t = o.result.transaction('s', tryb), q = fn(t.objectStore('s')); t.oncomplete = () => ok(q.result); t.onerror = () => zle(t.error); };
+  });
+  function zbudujScene(d) {
+    if (!d || d.rimlab_scena !== 1) throw new Error(T('this is not a scene file', 'to nie jest plik sceny'));
+    const g = new THREE.Group();
+    for (const c of d.czesci) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(c.v, 3)); geo.setIndex(c.f);
+      const plaska = geo.toNonIndexed(); plaska.computeVertexNormals();
+      g.add(new THREE.Mesh(plaska, new THREE.MeshStandardMaterial({ color: c.k, metalness: 0.4, roughness: 0.55, side: THREE.DoubleSide })));
+    }
+    g.rotation.x = -Math.PI / 2; g.position.set(-d.stol[0], -d.stol[2], d.stol[1]);   // blat w poczatku ukladu
+    g.visible = false; scene.add(g); scena.grupa = g;
+  }
+  // Felga lezy na blacie przodem do gory, w osi stolu; bez sceny stoi jak zwykle.
+  function ustawScene() {
+    grid.visible = !scena.widac;
+    if (scena.grupa) scena.grupa.visible = scena.widac;
+    if (!scena.widac) { group.rotation.x = -Math.PI / 2; group.position.set(0, 0, 0); }
+    else {
+      let gora = -1e9;
+      for (const m of Object.values(meshes)) { m.geometry.computeBoundingBox(); gora = Math.max(gora, m.geometry.boundingBox.max.y); }
+      group.rotation.x = Math.PI; group.position.set(0, gora, lastWheel ? lastWheel.RF : 0);
+    }
+    needsRender = true;
+  }
+  function pokazScene(tak) {
+    scena.widac = tak; $('scena').setAttribute('aria-pressed', String(tak));
+    ustawScene(); podswietl();
+    if (!tak) { resetView(); return; }
+    camera.near = 20; camera.far = 40000; camera.updateProjectionMatrix();
+    controlsO.target.set(0, 350, 0); camera.position.set(3500, 1500, 1300); controlsO.update();
+  }
+  $('scena').addEventListener('click', async () => {
+    if (scena.widac) { pokazScene(false); return; }
+    if (!scena.grupa) try { const d = await baza('readonly', (s) => s.get('scena')); if (d) zbudujScene(d); } catch (e) { /* bez pamieci przegladarki: trzeba wskazac plik */ }
+    if (scena.grupa) pokazScene(true); else $('scena-plik').click();
+  });
+  $('scena-plik').addEventListener('change', async () => {
+    const f = $('scena-plik').files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()); zbudujScene(d); pokazScene(true);
+      try { await baza('readwrite', (s) => s.put(d, 'scena')); } catch (e) { /* za duzy albo tryb prywatny: nastepnym razem trzeba wskazac plik */ }
+    } catch (e) { note(T('Cannot read the scene: ', 'Nie da się wczytać sceny: ') + e.message); }
+    $('scena-plik').value = '';
+  });
 
   // ---- eksport -------------------------------------------------------------------------------------
   function scaleChoice() { return $('unit').value === 'm' ? 0.001 : 1; }

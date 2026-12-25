@@ -99,6 +99,7 @@ Plik generowany przez `node tools/gen_params_doc.js` z `web/params.js`. Nie edyt
 |---|---|---|---|---|
 | Średnica piasty | `piasta_srednica` | 60 – 390 mm | 168 | Środkowa płyta, z której wychodzą ramiona. |
 | Grubość piasty | `piasta_grub` | 3 – 120 mm | 16 | Od strony auta do przodu piasty. |
+| Grubość piasty w stronę auta | `piasta_tyl` | 0 – 80 mm | 0 | Dokłada materiał za powierzchnią montażu; przód zostaje w miejscu. Na prawdziwym aucie działa jak dystans: koło wystaje dalej. |
 | Wklęsłość piasty (concave) | `piasta_wkles` | -60 – 90 mm | 6 | Plus: środek piasty jest cieńszy niż brzeg. Minus: środek jest grubszy. |
 | Rozszerzenie piasty do tyłu | `piasta_stozek` | 0 – 60 mm | 0 | Piasta płynnie poszerza się w stronę auta, pod ramionami. |
 | Otwór w środku | `otwor` | 20 – 180 mm | 66.7 |  |

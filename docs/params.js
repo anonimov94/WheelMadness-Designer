@@ -138,6 +138,7 @@
     { id: 'piasta', en: 'Hub and lug nuts', pl: 'Piasta i śruby koła', typ: [0, 2], items: [
       S('piasta_srednica', 'Hub diameter', 'Średnica piasty', 'The centre plate the spokes grow from.', 'Środkowa płyta, z której wychodzą ramiona.', 'mm', [60, 390, 1, 0]),
       S('piasta_grub', 'Hub thickness', 'Grubość piasty', 'From the mounting face to the front.', 'Od strony auta do przodu piasty.', 'mm', [3, 120, 1, 0]),
+      S('piasta_tyl', 'Hub thickness towards the car', 'Grubość piasty w stronę auta', 'Adds material behind the mounting face; the front stays put. On a real car it works like a spacer: the wheel sits further out.', 'Dokłada materiał za powierzchnią montażu; przód zostaje w miejscu. Na prawdziwym aucie działa jak dystans: koło wystaje dalej.', 'mm', [0, 80, 1, 0], (P) => P.typ === 0),
       S('piasta_wkles', 'Hub dish (concave)', 'Wklęsłość piasty (concave)', 'Plus: the middle of the hub is thinner than its edge. Minus: the middle is thicker.', 'Plus: środek piasty jest cieńszy niż brzeg. Minus: środek jest grubszy.', 'mm', [-60, 90, 1, 0]),
       S('piasta_stozek', 'Hub flare towards the back', 'Rozszerzenie piasty do tyłu', 'The hub gets smoothly wider towards the car, under the spokes.', 'Piasta płynnie poszerza się w stronę auta, pod ramionami.', 'mm', [0, 60, 1, 0]),
       S('otwor', 'Centre hole', 'Otwór w środku', '', '', 'mm', [20, 180, 0.1, 1], auto),

@@ -22,7 +22,7 @@
       segmenty: 144, np: 40,
       prety: true, pret_d1: 0,
       pret_szer2: 0, pret_gleb2: 0, pret_concave: 0, pret_faza: 0, pret_rowek: 0, pret_rowek_gl: 4, pret_podzial: 40,
-      grad_g0: 100, grad_g1: 100, grad_g2: 100, grad_g3: 100, grad_g4: 100, grad_s0: 100, grad_s1: 100, grad_s2: 100, grad_s3: 100, grad_s4: 100, piasta_stozek: 0,
+      grad_g0: 100, grad_g1: 100, grad_g2: 100, grad_g3: 100, grad_g4: 100, grad_s0: 100, grad_s1: 100, grad_s2: 100, grad_s3: 100, grad_s4: 100, piasta_stozek: 0, piasta_tyl: 0,
       srodek_wsun: 0, concave_ksz: 1.5, tarcza_concave: 0, faldy: 0, faldy_wys: 8, faldy_szer: 12, faldy_szer2: 50, faldy_kat0: 0,
       pret_grupa: 1, pret_grupa_kat: 10, pret_grupa_typ: 0, zeb_skret: 0,
       zeb_liczba: 0, zeb_kat0: 36, zeb_od: 25, zeb_do: 60, zeb_szer: 14, zeb_szer2: 8, zeb_wys: 6, zeb_wys2: 4, zeb_gleb: 6, nakretki: 0, nakretki_wys: 6, srub_kat0: 0,
@@ -435,6 +435,7 @@
   // Piasta: front i tyl jako siatka z otworami (kliny wokol srub), sciany otworow (stozek + walec), otwor srodkowy i obrzeze.
   function buildHub(m, p) {
     const { ET, N, hr, cr, rb, rb0, Rh, Rin, T, st, zfront } = wymiaryPiasty(p);
+    const EB = ET - Math.max(0, p.piasta_tyl || 0);   // tyl piasty: piasta_tyl dodaje material w strone auta, front zostaje
     const Ma = Math.max(4, Math.floor(p.segmenty / N));
     const Ms = Math.max(3, Math.floor((Rin - rb0) / 6));
     const K = 4;
@@ -466,7 +467,7 @@
         for (let s = 0; s <= K; ++s) {
           const t = s / K;
           const x = s === K ? bx : hx + (bx - hx) * t, y = s === K ? by : hy + (by - hy) * t;
-          const z = front ? zfront(Math.hypot(x, y)) : ET;
+          const z = front ? zfront(Math.hypot(x, y)) : EB;
           ids[s][k] = m.v(x, y, z);
         }
       }
@@ -514,14 +515,16 @@
     const NM = N * Ma;
     const za = T * 0.62, zb = Math.min(4, T * 0.3), chZ = [[Rin, ET + T], [Rh, ET + za]];
     if (st > 0) for (let i = 1; i < 6; ++i) chZ.push([Rh + st * i * i / 36, ET + za + (zb - za) * i / 6]);   // lagodne rozszerzenie do tylu
-    chZ.push([Rh + st, ET + zb], [Rh + st - 4, ET]);
+    chZ.push([Rh + st, ET + zb]);
+    if (EB < ET) chZ.push([Rh + st, EB + zb]);
+    chZ.push([Rh + st - 4, EB]);
     const band = chZ.map(() => []);
     const boreT = new Array(NM), boreB = new Array(NM);
     for (let j = 0; j < NM; ++j) {
       const th = 2 * PI / NM * j - hw;
       for (let q = 0; q < chZ.length; ++q) band[q][j] = m.v(chZ[q][0] * Math.cos(th), chZ[q][0] * Math.sin(th), chZ[q][1]);
       boreT[j] = m.v(rb0 * Math.cos(th), rb0 * Math.sin(th), zfront(rb0));
-      boreB[j] = m.v(rb0 * Math.cos(th), rb0 * Math.sin(th), ET);
+      boreB[j] = m.v(rb0 * Math.cos(th), rb0 * Math.sin(th), EB);
     }
     for (let j = 0; j < NM; ++j) {
       const j2 = (j + 1) % NM;

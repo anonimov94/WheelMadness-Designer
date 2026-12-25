@@ -55,6 +55,8 @@ t('gradient z otworami', { ...S, ...G('s', 160, 100, 80, 100, 120), wa_on: true,
 
 // ---- piasta ----
 const HB = { ...S, prety: false, pierscien: false, piasta_grub: 45, piasta_wkles: 0 };
+t('piasta grubsza w strone auta o 30 mm: tyl sie cofa, przod i ramiona bez zmian', { ...HB, piasta_tyl: 30 }, (P, p) => { const z = (m) => m.p.map((q) => -q[1]), B = W.build(Object.assign({}, p, { piasta_tyl: 0 })); return Math.abs(Math.min(...z(B.hub)) - Math.min(...z(P.hub)) - 30) < 0.01 && Math.abs(Math.max(...z(B.hub)) - Math.max(...z(P.hub))) < 0.01 && JSON.stringify(B.bars.p) === JSON.stringify(P.bars.p); });
+t('piasta w strone auta: maksimum z rozszerzeniem', { ...HB, piasta_tyl: 80, piasta_stozek: 60 });
 t('piasta rozszerzona do tylu o 14 mm', { ...HB, piasta_stozek: 14 }, (P) => { const r = (a, b) => Math.max(...P.hub.p.filter((q) => -q[1] >= a && -q[1] <= b).map((q) => promien(P, q))); return Math.abs(r(35, 45) - 98) < 0.01 && Math.abs(r(79, 80) - 76) < 0.01; });
 t('piasta: srodek grubszy niz brzeg', { ...HB, piasta_wkles: -15 }, (P) => { const z = (a, b) => Math.max(...P.hub.p.filter((q) => promien(P, q) >= a && promien(P, q) <= b).map((q) => -q[1])); return Math.abs(z(33, 33.6) - (35 + 45 + 15)) < 0.01 && Math.abs(z(75.9, 76.1) - 80) < 0.01; });
 for (const d of [1, 2]) t('dekielek ' + d + ' na wypuklej piascie', { ...HB, piasta_wkles: -30, dekielek: d }, (P) => vol(P.extra) > 0);
