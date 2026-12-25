@@ -1,1 +1,47 @@
-{"x_wm":1,"x_nazwa":"Moja felga","szerokosc_j":12.5,"et":65,"studnia_gleb":13,"rant_wys":12,"piasta_grub":40,"srub_gleb":18,"pret_szer":9,"pret_gleb":19,"pret_boki":8,"pret_r0":77,"n_pretow":60,"skret":-27,"pret_z":24,"pret_wypuk":0,"pierscien_szer":23,"pierscien_grub":13.5,"sruby_typ":2,"piasta_stozek":14,"srodek_wsun":28,"tarcza_concave":-1,"faldy_szer2":63.5,"dekielek_sr":168,"dekielek_wys":20,"tarcza":1,"tarcza_z":37,"tarcza_d1":215,"wa_cel":1,"wa_a":72,"wa_b":36,"wa_zaokr":7,"wa_r":181,"wa_odstep":43,"wb_a":23,"wb_b":20,"wb_zaokr":7.5,"wb_r":238.5,"wb_odstep":43}
+{
+ "nazwa": {
+  "en": "Moja felga",
+  "pl": "Moja felga"
+ },
+ "autor": "anonimov94",
+ "tagi": [],
+ "p": {
+  "szerokosc_j": 12.5,
+  "et": 65,
+  "studnia_gleb": 13,
+  "rant_wys": 12,
+  "piasta_grub": 40,
+  "srub_gleb": 18,
+  "pret_szer": 9,
+  "pret_gleb": 19,
+  "pret_boki": 8,
+  "pret_r0": 77,
+  "n_pretow": 60,
+  "skret": -27,
+  "pret_z": 24,
+  "pret_wypuk": 0,
+  "pierscien_szer": 23,
+  "pierscien_grub": 13.5,
+  "sruby_typ": 2,
+  "piasta_stozek": 14,
+  "srodek_wsun": 28,
+  "tarcza_concave": -1,
+  "faldy_szer2": 63.5,
+  "dekielek_sr": 168,
+  "dekielek_wys": 20,
+  "tarcza": true,
+  "tarcza_z": 37,
+  "tarcza_d1": 215,
+  "wa_cel": 1,
+  "wa_a": 72,
+  "wa_b": 36,
+  "wa_zaokr": 7,
+  "wa_r": 181,
+  "wa_odstep": 43,
+  "wb_a": 23,
+  "wb_b": 20,
+  "wb_zaokr": 7.5,
+  "wb_r": 238.5,
+  "wb_odstep": 43
+ }
+}
